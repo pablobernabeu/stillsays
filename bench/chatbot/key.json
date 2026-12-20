@@ -1,0 +1,665 @@
+{
+ "about": "Answers to tasks.json. Do not show them to whoever collects the answers.",
+ "key": [
+  {
+   "id": "t01",
+   "source": "FLORES-200 dev 675-366",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "ليست ",
+    "to": "",
+    "sentences": {
+     "original": "Keep in mind while planning that although Southern Africa is stable not all neighboring countries are.",
+     "other": "ضع في اعتبارك أثناء التخطيط أنه على الرغم من أن جنوب أفريقيا مستقرة، لكن جميع البلدان المجاورة كذلك."
+    }
+   }
+  },
+  {
+   "id": "t02",
+   "source": "FLORES-200 devtest 303-132",
+   "planted": {
+    "error": "negation-added",
+    "side": "other",
+    "from": "zostały ",
+    "to": "nie zostały ",
+    "sentences": {
+     "original": "Around 60 cases of malfunctioning iPods overheating have been reported, causing a total of six fires and leaving four people with minor burns.",
+     "other": "Zgłoszono ponad 60 przypadków iPodów działających nieprawidłowo z powodu przegrzania, które spowodowało sześć pożarów, a cztery osoby nie zostały lekko poparzone."
+    }
+   }
+  },
+  {
+   "id": "t03",
+   "source": "FLORES-200 devtest 509-91",
+   "planted": null
+  },
+  {
+   "id": "t04",
+   "source": "FLORES-200 devtest 934-410",
+   "planted": {
+    "error": "day-changed",
+    "side": "original",
+    "from": "15",
+    "to": "13",
+    "sentences": {
+     "original": "On 13 August 1940, the Allies invaded southern France, the invasion was called \"Operation Dragoon\".",
+     "other": "15اگست 1940 کو اتحادی افواج نے جنوبی فرانس پر حملہ کر دیا، اس حملے کو \"آپریشن ڈریگن\" کا نام دیا گیا۔"
+    }
+   }
+  },
+  {
+   "id": "t05",
+   "source": "FLORES-200 dev 720-162",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "Zdjęcia w podczerwieni wskazują na różnice temperatury między dniem i nocą typowe dla jaskiń.",
+    "to": "",
+    "sentences": {
+     "original": "Infrared images show that the temperature variations from night and day show that they are likely caves.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t06",
+   "source": "FLORES-200 dev 680-891",
+   "planted": {
+    "error": "month-changed",
+    "side": "original",
+    "from": "March",
+    "to": "September",
+    "sentences": {
+     "original": "In the rainy season (November to September), the water volume will be higher and the Falls will be more dramatic.",
+     "other": "En época de precipitaciones (de noviembre a marzo), el caudal de agua crecerá y las cataratas serán más impresionantes."
+    }
+   }
+  },
+  {
+   "id": "t07",
+   "source": "FLORES-200 dev 625-277",
+   "planted": null
+  },
+  {
+   "id": "t08",
+   "source": "p40 simplify claude-sonnet-5-5",
+   "planted": null
+  },
+  {
+   "id": "t09",
+   "source": "FLORES-200 devtest 608-577",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "En esta lanzadera de traslado dinámico, todos están de algún modo conectados con un sistema de transporte basado en el uso de automóviles privados, y lo sostienen.",
+    "to": "",
+    "sentences": {
+     "original": "In this dynamic transport shuttle everyone is somehow connected with, and supporting, a transport system based on private cars.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t10",
+   "source": "FLORES-200 dev 374-560",
+   "planted": {
+    "error": "factor-of-ten",
+    "side": "other",
+    "from": "3000",
+    "to": "30000",
+    "sentences": {
+     "original": "The unmanned lunar orbiter Chandrayaan-1 ejected its Moon Impact Probe (MIP), which hurtled across the surface of the Moon at 1.5 kilometres per second (3000 miles per hour), and successfully crash landed near the Moon's south pole.",
+     "other": "El orbitador lunar sin tripulación, Chandrayaan-1, expulsó su Sonda de Impacto Lunar (MIP), que se precipitó en la superficie de la Luna a 1,5 kilómetros por segundo (30000 millas por hora) y aterrizó estrellándose con éxito cerca del polo sur del satélite natural."
+    }
+   }
+  },
+  {
+   "id": "t11",
+   "source": "FLORES-200 dev 540-313",
+   "planted": null
+  },
+  {
+   "id": "t12",
+   "source": "FLORES-200 dev 417-503",
+   "planted": {
+    "error": "negation-added",
+    "side": "other",
+    "from": "ہیں",
+    "to": "نہیں ہیں",
+    "sentences": {
+     "original": "Subcultures bring together like-minded individuals who feel neglected by societal standards and allow them to develop a sense of identity.",
+     "other": "ذیلی تہذیبیں ہم مزاج افراد کو ایک ساتھ لاتی ہیں جو سماجی معیارات کے ذریعے خود کو نظر انداز کیا ہوا محسوس کرتے ہیں اور انہیں اپنے تشخص کا احساس پیدا کرنے کا مجاز بناتی نہیں ہیں۔"
+    }
+   }
+  },
+  {
+   "id": "t13",
+   "source": "FLORES-200 devtest 363-499",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "no ",
+    "to": "",
+    "sentences": {
+     "original": "Internal poisoning may not be immediately apparent. Symptoms, such as vomiting are sufficiently general that an immediate diagnosis cannot be made.",
+     "other": "El envenenamiento interno puede evidenciarse de inmediato. Sus síntomas, como, por ejemplo, el vómito, son demasiado habituales como para poder dar un diagnóstico inmediato."
+    }
+   }
+  },
+  {
+   "id": "t14",
+   "source": "FLORES-200 devtest 818-85",
+   "planted": {
+    "error": "digits-swapped",
+    "side": "other",
+    "from": "133",
+    "to": "313",
+    "sentences": {
+     "original": "These monster storms have winds up to 480 km/h (133 m/s; 300 mph).",
+     "other": "इन ख़तरनाक तूफ़ानों में 480 किमी/घंटा (313मी/सेकंड; 300mph) तक की हवाएँ होती हैं."
+    }
+   }
+  },
+  {
+   "id": "t15",
+   "source": "FLORES-200 dev 892-768",
+   "planted": null
+  },
+  {
+   "id": "t16",
+   "source": "p19 polish claude-haiku-5-5",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "If you do not apply, you'll be referred to the tribunal automatically in the second 6 months that you're detained.",
+    "to": "",
+    "sentences": {
+     "original": "If you do not apply, you’ll be referred to the tribunal automatically in the second 6 months that you’re detained.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t17",
+   "source": "p30 simplify claude-haiku-5-5",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "do not ",
+    "to": "do ",
+    "sentences": {
+     "original": "do not have a home but spend more days in Scotland than elsewhere in the UK during a tax year, for example you stay offshore or in hotels",
+     "other": "do have a home, but spend more days in Scotland than anywhere else in the UK in a tax year, for example if you stay offshore or in hotels"
+    }
+   }
+  },
+  {
+   "id": "t18",
+   "source": "FLORES-200 dev 3-942",
+   "planted": {
+    "error": "year-changed",
+    "side": "original",
+    "from": "1789",
+    "to": "1790",
+    "sentences": {
+     "original": "The terrified King Louis XVI, Queen Marie Antoinette their two young children (11 year old Marie Therese and four year old Louis-Charles) and the King's sister, Madam Elizabeth, on the 6th October 1790 were forced back to Paris from Versailles by a mob of market women.",
+     "other": "घबराए हुए राजा लुईस XVI, रानी मैरी एंटोनेट और उनके दो बच्चे (11 साल की मैरी थैरेस और चार साल का लुईस चार्ल्स) और राजा की बहन मैडम एलिजावेथ को 6 अक्टूबर 1789 को बाज़ार में मौजूद महिलाओं की भीड़ ने वर्साय से वापस पेरिस जाने के लिए मजबूर किया था."
+    }
+   }
+  },
+  {
+   "id": "t19",
+   "source": "FLORES-200 devtest 148-729",
+   "planted": {
+    "error": "negation-added",
+    "side": "other",
+    "from": "كان ",
+    "to": "لم يكن ",
+    "sentences": {
+     "original": "The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",
+     "other": "وقع حادث التحطم في أعالي التضاريس الجبلية، ويُعتقد أنه لم يكن نتيجةً لنيران عدائية."
+    }
+   }
+  },
+  {
+   "id": "t20",
+   "source": "FLORES-200 dev 952-878",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "नहीं ",
+    "to": "",
+    "sentences": {
+     "original": "No major damage or injuries have been reported in Tonga, but power was temporarily lost, which reportedly prevented Tongan authorities from receiving the tsunami warning issued by the PTWC.",
+     "other": "टोंगा में कोई बड़ी क्षति या चोट की सूचना मिली है, लेकिन बिजली अस्थायी रूप से चली गई थी, जिसके कारण कथित तौर पर टोंगन अधिकारियों को पीटीडब्ल्यूसी द्वारा जारी सूनामी चेतावनी मिलना रुक गई थी."
+    }
+   }
+  },
+  {
+   "id": "t21",
+   "source": "FLORES-200 devtest 11-481",
+   "planted": {
+    "error": "digit-changed",
+    "side": "other",
+    "from": "12",
+    "to": "15",
+    "sentences": {
+     "original": "The age where the events took place is commonly referred as the High Middle Ages the period of European history in the 11th, 12th, and 13th centuries (AD 1000–1300).",
+     "other": "जिस समय घटनाएँ हुई उसके युग को सामान्य रूप से यूरोप के इतिहास में 11वीं, 15वीं और 13वीं सदी (AD 1000-1300) में यूरोपियन इतिहास के उच्च मध्य युग की अवधि के रूप में बताया जाता है."
+    }
+   }
+  },
+  {
+   "id": "t22",
+   "source": "FLORES-200 devtest 504-42",
+   "planted": {
+    "error": "sentence-added",
+    "side": "other",
+    "from": "",
+    "to": "La profesora Pamela Ferguson de la Universidad de Dundee señaló: «al parecer, los periodistas caminan sobre terreno peligroso cuando publican fotos u otra información de los sospechosos».",
+    "sentences": {
+     "original": "",
+     "other": "La profesora Pamela Ferguson de la Universidad de Dundee señaló: «al parecer, los periodistas caminan sobre terreno peligroso cuando publican fotos u otra información de los sospechosos»."
+    }
+   }
+  },
+  {
+   "id": "t23",
+   "source": "FLORES-200 dev 46-540",
+   "planted": null
+  },
+  {
+   "id": "t24",
+   "source": "FLORES-200 dev 929-36",
+   "planted": null
+  },
+  {
+   "id": "t25",
+   "source": "FLORES-200 devtest 449-579",
+   "planted": {
+    "error": "year-changed",
+    "side": "original",
+    "from": "1884",
+    "to": "1881",
+    "sentences": {
+     "original": "In 1881, Tesla moved to the United States of America to accept a job with the Edison Company in New York City.",
+     "other": "W 1884 roku Tesla zamieszkał w Stanach Zjednoczonych ze względu na pracę w Firmie Edison w Nowym Jorku."
+    }
+   }
+  },
+  {
+   "id": "t26",
+   "source": "FLORES-200 dev 346-530",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "نہیں ",
+    "to": "",
+    "sentences": {
+     "original": "\"Luckily nothing happened to me, but I saw a macabre scene, as people tried to break windows in order to get out.",
+     "other": "\"خوش قسمتی سے میرے ساتھ کچھ ہوا، لیکن میں نے ایک ہیبت ناک منظر دیکھا کہ لوگ باہر نکلنے کیلئے کھڑکیوں کو توڑنے کی کوشش کر رہے تھے۔"
+    }
+   }
+  },
+  {
+   "id": "t27",
+   "source": "FLORES-200 dev 816-856",
+   "planted": {
+    "error": "factor-of-ten",
+    "side": "other",
+    "from": "200",
+    "to": "2000",
+    "sentences": {
+     "original": "Internationally, there are nearly 200 running tour organizations. Most of them operate independently.",
+     "other": "عالمياً، هناك تقريباً 2000 منظمة سياحية عاملة، معظمها تعمل باستقلالية."
+    }
+   }
+  },
+  {
+   "id": "t28",
+   "source": "p20 simplify claude-haiku-5-5",
+   "planted": {
+    "error": "digit-changed",
+    "side": "other",
+    "from": "10",
+    "to": "16",
+    "sentences": {
+     "original": "The amount of the fee is stated in section 10 of the RRO1 form.",
+     "other": "The amount of the fee is stated in section 16 of the RRO1 form."
+    }
+   }
+  },
+  {
+   "id": "t29",
+   "source": "p14 polish claude-sonnet-5-5",
+   "planted": {
+    "error": "month-changed",
+    "side": "other",
+    "from": "April",
+    "to": "August",
+    "sentences": {
+     "original": "Your pension provider can claim tax relief for you at 20% on contributions you pay into a pension each tax year (6 April to 5 April) up to either:",
+     "other": "Your pension provider can claim tax relief for you at 20% on contributions you pay into a pension each tax year (6 April to 5 August), up to the lower of:"
+    }
+   }
+  },
+  {
+   "id": "t30",
+   "source": "FLORES-200 dev 319-754",
+   "planted": {
+    "error": "number-replaced",
+    "side": "other",
+    "from": "90",
+    "to": "74",
+    "sentences": {
+     "original": "Since then, China's economic size has grown by 90 times.",
+     "other": "Od tamtej pory gospodarka Chin urosła 74 razy."
+    }
+   }
+  },
+  {
+   "id": "t31",
+   "source": "FLORES-200 devtest 58-378",
+   "planted": null
+  },
+  {
+   "id": "t32",
+   "source": "FLORES-200 dev 974-116",
+   "planted": {
+    "error": "number-word-replaced",
+    "side": "original",
+    "from": "five",
+    "to": "four",
+    "sentences": {
+     "original": "Deputy Inspector General D K Arya said, \"We have arrested four persons who raped the Swiss woman and recovered her mobile and laptop\".",
+     "other": "ڈپٹی انسپیکٹر جنرل ڈی کے آریہ نے کہا ہے کہ\" ہم نے سوئس خاتون کی عصمت ریزی کرنے والے پانچ لوگوں کو گرفتار ہے اور ان کے پاس سے متاثرہ کا موبائل اور لیپ ٹاپ دستیاب کیا ہے۔\""
+    }
+   }
+  },
+  {
+   "id": "t33",
+   "source": "FLORES-200 devtest 436-992",
+   "planted": null
+  },
+  {
+   "id": "t34",
+   "source": "FLORES-200 devtest 188-302",
+   "planted": {
+    "error": "negation-removed",
+    "side": "other",
+    "from": "nie ",
+    "to": "",
+    "sentences": {
+     "original": "While immigration check is usually absent or a formality when you arrive in your homeland, customs control can be a hassle.",
+     "other": "Gdy wracasz do ojczyzny, ma kontroli imigracyjnej lub jest ona jedynie formalnością, natomiast kontrola celna może być uciążliwa."
+    }
+   }
+  },
+  {
+   "id": "t35",
+   "source": "FLORES-200 dev 670-911",
+   "planted": {
+    "error": "digit-changed",
+    "side": "other",
+    "from": "1",
+    "to": "9",
+    "sentences": {
+     "original": "Thus, a backcountry permit for any start date in May becomes available on 1 Jan.",
+     "other": "اس طور مئی میں ابتدا کی کسی بھی تاریخ کے لئے بیک کنٹری پرمٹ 9 جنوری سے مہیا ہوگی۔"
+    }
+   }
+  },
+  {
+   "id": "t36",
+   "source": "FLORES-200 dev 967-128",
+   "planted": null
+  },
+  {
+   "id": "t37",
+   "source": "FLORES-200 dev 601-703",
+   "planted": null
+  },
+  {
+   "id": "t38",
+   "source": "FLORES-200 devtest 642-103",
+   "planted": {
+    "error": "digits-swapped",
+    "side": "other",
+    "from": "104",
+    "to": "140",
+    "sentences": {
+     "original": "Another secondary containment area below the tanks capable of holding 104,500 barrels was not yet filled to capacity.",
+     "other": "Dodatkowa strefa bezpieczeństwa, znajdująca się poniżej zbiorników mieszczących 140 500 baryłek, nie została jeszcze wypełniona."
+    }
+   }
+  },
+  {
+   "id": "t39",
+   "source": "p26 simplify claude-sonnet-5-5",
+   "planted": {
+    "error": "must-to-may",
+    "side": "other",
+    "from": "must",
+    "to": "may",
+    "sentences": {
+     "original": "If you’ve been told you must attend mediation, the judge can sanction you if you do not attend or make an effort to reach an agreement.",
+     "other": "If you were told you may attend mediation, the judge can penalise you if you do not attend or do not try to reach an agreement."
+    }
+   }
+  },
+  {
+   "id": "t40",
+   "source": "FLORES-200 devtest 824-27",
+   "planted": null
+  },
+  {
+   "id": "t41",
+   "source": "FLORES-200 dev 48-337",
+   "planted": null
+  },
+  {
+   "id": "t42",
+   "source": "FLORES-200 dev 712-793",
+   "planted": {
+    "error": "sentence-added",
+    "side": "other",
+    "from": "",
+    "to": "پِٹ مین کے مُطابق، پیک آئس کی مقدار اور موٹائی پچھلے 15 سالوں میں اب تک مہر کنندگان کے لیے سب سے بدترین رہی ہے۔",
+    "sentences": {
+     "original": "",
+     "other": "پِٹ مین کے مُطابق، پیک آئس کی مقدار اور موٹائی پچھلے 15 سالوں میں اب تک مہر کنندگان کے لیے سب سے بدترین رہی ہے۔"
+    }
+   }
+  },
+  {
+   "id": "t43",
+   "source": "FLORES-200 dev 108-791",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "سوف تحقْق ستاردست رقماً قياسياً جديداً على الإطلاق لكونها أسرع مركبة فضائية تعود إلى الأرض، محطّمةً الرّقم القياسي السّابق الذي تمّ تسجيله في شهر أَيَّار عام 1969 أثناء عودة وحدة قيادة أبولو إكس.",
+    "to": "",
+    "sentences": {
+     "original": "Stardust will set a new all-time record for being the fastest spacecraft to return to Earth, breaking the previous record set in May of 1969 during the return of the Apollo X command module.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t44",
+   "source": "p23 simplify claude-sonnet-5-5",
+   "planted": {
+    "error": "will-to-may",
+    "side": "other",
+    "from": "will",
+    "to": "may",
+    "sentences": {
+     "original": "If you have discretionary leave and you paid to use the ‘super priority service’, you’ll get a decision within 2 working days.",
+     "other": "If you have discretionary leave and you pay for the 'super priority service', you may get a decision within 2 working days."
+    }
+   }
+  },
+  {
+   "id": "t45",
+   "source": "FLORES-200 devtest 648-181",
+   "planted": null
+  },
+  {
+   "id": "t46",
+   "source": "FLORES-200 devtest 541-39",
+   "planted": {
+    "error": "negation-added",
+    "side": "other",
+    "from": "है",
+    "to": "नहीं है",
+    "sentences": {
+     "original": "Comets may possibly have been a source of water delivery to the earth along with organic matter that can form proteins and support life.",
+     "other": "धूमकेतु अंग के साथ संभवतः पृथ्वी पर जल वितरण का स्रोत हो सकता नहीं है|”"
+    }
+   }
+  },
+  {
+   "id": "t47",
+   "source": "FLORES-200 devtest 438-260",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "रोम में चर्च का केंद्रीय प्राधिकरण एक हज़ार से भी ज़्यादा सालों से है और ताकत और पैसे के इस तरह एक ही जगह पर केंद्रित होने से कई लोगों के मन में सवाल है कि यह सिद्धांत पूरा हो रहा था या नहीं.",
+    "to": "",
+    "sentences": {
+     "original": "The central authority of the church had been in Rome for over a thousand years and this concentration of power and money led many to question whether this tenet was being met.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t48",
+   "source": "FLORES-200 devtest 108-573",
+   "planted": {
+    "error": "digit-changed",
+    "side": "other",
+    "from": "29",
+    "to": "28",
+    "sentences": {
+     "original": "Dr. Malar Balasubramanian, 29, was found in Blue Ash, Ohio, a suburb approximately 15 miles north of Cincinnati lying on the ground beside the road in a T-shirt and underwear in an apparently heavily medicated state.",
+     "other": "La doctora Malar Balasubramanian, de 28 años, fue hallada en Blue Ash, Ohio, un suburbio ubicado a unas 15 millas al norte de Cincinnati, recostada sobre el suelo al lado de la carretera, vistiendo una remera y ropa interior, y en aparente estado de a sobremedicación."
+    }
+   }
+  },
+  {
+   "id": "t49",
+   "source": "FLORES-200 dev 590-277",
+   "planted": {
+    "error": "number-replaced",
+    "side": "other",
+    "from": "45",
+    "to": "26",
+    "sentences": {
+     "original": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+     "other": "فشلت أربع متزلّجات ضمن فريق المعوقين من إكمال أشواطهن، وفشل 26 من إجمالي 117 متزلّجة في سباق التعرّج العملاق في الحصول على ترتيب في السباق."
+    }
+   }
+  },
+  {
+   "id": "t50",
+   "source": "p24 simplify claude-sonnet-5-5",
+   "planted": null
+  },
+  {
+   "id": "t51",
+   "source": "p27 polish claude-haiku-5-5",
+   "planted": null
+  },
+  {
+   "id": "t52",
+   "source": "FLORES-200 dev 32-463",
+   "planted": null
+  },
+  {
+   "id": "t53",
+   "source": "p04 simplify claude-sonnet-5-5",
+   "planted": {
+    "error": "must-to-should",
+    "side": "other",
+    "from": "must",
+    "to": "should",
+    "sentences": {
+     "original": "You (or your letting agent) must put your tenants’ deposit in the scheme within 30 days of getting it.",
+     "other": "You (or your letting agent) should put your tenants' deposit in the scheme within 30 days of getting it."
+    }
+   }
+  },
+  {
+   "id": "t54",
+   "source": "FLORES-200 devtest 174-737",
+   "planted": null
+  },
+  {
+   "id": "t55",
+   "source": "FLORES-200 devtest 390-322",
+   "planted": {
+    "error": "sentence-dropped",
+    "side": "other",
+    "from": "مینار کا سب سے اوپر حصہ خاص اور مقدس مقام تھا خدا کے لیے۔",
+    "to": "",
+    "sentences": {
+     "original": "The top of the tower was special sanctuary for the god.",
+     "other": ""
+    }
+   }
+  },
+  {
+   "id": "t56",
+   "source": "FLORES-200 devtest 529-157",
+   "planted": {
+    "error": "month-changed",
+    "side": "original",
+    "from": "July",
+    "to": "June",
+    "sentences": {
+     "original": "Fifteen of these rocks are attributed to the meteorite shower last June.",
+     "other": "وتُعزى خمسة عشر من هذه الصخور إلى وابل الشهب الذي حدث في يوليو الماضي."
+    }
+   }
+  },
+  {
+   "id": "t57",
+   "source": "FLORES-200 devtest 545-464",
+   "planted": {
+    "error": "sentence-added",
+    "side": "other",
+    "from": "",
+    "to": "कुछ वर्षा के समय आंधी आई और बार-बार बिजली गिरी ।",
+    "sentences": {
+     "original": "",
+     "other": "कुछ वर्षा के समय आंधी आई और बार-बार बिजली गिरी ।"
+    }
+   }
+  },
+  {
+   "id": "t58",
+   "source": "FLORES-200 dev 906-516",
+   "planted": null
+  },
+  {
+   "id": "t59",
+   "source": "FLORES-200 dev 8-668",
+   "planted": null
+  },
+  {
+   "id": "t60",
+   "source": "FLORES-200 dev 465-711",
+   "planted": {
+    "error": "negation-added",
+    "side": "other",
+    "from": "hay ",
+    "to": "no hay ",
+    "sentences": {
+     "original": "There's a tiny cave near the top that must be passed through, it is quite low and a rather tight squeeze.",
+     "other": "En la parte superior se encuentra una cueva pequeña por la que no hay que pasar. Es bastante baja y estrecha."
+    }
+   }
+  }
+ ]
+}

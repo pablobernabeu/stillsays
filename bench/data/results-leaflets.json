@@ -1,0 +1,4629 @@
+{
+ "about": "Published translations of GOV.UK leaflets (leaflets.json), read once with version 0.2.0. Untouched pairs: findings on correct text, counted under their checks and as the page would show them under the release rule of public/evidence.json. Pairs for planting: errors planted one at a time in the pairs whose two sides were cut alike. The seen pairs were not read.",
+ "version": "0.2.0",
+ "engine": "dd23040fc2dfb191",
+ "leaflets": {
+  "fetched": "2026-12-20",
+  "seed": "20261220",
+  "counts": {
+   "seen": 13,
+   "untouched": 109,
+   "planting": 102
+  },
+  "checksum": "f591b62a32af497cae004799cb67e436c2c035bd44e951352fe32a391f0fffc0"
+ },
+ "results": [
+  {
+   "lang": "es",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 5,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 506,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 24,
+      "strongFlags": 10,
+      "flagged": 24,
+      "strongFlagged": 10
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 10,
+     "hint": 14,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "pl",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 2,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 380,
+    "checks": {
+     "number": {
+      "flags": 3,
+      "strongFlags": 2,
+      "flagged": 3,
+      "strongFlagged": 2
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 15,
+      "strongFlags": 5,
+      "flagged": 15,
+      "strongFlagged": 5
+     },
+     "passage": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 2,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 15,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 2,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ar",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 5,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 399,
+    "checks": {
+     "number": {
+      "flags": 5,
+      "strongFlags": 4,
+      "flagged": 5,
+      "strongFlagged": 4
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 37,
+      "strongFlags": 14,
+      "flagged": 37,
+      "strongFlagged": 14
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 4,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 0,
+     "off": 37
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "hi",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 1,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 1,
+    "sentences": 19,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 0,
+      "flagged": 4,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ur",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 291,
+    "checks": {
+     "number": {
+      "flags": 3,
+      "strongFlags": 2,
+      "flagged": 2,
+      "strongFlagged": 1
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 11,
+      "strongFlags": 3,
+      "flagged": 11,
+      "strongFlagged": 3
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 2,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 3,
+     "hint": 8,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "fr",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 1,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 1,
+    "sentences": 124,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 4,
+      "strongFlags": 1,
+      "flagged": 4,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "bn",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 689,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 23,
+      "strongFlags": 7,
+      "flagged": 23,
+      "strongFlagged": 7
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 7,
+     "hint": 16,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ro",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 526,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 5,
+      "strongFlags": 1,
+      "flagged": 5,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 5,
+      "strongFlags": 0,
+      "flagged": 5,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 1,
+     "hint": 4,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 5,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "uk",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 13,
+   "shared": 1,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 13,
+    "sentences": 1107,
+    "checks": {
+     "number": {
+      "flags": 15,
+      "strongFlags": 2,
+      "flagged": 14,
+      "strongFlagged": 2
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 7,
+      "strongFlags": 0,
+      "flagged": 7,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 57,
+      "strongFlags": 31,
+      "flagged": 57,
+      "strongFlagged": 31
+     },
+     "passage": {
+      "flags": 44,
+      "strongFlags": 0,
+      "flagged": 44,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 2,
+     "hint": 13,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 7,
+     "off": 0
+    },
+    "negation": {
+     "main": 31,
+     "hint": 26,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 44,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "pt",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 379,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 9,
+      "strongFlags": 0,
+      "flagged": 9,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 9,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "it",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 3,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 3,
+    "sentences": 326,
+    "checks": {
+     "number": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 10,
+      "strongFlags": 3,
+      "flagged": 10,
+      "strongFlagged": 3
+     },
+     "passage": {
+      "flags": 3,
+      "strongFlags": 0,
+      "flagged": 3,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 2,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 3,
+     "hint": 7,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 3,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "tr",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 195,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 0,
+      "flagged": 4,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "fa",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 1,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 300,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "gu",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 1,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 581,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 1,
+      "flagged": 1,
+      "strongFlagged": 1
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 1,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ta",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 218,
+    "checks": {
+     "number": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 0,
+      "flagged": 4,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 2
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "bg",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 300,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "lt",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 143,
+    "checks": {
+     "number": {
+      "flags": 3,
+      "strongFlags": 0,
+      "flagged": 3,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 0,
+      "flagged": 4,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 3,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "hu",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 300,
+    "checks": {
+     "number": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 2,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ru",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 13,
+   "shared": 1,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 13,
+    "sentences": 1295,
+    "checks": {
+     "number": {
+      "flags": 24,
+      "strongFlags": 1,
+      "flagged": 21,
+      "strongFlagged": 1
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 5,
+      "strongFlags": 0,
+      "flagged": 5,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 42,
+      "strongFlags": 0,
+      "flagged": 42,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 1,
+     "hint": 23,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 5,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 42,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "vi",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 1,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 1,
+    "sentences": 123,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "sq",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 3,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 3,
+    "sentences": 499,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 2,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "zh",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 7,
+   "shared": 3,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 7,
+    "sentences": 726,
+    "checks": {
+     "number": {
+      "flags": 6,
+      "strongFlags": 0,
+      "flagged": 6,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 6,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "so",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 195,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 0,
+      "flagged": 4,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 4,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "pa",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 427,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "ps",
+   "layer": "rules",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 2,
+    "sentences": 375,
+    "checks": {
+     "number": {
+      "flags": 3,
+      "strongFlags": 0,
+      "flagged": 3,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 3
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   }
+  },
+  {
+   "lang": "es",
+   "layer": "back-translation",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "84f0ef84258bcb84",
+   "pairs": 6,
+   "shared": 5,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 6,
+    "sentences": 506,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 18,
+      "strongFlags": 6,
+      "flagged": 18,
+      "strongFlagged": 6
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 13,
+     "hint": 5,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    }
+   },
+   "translated": 433
+  },
+  {
+   "lang": "pl",
+   "layer": "back-translation",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "c8c439010c20bfcd",
+   "pairs": 5,
+   "shared": 2,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 380,
+    "checks": {
+     "number": {
+      "flags": 3,
+      "strongFlags": 2,
+      "flagged": 3,
+      "strongFlagged": 2
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 15,
+      "strongFlags": 6,
+      "flagged": 15,
+      "strongFlagged": 6
+     },
+     "passage": {
+      "flags": 5,
+      "strongFlags": 2,
+      "flagged": 5,
+      "strongFlagged": 2
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 2,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 15,
+     "off": 0
+    },
+    "passage": {
+     "main": 2,
+     "hint": 3,
+     "off": 0
+    }
+   },
+   "translated": 342
+  },
+  {
+   "lang": "ar",
+   "layer": "back-translation",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "90871f24f05d55ed",
+   "pairs": 5,
+   "shared": 5,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 399,
+    "checks": {
+     "number": {
+      "flags": 5,
+      "strongFlags": 4,
+      "flagged": 5,
+      "strongFlagged": 4
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 26,
+      "strongFlags": 7,
+      "flagged": 26,
+      "strongFlagged": 7
+     },
+     "passage": {
+      "flags": 6,
+      "strongFlags": 2,
+      "flagged": 6,
+      "strongFlagged": 2
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 4,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 13,
+     "off": 13
+    },
+    "passage": {
+     "main": 0,
+     "hint": 6,
+     "off": 0
+    }
+   },
+   "translated": 346
+  },
+  {
+   "lang": "hi",
+   "layer": "back-translation",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "884b0fa66ad948fe",
+   "pairs": 1,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 1,
+    "sentences": 19,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 0,
+     "hint": 1,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "passage": {
+     "main": 0,
+     "hint": 0,
+     "off": 1
+    }
+   },
+   "translated": 24
+  },
+  {
+   "lang": "ur",
+   "layer": "back-translation",
+   "part": "untouched",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "de06fa673d71ecdc",
+   "pairs": 5,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "intact": {
+    "documents": 5,
+    "sentences": 291,
+    "checks": {
+     "number": {
+      "flags": 2,
+      "strongFlags": 2,
+      "flagged": 1,
+      "strongFlagged": 1
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 12,
+      "strongFlags": 1,
+      "flagged": 12,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 4,
+      "strongFlags": 2,
+      "flagged": 4,
+      "strongFlagged": 2
+     }
+    }
+   },
+   "shown": {
+    "number": {
+     "main": 2,
+     "hint": 0,
+     "off": 0
+    },
+    "date": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "time": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "link": {
+     "main": 0,
+     "hint": 0,
+     "off": 0
+    },
+    "negation": {
+     "main": 4,
+     "hint": 8,
+     "off": 0
+    },
+    "passage": {
+     "main": 2,
+     "hint": 2,
+     "off": 0
+    }
+   },
+   "translated": 259
+  },
+  {
+   "lang": "es",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 27,
+     "caught": 27,
+     "strong": 27
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 16,
+     "caught": 16,
+     "strong": 16
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 10,
+     "strong": 10,
+     "noted": 10
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 32,
+     "caught": 28,
+     "strong": 26
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 36,
+     "caught": 29,
+     "strong": 25
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 144,
+     "caught": 142,
+     "strong": 126
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 82,
+     "caught": 82,
+     "strong": 67
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 136,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "ar",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 17
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 15,
+     "caught": 15,
+     "strong": 12
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 17
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 16
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 10,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 3,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3,
+     "noted": 0
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 22,
+     "caught": 18,
+     "strong": 16
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 17,
+     "caught": 12,
+     "strong": 8
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 109,
+     "caught": 102,
+     "strong": 86
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 25,
+     "caught": 25,
+     "strong": 23
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 136,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 145,
+     "caught": 93,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "hi",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 1,
+   "shared": 1,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 14,
+     "strong": 14
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 28,
+     "strong": 27
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 23,
+     "caught": 22,
+     "strong": 22,
+     "noted": 22
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 5,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 9,
+     "strong": 9,
+     "noted": 9
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 7,
+     "caught": 7,
+     "strong": 2
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 8,
+     "caught": 7,
+     "strong": 6
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 65,
+     "caught": 63,
+     "strong": 58
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 38,
+     "caught": 38,
+     "strong": 34
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 70,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 82,
+     "caught": 67,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ur",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 19,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 12,
+     "caught": 12,
+     "strong": 12
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 18,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 18,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 8,
+     "strong": 8,
+     "noted": 8
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 1,
+     "strong": 1,
+     "noted": 1
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 1,
+     "strong": 1,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 26,
+     "caught": 26,
+     "strong": 24
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 19,
+     "caught": 19,
+     "strong": 18
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 124,
+     "caught": 121,
+     "strong": 113
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 94,
+     "caught": 94,
+     "strong": 88
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 145,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 118,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 1,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "bn",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 20
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 19
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 13,
+     "strong": 13,
+     "noted": 13
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 4,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 30,
+     "caught": 24,
+     "strong": 17
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 12,
+     "caught": 12,
+     "strong": 8
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 140,
+     "caught": 136,
+     "strong": 107
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 51,
+     "caught": 49,
+     "strong": 43
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 129,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 21,
+     "caught": 21,
+     "strong": 20
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 13,
+     "caught": 13,
+     "strong": 13
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 19
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 19,
+     "strong": 19
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 7,
+     "strong": 7,
+     "noted": 7
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 4,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 1,
+     "strong": 1,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 23,
+     "caught": 20,
+     "strong": 15
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 29,
+     "caught": 25,
+     "strong": 18
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 101,
+     "caught": 100,
+     "strong": 88
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 70,
+     "caught": 70,
+     "strong": 56
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 135,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 131,
+     "caught": 117,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "uk",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 13,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "pt",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 18,
+     "caught": 18,
+     "strong": 16
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 7,
+     "caught": 7,
+     "strong": 7
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 17,
+     "caught": 17,
+     "strong": 17
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 17,
+     "caught": 17,
+     "strong": 17
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 8,
+     "caught": 8,
+     "strong": 8,
+     "noted": 8
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 4,
+     "caught": 4,
+     "strong": 4,
+     "noted": 3
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 23,
+     "caught": 21,
+     "strong": 17
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 27,
+     "caught": 22,
+     "strong": 17
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 125,
+     "caught": 123,
+     "strong": 100
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 64,
+     "caught": 63,
+     "strong": 49
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 137,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "tr",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "fa",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "gu",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 1,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 14,
+     "strong": 14
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 27,
+     "strong": 27
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 28,
+     "caught": 28,
+     "strong": 27
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 23,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 10,
+     "strong": 10,
+     "noted": 10
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 70,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 82,
+     "caught": 66,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 89,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ta",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "bg",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "lt",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "hu",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "ru",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 13,
+   "shared": 2,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 3,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 39,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 95,
+     "caught": 85,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 63,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "sq",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 1,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 23,
+     "caught": 23,
+     "strong": 22
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 20,
+     "strong": 19
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 20,
+     "caught": 19,
+     "strong": 19
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 1,
+     "strong": 0
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 1,
+     "strong": 1
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 9,
+     "caught": 4,
+     "strong": 4,
+     "noted": 4
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 5,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 90,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 73,
+     "caught": 36,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 100,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "zh",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 6,
+   "shared": 2,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 14,
+     "strong": 14
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 4,
+     "caught": 4,
+     "strong": 4
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 10,
+     "caught": 10,
+     "strong": 10
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 10,
+     "caught": 10,
+     "strong": 10
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 2,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 9,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 86,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 114,
+     "caught": 76,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 113,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "so",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "pa",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 5,
+   "shared": 2,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 14,
+     "caught": 14,
+     "strong": 14
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 8,
+     "caught": 8,
+     "strong": 8
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 13,
+     "caught": 13,
+     "strong": 13
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 13,
+     "caught": 13,
+     "strong": 13
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 8,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0,
+     "noted": 0
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 83,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 72,
+     "caught": 57,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 101,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ps",
+   "layer": "rules",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "pairs": 2,
+   "shared": 0,
+   "checks": [
+    "number",
+    "time",
+    "link",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": []
+  },
+  {
+   "lang": "es",
+   "layer": "back-translation",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "84f0ef84258bcb84",
+   "pairs": 5,
+   "shared": 4,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 32,
+     "caught": 28,
+     "strong": 25
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 36,
+     "caught": 29,
+     "strong": 28
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 144,
+     "caught": 142,
+     "strong": 139
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 82,
+     "caught": 82,
+     "strong": 75
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 131,
+     "strong": 130
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 133,
+     "strong": 105
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 141,
+     "strong": 39
+    }
+   ],
+   "translated": 402
+  },
+  {
+   "lang": "pl",
+   "layer": "back-translation",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "c8c439010c20bfcd",
+   "pairs": 5,
+   "shared": 0,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [],
+   "translated": 259
+  },
+  {
+   "lang": "ar",
+   "layer": "back-translation",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "90871f24f05d55ed",
+   "pairs": 5,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 22,
+     "caught": 18,
+     "strong": 16
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 17,
+     "caught": 16,
+     "strong": 12
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 109,
+     "caught": 107,
+     "strong": 100
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 25,
+     "caught": 24,
+     "strong": 19
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 136,
+     "caught": 118,
+     "strong": 118
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 145,
+     "caught": 138,
+     "strong": 102
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 146,
+     "strong": 37
+    }
+   ],
+   "translated": 370
+  },
+  {
+   "lang": "hi",
+   "layer": "back-translation",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "884b0fa66ad948fe",
+   "pairs": 1,
+   "shared": 1,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 7,
+     "caught": 5,
+     "strong": 4
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 8,
+     "caught": 8,
+     "strong": 7
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 65,
+     "caught": 63,
+     "strong": 60
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 38,
+     "caught": 38,
+     "strong": 32
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 70,
+     "caught": 58,
+     "strong": 57
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 82,
+     "caught": 72,
+     "strong": 58
+    }
+   ],
+   "translated": 164
+  },
+  {
+   "lang": "ur",
+   "layer": "back-translation",
+   "part": "planting",
+   "date": "2026-12-20",
+   "engine": "dd23040fc2dfb191",
+   "model": "de06fa673d71ecdc",
+   "pairs": 5,
+   "shared": 3,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "warnings": {},
+   "most": 150,
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 26,
+     "caught": 26,
+     "strong": 22
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 19,
+     "caught": 19,
+     "strong": 18
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "leaflets",
+     "planted": 124,
+     "caught": 123,
+     "strong": 123
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 94,
+     "caught": 91,
+     "strong": 89
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 145,
+     "caught": 124,
+     "strong": 124
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 135,
+     "strong": 107
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "leaflets",
+     "planted": 150,
+     "caught": 142,
+     "strong": 53
+    }
+   ],
+   "translated": 475
+  }
+ ]
+}

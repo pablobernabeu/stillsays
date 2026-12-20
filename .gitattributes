@@ -1,0 +1,8 @@
+# Every text file keeps Unix line endings, so that a checkout on any machine
+# holds the vendored engine byte for byte as pinned in vendor/bergamot/NOTICE.
+* text=auto eol=lf
+*.wasm binary
+*.png binary
+*.ico binary
+*.woff2 binary
+*.gz binary

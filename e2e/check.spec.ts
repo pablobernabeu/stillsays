@@ -1,0 +1,291 @@
+import { COMPARE, compare, expect, FAITHFUL, fill, heading, hints, LETTER, openExample, pane, places, POLISH, results, test } from './site.ts';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('./');
+});
+
+test('the tool is in view on a laptop without scrolling', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Does it still say the same thing?');
+  await expect(pane(page, 'original')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: COMPARE })).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  for (const side of ['original', 'translation'] as const) {
+    const file = { name: `${side}.txt`, mimeType: 'text/plain', buffer: Buffer.from(side === 'original' ? LETTER.original : LETTER.other) };
+    await page.locator(`#translation-${side === 'original' ? 'original' : 'other'}-file`).setInputFiles(file);
+    await expect(page.getByRole('region', { name: `Text of ${side}.txt` })).toBeVisible();
+  }
+  await expect(page.getByRole('button', { name: COMPARE })).toBeInViewport({ ratio: 1 });
+});
+
+test('the first page does not wait for the engine or the translator', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.reload();
+  await expect(pane(page, 'original')).toBeVisible();
+  // The engine is fetched last, once the page has nothing else to do.
+  await expect.poll(() => asked.filter((path) => path.endsWith('.js')).at(-1)).toBe('/stillsays/background.js');
+  expect(asked.filter((path) => path.includes('translat'))).toEqual([]);
+});
+
+test('pasted texts give one place, with both passages, a thread and a question', async ({ page }) => {
+  await compare(page, LETTER);
+  await expect(page.getByLabel('Language of the translation')).toHaveValue('es');
+  await expect(heading(page)).toHaveText('1 place to look at');
+  const card = places(page).first();
+  await expect(card).toContainText('The English says ‘01632 960 147’ and the Spanish says ‘01632 960 174’.');
+  await expect(card.locator('mark')).toContainText(['01632 960 147', '5 May', '01632 960 174', '5 de mayo']);
+  await expect(card.locator('svg path').first()).toBeAttached();
+  await expect(card).toContainText('Should the Spanish say ‘01632 960 147’ here, as the English does?');
+});
+
+test('a pair without findings gets the agreed sentence and still the limits', async ({ page }) => {
+  await compare(page, FAITHFUL);
+  await expect(heading(page)).toHaveText('Nothing found by these checks. This does not mean that the translation is right.');
+  await expect(results(page)).toContainText('something left out, the checks pointed to only about 1 in 4.');
+  await expect(page.getByRole('heading', { name: 'What these checks miss' })).toBeVisible();
+  await expect(results(page)).toContainText('checked by a qualified translator who did not make it');
+  await expect(results(page)).toContainText('Headers and footers of Word files');
+  await expect(results(page)).toContainText('Decimals written with a raised dot');
+});
+
+test('a possible lost ‘not’ is announced and in view, also where it is only a hint', async ({ page }) => {
+  await compare(page, POLISH);
+  await expect(heading(page)).toHaveText('1 place to look at');
+  await expect(results(page)).toContainText('1 weaker hint follows them, about a possible lost or added ‘not’.');
+  const hint = hints(page).locator('.place');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('You do not have to pay for the trip.');
+  await expect(hints(page)).toContainText('a lost ‘not’ turns a sentence into its opposite');
+  // The steps reach it as well.
+  await page.getByRole('button', { name: 'Previous' }).click();
+  await expect(hint.getByRole('heading')).toBeFocused();
+});
+
+test('the limits carry the measured figures for the language, and their link leaves the texts alone', async ({ page, context }) => {
+  await compare(page, LETTER);
+  const limits = results(page).locator('.limits');
+  await expect(limits).toContainText(/missed about\s1\sin\s\d+ lost negatives in Spanish \(420 tested\)/);
+  await expect(limits).toContainText(/raised \d\.\d false flags on average, .* among the main findings/);
+  const [opened] = await Promise.all([
+    context.waitForEvent('page'),
+    limits.getByRole('link', { name: 'All the test figures for Spanish' }).click(),
+  ]);
+  await expect(opened).toHaveURL(/evidence\.html#es$/);
+  await expect(opened.getByRole('table', { name: 'Planted errors in Spanish' })).toBeVisible();
+  await opened.close();
+  await expect(places(page)).toHaveCount(1);
+});
+
+test('a language without tests says so, and gives hints only', async ({ page }) => {
+  await fill(page, { ...LETTER, other: 'Bitte rufen Sie vor dem 5. Mai an: 01632 960 174. Das Büro ist am Montag geschlossen.' });
+  const language = page.getByLabel('Language of the translation');
+  await expect(language).toHaveValue('de');
+  await expect(language.locator('optgroup[label="Not tested yet"] option').filter({ hasText: 'German' })).toHaveCount(1);
+  await expect(page.getByText('The checks have not been tested in German, so everything that they find is shown as a hint.')).toBeVisible();
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(heading(page)).toHaveText(/^\d+ weaker hints? to look at$/);
+  await expect(hints(page).locator('.place')).not.toHaveCount(0);
+  await expect(places(page).filter({ hasText: '01632 960 174' }).first()).toBeVisible();
+  await expect(results(page).getByRole('link', { name: /test figures/ })).toHaveCount(0);
+});
+
+test('the examples list planted errors and say what the checks never find', async ({ page }) => {
+  await openExample(page, /Appointment letter/);
+  const note = results(page).locator('.results-example');
+  await expect(note).toContainText(/has \w+ planted errors, and the checks list \w+ of them as main findings\./);
+  await expect(note).toContainText('The checks never find');
+  await expect(places(page).first()).toBeVisible();
+});
+
+test('an example promises a later finding only where the translation is on offer', async ({ page }) => {
+  // The models are fetched before a build, and a copy of the site may lack some of them.
+  for (const example of [/Appointment letter/, /Holiday club/]) {
+    await openExample(page, example);
+    await expect(results(page).locator('.translation')).toContainText(/Also translate it back|has no translation model/);
+    const offers = await results(page).getByRole('button', { name: /Also translate it back/ }).count();
+    const note = (await results(page).locator('.results-example').textContent()) ?? '';
+    expect(note.includes('after the translation into English')).toBe(offers > 0);
+  }
+});
+
+test('the Urdu example reads from right to left, and the English around it does not', async ({ page }) => {
+  await openExample(page, /Holiday club/);
+  await expect(pane(page, 'translation')).toHaveAttribute('dir', 'rtl');
+  const card = places(page).filter({ hasText: '16 July' }).first();
+  await expect(card.getByRole('heading')).toContainText('۲۶ جولائی');
+  const urdu = card.locator('.column-other [lang="ur"]').first();
+  await expect(urdu).toHaveAttribute('dir', 'rtl');
+  expect(await urdu.evaluate((node) => getComputedStyle(node).textAlign)).toMatch(/right|start/);
+  await expect(card.locator('mark', { hasText: '۲۶ جولائی' })).toBeVisible();
+});
+
+test('two English versions are compared under Rewrite', async ({ page }) => {
+  await page.getByRole('tab', { name: 'Rewrite' }).click();
+  const original = 'Residents must register by 19 March 2027 in order to keep the service.';
+  await compare(page, { original, other: 'You should register by 19 March 2027 if you want to keep the service.' }, 'rewrite');
+  await expect(places(page).first()).toContainText('The original says ‘must’ and the rewrite says ‘should’.');
+  await expect(places(page).first()).toContainText('Ask the author');
+  await expect(results(page).getByRole('button', { name: /Also translate/ })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Rewrite' })).toHaveAttribute('aria-selected', 'true');
+});
+
+test('texts under the wrong tab can be moved, and what was there can be brought back', async ({ page }) => {
+  await page.getByRole('tab', { name: 'Rewrite' }).click();
+  await fill(page, { original: 'My earlier original.', other: 'My earlier rewrite.' }, 'rewrite');
+  await page.getByRole('tab', { name: 'Translation' }).click();
+  const english = 'You must reply by 5 May 2027, and you must bring your letter with you to the office.';
+  await fill(page, { original: english, other: english.replaceAll('must', 'should') });
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'belong under Rewrite' })).toBeVisible();
+  await page.getByRole('button', { name: 'Move both texts to Rewrite' }).click();
+  await expect(page.getByRole('tab', { name: 'Rewrite' })).toHaveAttribute('aria-selected', 'true');
+  await expect(places(page).first()).toContainText('‘must’');
+  await page.getByRole('button', { name: 'Put them back' }).click();
+  await expect(pane(page, 'rewrite')).toHaveValue('My earlier rewrite.');
+});
+
+test('an empty side and an unknown language are explained where they are', async ({ page }) => {
+  await pane(page, 'original').fill(LETTER.original);
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(page.getByText('Add the translation first.')).toBeVisible();
+  await expect(pane(page, 'translation')).toBeFocused();
+
+  await pane(page, 'translation').fill('01632 960 147');
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(page.getByText('Choose the language of the translation.')).toBeVisible();
+  const language = page.getByLabel('Language of the translation');
+  await expect(language).toBeFocused();
+  await language.selectOption({ label: 'Another language' });
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(results(page)).toBeVisible();
+});
+
+test('a short original keeps English, unless the other side is English', async ({ page }) => {
+  const language = page.getByLabel('Language of the original');
+  await pane(page, 'original').fill('Please call 01632 960 147.');
+  await page.waitForTimeout(400);
+  await expect(language).toHaveValue('en');
+  await pane(page, 'translation').fill(LETTER.other);
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(results(page)).toBeVisible();
+
+  await fill(page, { original: 'Llame: 01632 960 147.', other: LETTER.original });
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(page.getByText('Choose the language of the original.')).toBeVisible();
+});
+
+test('a language that the user chose is not undone by a guess', async ({ page }) => {
+  await pane(page, 'translation').fill(LETTER.other);
+  const language = page.getByLabel('Language of the translation');
+  await expect(language).toHaveValue('es');
+  await language.selectOption('pt');
+  await pane(page, 'translation').press('End');
+  await pane(page, 'translation').pressSequentially(' Gracias.');
+  await page.waitForTimeout(400);
+  await expect(language).toHaveValue('pt');
+});
+
+test('replaced texts can be brought back', async ({ page }) => {
+  await fill(page, LETTER);
+  await page.getByRole('button', { name: /Appointment letter/ }).click();
+  await page.getByRole('button', { name: 'Put them back' }).click();
+  await expect(pane(page, 'original')).toHaveValue(LETTER.original);
+  await page.getByRole('button', { name: 'Clear both' }).click();
+  await expect(pane(page, 'translation')).toHaveValue('');
+  await page.getByRole('button', { name: 'Put them back' }).click();
+  await expect(pane(page, 'translation')).toHaveValue(LETTER.other);
+});
+
+test('nothing about the texts is stored', async ({ page }) => {
+  await compare(page, LETTER);
+  await places(page).getByRole('button', { name: 'Fine as it is' }).click();
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await page.getByRole('button', { name: 'Questions for your translator' }).click();
+  const stored = await page.evaluate(async () => ({
+    local: { ...localStorage },
+    session: { ...sessionStorage },
+    databases: await indexedDB.databases(),
+    cookies: document.cookie,
+    kept: (await Promise.all((await caches.keys()).map(async (name) => (await caches.open(name)).keys()))).flat().length,
+    history: history.state as unknown,
+    address: location.hash + location.search,
+  }));
+  expect(stored).toEqual({
+    local: { 'stillsays-theme': 'dark' }, session: {}, databases: [], cookies: '', kept: 0, history: { sheet: true }, address: '',
+  });
+});
+
+test('300 sentences are compared without freezing the page', async ({ page }) => {
+  const line = (n: number): Record<'en' | 'es', string> => ({
+    en: `Room ${n} opens at 9.30am on ${(n % 28) + 1} May and holds ${n + 40} people with their bags.`,
+    es: `La sala ${n} abre a las 9:30 el ${(n % 28) + 1} de mayo y tiene sitio para ${n + (n % 10 === 0 ? 41 : 40)} personas con sus bolsas.`,
+  });
+  const lines = Array.from({ length: 300 }, (_, index) => line(index + 100));
+  await fill(page, { original: lines.map(({ en }) => en).join('\n'), other: lines.map(({ es }) => es).join('\n') });
+  await page.evaluate(() => {
+    const tasks: number[] = [];
+    new PerformanceObserver((list) => tasks.push(...list.getEntries().map(({ duration }) => duration))).observe({ type: 'longtask' });
+    Object.assign(globalThis, { tasks });
+  });
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(heading(page)).toHaveText('30 places to look at', { timeout: 20_000 });
+  const longest = await page.evaluate(() => Math.max(0, ...(globalThis as unknown as { tasks: number[] }).tasks));
+  test.info().annotations.push({ type: 'longest task', description: `${Math.round(longest)} ms` });
+  expect(longest).toBeLessThan(1000);
+});
+
+test('a text that is too long to compare is refused with advice', async ({ page }) => {
+  await pane(page, 'translation').fill('Otra línea de la lista, que es muy larga y no termina nunca.');
+  // Typing so many lines takes the browser of the tests a minute, and pasting them none.
+  await pane(page, 'original').evaluate((field: HTMLTextAreaElement) => {
+    field.value = 'Another line of the list.\n\n'.repeat(3001);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.getByRole('button', { name: COMPARE }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'One of the texts has 3,001 sentences' })).toContainText('Compare them in parts');
+  await expect(pane(page, 'original')).not.toHaveValue('');
+});
+
+test.describe('two texts that make no useful pair', () => {
+  const paragraphs = (texts: string[]): string => texts.join('\n\n');
+  const ENGLISH = [
+    'Your child will spend three days at the centre.', 'The coach leaves the school at 8.15am on Wednesday.',
+    'The trip costs £180 for each child.', 'Please pay the first part by 5 February.',
+    'Each child needs warm clothes and a raincoat.', 'Please do not pack any medicines in the bag.',
+    'We will call you if your child is ill.', 'Please return the form by 29 January.',
+    'You can reach the school office on 01632 960 148.', 'We look forward to a good trip with your children.',
+  ];
+  const SPANISH = [
+    'Su hijo pasará tres días en el centro.', 'El autocar sale del colegio a las 8:15 el miércoles.',
+    'El viaje cuesta 180 £ por cada niño.', 'Por favor, pague la primera parte antes del 5 de febrero.',
+    'Cada niño necesita ropa de abrigo y un impermeable.', 'Por favor, no ponga medicamentos en la bolsa.',
+    'Le llamaremos si su hijo está enfermo.', 'Por favor, devuelva el formulario antes del 29 de enero.',
+    'Puede llamar a la oficina del colegio al 01632 960 148.', 'Esperamos hacer un buen viaje con sus hijos.',
+  ];
+
+  test('the same text twice is said to be the same', async ({ page }) => {
+    await page.getByRole('tab', { name: 'Rewrite' }).click();
+    await compare(page, { original: paragraphs(ENGLISH), other: paragraphs(ENGLISH) }, 'rewrite');
+    await expect(heading(page)).toHaveText('The two versions are exactly the same');
+    await expect(results(page)).toContainText('check that you chose the right files');
+  });
+
+  test('a text that stops early is named, with its last words', async ({ page }) => {
+    await compare(page, { original: paragraphs(ENGLISH), other: paragraphs(SPANISH.slice(0, 4)) });
+    const warning = results(page).locator('.results-warnings');
+    await expect(warning).toContainText(/^The Spanish seems to stop early, after ‘Por favor, pague la primera parte antes del 5 de febrero’\. Nothing in it corresponds to the last [56] passages of the English\./);
+  });
+
+  test('two texts about different things are called in question', async ({ page }) => {
+    const cats = [
+      'Los gatos duermen casi todo el día y cazan de noche.', 'Los trenes de vapor fueron sustituidos por los eléctricos.',
+      'La receta lleva 400 gramos de harina y dos huevos.', 'El museo abrió sus puertas en 1897.',
+      'La lluvia cayó sin parar sobre la ciudad vieja.', 'El pintor vivió en una casa pequeña junto al mar.',
+      'Los peces de colores necesitan agua limpia.', 'La orquesta tocó hasta las 23:45.',
+      'El puente mide 312 metros y tiene nueve arcos.', 'Las abejas hacen miel con el polen de las flores.',
+    ];
+    await compare(page, { original: paragraphs(ENGLISH), other: paragraphs(cats) });
+    await expect(heading(page)).toHaveText('These two texts may not belong together');
+  });
+});

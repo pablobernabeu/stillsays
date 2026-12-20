@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About StillSays</title>
+    <meta name="description" content="Who StillSays is for, what it does and does not do, how its privacy can be tested, and its sources and licences.">
+    <link rel="canonical" href="https://pablobernabeu.github.io/stillsays/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StillSays">
+    <meta property="og:title" content="About StillSays">
+    <meta property="og:description" content="Who StillSays is for, what it does and does not do, how its privacy can be tested, and its sources and licences.">
+    <meta property="og:url" content="https://pablobernabeu.github.io/stillsays/about.html">
+    <meta property="og:image" content="https://pablobernabeu.github.io/stillsays/social.png">
+    <meta property="og:image:alt" content="An English sentence above its Spanish translation. Threads join the time and the date, and the thread from the word ‘not’ is broken.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1b29" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="theme.js"></script>
+    <script type="module" src="main.js"></script>
+  </head>
+  <body data-page="about">
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-head">
+      <a class="wordmark" href="./">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+          <path class="mark-held" d="M3 9.5h10c5 0 5 2.4 4.3 5"/>
+          <path class="mark-lost" d="M29 22.5H19c-5 0-5-2.4-4.3-5"/>
+        </svg>
+        <span>StillSays</span>
+      </a>
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="./">Check</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" hidden></button>
+    </header>
+    <main id="content" class="reading" tabindex="-1">
+      <h1>About StillSays</h1>
+      <p class="lead">StillSays is for people who have to send out a version that they cannot fully check: staff in councils, clinics, schools and charities who commission translated letters, research teams with translated information sheets, and anybody who has had a text simplified or polished by somebody else or by a chatbot.</p>
+
+      <h2 id="does">What it does</h2>
+      <p>It pairs the passages of the two versions and compares what can be compared by rule: numbers, dates, times, links, addresses and negatives, and in rewrites the words that say what is required. Each difference becomes a question that you can put to a speaker of the language or to the author.</p>
+      <p>If you ask for it, a small translation model turns the other language back into rough English on your computer. That helps you to find your place in a text that you cannot read, and it lets the checks look for missing sentences.</p>
+
+      <h2 id="does-not">What it does not do</h2>
+      <p>It does not say whether a translation is right, and it gives no score. It misses some of the errors that it looks for, and the <a href="evidence.html">evidence page</a> says how many in each language. It does not look at names, tone, fluency, wrong words, who is to do what, or conditions such as ‘only if’. It cannot read scans, PDF files or the headers and footers of Word files.</p>
+
+      <h2 id="not-for">Who should not rely on it</h2>
+      <p>Do not rely on StillSays where a mistake could harm somebody, as in health information for patients, consent forms, medicines, legal notices, safety instructions and emergencies. Such a translation needs a check by a qualified translator who did not make it, and no result on this site changes that.</p>
+      <p>It is also of little use when nobody can answer the questions that it raises, and it cannot tell a good translator from a bad one. An empty list means only that these checks found nothing.</p>
+
+      <h2 id="chatbots">StillSays and chatbots</h2>
+      <p>In a <a href="evidence.html#chatbot">small test</a>, a general chatbot pointed to more than StillSays did, including wrong words, which StillSays cannot see. The chatbot receives the text, and StillSays does not send it anywhere. StillSays is for texts that may not be sent to such a service, for offices where one is not allowed, and for a check that gives the same answer every time, with published error rates. If your text is not confidential, using both is better than using either.</p>
+
+      <h2 id="privacy">Privacy, and how to test it</h2>
+      <p>Your documents stay on your computer. The site has no server that could receive them, no account, no cookies and no visitor statistics. It remembers two things in your browser, the light or dark theme and the last tab that you used, and it keeps a copy of its own files so that it works without a connection.</p>
+      <p>You need not take that on trust.</p>
+      <ol class="steps-list">
+        <li>Open the first page and wait a few seconds.</li>
+        <li>Turn off the connection: disconnect the Wi-Fi, or unplug the cable.</li>
+        <li>Compare two documents. Everything works as before, and with the connection off nothing can leave the computer.</li>
+      </ol>
+      <p>The translation into English also works offline once its model has been downloaded. For a technical check, the page carries a security policy that allows connections to its own site only, and the network panel of the browser shows every request.</p>
+      <p>The site is hosted by GitHub Pages. As with any website, GitHub sees the internet address of a computer that opens a page. It does not see what you type there.</p>
+
+      <h2 id="licences">Sources and licences</h2>
+      <ul>
+        <li>The code of StillSays is open under the <a href="https://github.com/pablobernabeu/stillsays/blob/main/LICENSE">MIT licence</a>.</li>
+        <li>The translation engine and its models are those of <a href="https://github.com/mozilla/translations">Firefox Translations</a>, under the Mozilla Public License 2.0. The <a href="engine/LICENSE">licence</a> and the <a href="engine/NOTICE">notice</a> are served with them.</li>
+        <li>The typefaces are <a href="fonts/OFL-Spectral.txt">Spectral</a>, <a href="fonts/OFL-Inter.txt">Inter</a> and <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>, each under the SIL Open Font License 1.1.</li>
+        <li>The tests use WMT24++, WMT24 MQM and Bio-MQM (all Apache-2.0), FLORES-200 and NTREX-128 (both CC BY-SA 4.0), TICO-19 (CC0), and guidance and translated leaflets from GOV.UK (Open Government Licence v3.0), with letters and rewrites written by language models. The <a href="evidence.html#sources">evidence page</a> has the details.</li>
+      </ul>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <p>The site aims to meet level AA of the Web Content Accessibility Guidelines 2.2. Every page is tested with an automatic checker in the light and the dark theme, and the main paths are tested with the keyboard alone. The threads are decoration: each card says in words what they show, and marked words differ in shape as well as colour.</p>
+      <p>Two limits are known. The site has not been tested by people who use a screen reader every day, and the English versions made by the translation model can contain mistakes that a screen reader will read out as they are. If something does not work for you, please <a href="https://github.com/pablobernabeu/stillsays/issues">report it</a>.</p>
+
+      <h2 id="contact">Author and contact</h2>
+      <p>StillSays is developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Problems, missed errors and corrections to the word lists are welcome as <a href="https://github.com/pablobernabeu/stillsays/issues">issues on GitHub</a>. Issues are public, so please change names and other details in any example.</p>
+      <p>A sister project, <a href="https://github.com/pablobernabeu/what-it-said">What It Said</a>, keeps a dated public record of changes in the wording of GOV.UK guidance.</p>
+    </main>
+    <footer class="site-foot">
+      <p>Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Free to use, with open code under the MIT licence.</p>
+      <p><a href="https://github.com/pablobernabeu/stillsays">Code</a> <a href="https://github.com/pablobernabeu/stillsays/issues">Report a problem</a> <a href="about.html#privacy">Privacy</a> <a href="about.html#accessibility">Accessibility</a></p>
+    </footer>
+  </body>
+</html>

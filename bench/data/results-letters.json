@@ -1,0 +1,3100 @@
+{
+ "about": "The 48 invented letters of letters.json, eight in each language. Counts on correct text, then errors planted one at a time in the letters whose two sides were cut alike.",
+ "version": "0.2.0",
+ "engine": "dd23040fc2dfb191",
+ "results": [
+  {
+   "lang": "es",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 240,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 3,
+      "strongFlags": 1,
+      "flagged": 3,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 90,
+     "caught": 90,
+     "strong": 89
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 49,
+     "caught": 49,
+     "strong": 48
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 70,
+     "caught": 70,
+     "strong": 68
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 77,
+     "caught": 77,
+     "strong": 75
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 31,
+     "strong": 31
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 15,
+     "caught": 15,
+     "strong": 15
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 15,
+     "caught": 15,
+     "strong": 15
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 8,
+     "strong": 8
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 31,
+     "strong": 31,
+     "noted": 31
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 13,
+     "caught": 13,
+     "strong": 13,
+     "noted": 13
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 20,
+     "caught": 18,
+     "strong": 18,
+     "noted": 18
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 7,
+     "strong": 7,
+     "noted": 7
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 18
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 24,
+     "strong": 20
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 28,
+     "strong": 24
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 19,
+     "caught": 19,
+     "strong": 16
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 92,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 135,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 103,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 31,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 1,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "84f0ef84258bcb84",
+   "translated": 276,
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 240,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 3,
+      "strongFlags": 1,
+      "flagged": 3,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 2,
+      "strongFlags": 1,
+      "flagged": 2,
+      "strongFlagged": 1
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 20
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 23,
+     "strong": 19
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 27,
+     "strong": 26
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 19,
+     "caught": 19,
+     "strong": 17
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 92,
+     "caught": 83,
+     "strong": 79
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 130,
+     "strong": 79
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 103,
+     "caught": 102,
+     "strong": 69
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 31,
+     "strong": 25
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 6
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 13,
+     "strong": 10
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 238,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 2,
+      "strongFlags": 1,
+      "flagged": 2,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 103,
+     "caught": 103,
+     "strong": 101
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 58,
+     "caught": 58,
+     "strong": 58
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 87,
+     "caught": 87,
+     "strong": 87
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 91,
+     "caught": 91,
+     "strong": 90
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 1,
+     "caught": 1,
+     "strong": 1
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 22
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 28,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 30,
+     "strong": 30,
+     "noted": 30
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 12,
+     "strong": 12,
+     "noted": 12
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 18,
+     "caught": 16,
+     "strong": 16,
+     "noted": 16
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 13,
+     "caught": 9,
+     "strong": 9,
+     "noted": 9
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 24,
+     "strong": 18
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 16,
+     "strong": 12
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 17,
+     "strong": 15
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 8,
+     "strong": 7
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 72,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 140,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 92,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 34,
+     "caught": 34,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 2,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 16,
+     "caught": 5,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "66819fc214fc526c",
+   "translated": 259,
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 238,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 2,
+      "strongFlags": 1,
+      "flagged": 2,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 13,
+      "strongFlags": 0,
+      "flagged": 13,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 25,
+     "strong": 23
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 16,
+     "strong": 14
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 17,
+     "strong": 17
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 7,
+     "strong": 7
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 72,
+     "caught": 71,
+     "strong": 68
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 129,
+     "strong": 78
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 92,
+     "caught": 89,
+     "strong": 48
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 34,
+     "caught": 33,
+     "strong": 30
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 5,
+     "strong": 5
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 4,
+     "strong": 3
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 16,
+     "caught": 16,
+     "strong": 13
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 6,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 229,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 2,
+      "strongFlags": 1,
+      "flagged": 2,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 64,
+     "caught": 64,
+     "strong": 64
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 36,
+     "caught": 36,
+     "strong": 35
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 50,
+     "caught": 50,
+     "strong": 50
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 54,
+     "caught": 54,
+     "strong": 54
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 1,
+     "caught": 1,
+     "strong": 1
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 18,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 18,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 22
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 12,
+     "strong": 11
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 12,
+     "strong": 12
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 6
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 16,
+     "strong": 16,
+     "noted": 16
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 11,
+     "strong": 11,
+     "noted": 11
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 11,
+     "caught": 10,
+     "strong": 10,
+     "noted": 10
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 3,
+     "noted": 3
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 17,
+     "strong": 10
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 10,
+     "strong": 8
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 17
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 4
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 63,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 138,
+     "caught": 121,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 76,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 23,
+     "caught": 23,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 6,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "c8c439010c20bfcd",
+   "translated": 240,
+   "most": 150,
+   "letters": 8,
+   "shared": 6,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 229,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 5,
+      "strongFlags": 2,
+      "flagged": 5,
+      "strongFlagged": 2
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 17,
+     "strong": 12
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 11,
+     "strong": 8
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 22
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 6
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 63,
+     "caught": 61,
+     "strong": 59
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 138,
+     "caught": 125,
+     "strong": 70
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 76,
+     "caught": 68,
+     "strong": 58
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 23,
+     "caught": 23,
+     "strong": 13
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 4,
+     "strong": 3
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 5
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 12,
+     "strong": 7
+    }
+   ]
+  },
+  {
+   "lang": "ar",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 255,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 6,
+      "strongFlags": 1,
+      "flagged": 6,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 93,
+     "caught": 93,
+     "strong": 91
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 52,
+     "caught": 52,
+     "strong": 50
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 75,
+     "caught": 75,
+     "strong": 75
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 81,
+     "caught": 81,
+     "strong": 81
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 2,
+     "caught": 1,
+     "strong": 0
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 27,
+     "caught": 27,
+     "strong": 27
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 27,
+     "caught": 27,
+     "strong": 27
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 29,
+     "strong": 29
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 29,
+     "strong": 29,
+     "noted": 29
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 10,
+     "strong": 10,
+     "noted": 10
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 19,
+     "strong": 19,
+     "noted": 19
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 7,
+     "noted": 6
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 18,
+     "strong": 10
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 11,
+     "caught": 9,
+     "strong": 6
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 28,
+     "caught": 28,
+     "strong": 23
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 7,
+     "strong": 5
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 82,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 129,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 88,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 4,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 30,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 4,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 1,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 5,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ar",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "90871f24f05d55ed",
+   "translated": 267,
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 255,
+    "checks": {
+     "number": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 15
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 11,
+     "caught": 9,
+     "strong": 5
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 28,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 7,
+     "caught": 5,
+     "strong": 4
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 82,
+     "caught": 78,
+     "strong": 74
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 133,
+     "strong": 80
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 88,
+     "caught": 87,
+     "strong": 69
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 1
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 31,
+     "caught": 31,
+     "strong": 23
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 14,
+     "caught": 13,
+     "strong": 9
+    }
+   ]
+  },
+  {
+   "lang": "hi",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 208,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 91,
+     "caught": 91,
+     "strong": 90
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 40,
+     "caught": 40,
+     "strong": 40
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 78,
+     "caught": 78,
+     "strong": 76
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 81,
+     "caught": 81,
+     "strong": 80
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 2,
+     "caught": 2,
+     "strong": 0
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 20,
+     "caught": 20,
+     "strong": 20
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 24
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 9,
+     "strong": 9
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 8,
+     "strong": 8
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 33,
+     "caught": 32,
+     "strong": 32,
+     "noted": 32
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 18,
+     "caught": 15,
+     "strong": 15,
+     "noted": 15
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 17,
+     "caught": 15,
+     "strong": 15,
+     "noted": 15
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 9,
+     "caught": 8,
+     "strong": 8,
+     "noted": 8
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 14
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 20,
+     "strong": 18
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 28,
+     "strong": 24
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 20
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 72,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 128,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 96,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 2,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 2,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 5,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "hi",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "884b0fa66ad948fe",
+   "translated": 247,
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 208,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 15
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 19
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 28,
+     "strong": 28
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 24,
+     "caught": 24,
+     "strong": 21
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 72,
+     "caught": 67,
+     "strong": 62
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 138,
+     "strong": 86
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 96,
+     "caught": 93,
+     "strong": 75
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 14
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 4,
+     "strong": 4
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 4,
+     "strong": 4
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 12,
+     "caught": 12,
+     "strong": 7
+    }
+   ]
+  },
+  {
+   "lang": "ur",
+   "layer": "rules",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 234,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 4,
+      "strongFlags": 1,
+      "flagged": 4,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 101,
+     "caught": 100,
+     "strong": 95
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 40,
+     "caught": 40,
+     "strong": 39
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 78,
+     "caught": 78,
+     "strong": 76
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 85,
+     "caught": 85,
+     "strong": 84
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 5
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 6,
+     "caught": 6,
+     "strong": 5
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 8,
+     "strong": 8
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 32,
+     "caught": 32,
+     "strong": 32,
+     "noted": 32
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 15,
+     "caught": 11,
+     "strong": 11,
+     "noted": 11
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 21,
+     "strong": 21,
+     "noted": 21
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 8,
+     "caught": 4,
+     "strong": 3,
+     "noted": 2
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 22,
+     "strong": 13
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 15,
+     "caught": 14,
+     "strong": 13
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 27,
+     "strong": 22
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 25,
+     "strong": 17
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 80,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 127,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 89,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 4,
+     "caught": 4,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 33,
+     "caught": 32,
+     "strong": 0
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 0
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 3,
+     "strong": 0
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 16,
+     "caught": 5,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ur",
+   "layer": "back-translation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "model": "de06fa673d71ecdc",
+   "translated": 267,
+   "most": 150,
+   "letters": 8,
+   "shared": 8,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": {
+    "documents": 8,
+    "sentences": 234,
+    "checks": {
+     "number": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 4,
+      "strongFlags": 1,
+      "flagged": 4,
+      "strongFlagged": 1
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "warnings": {},
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 22,
+     "caught": 21,
+     "strong": 16
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 15,
+     "caught": 14,
+     "strong": 13
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "letters",
+     "planted": 29,
+     "caught": 28,
+     "strong": 27
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 25,
+     "caught": 22,
+     "strong": 19
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 80,
+     "caught": 76,
+     "strong": 74
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 150,
+     "caught": 130,
+     "strong": 71
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 89,
+     "caught": 86,
+     "strong": 63
+    },
+    {
+     "error": "greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 0
+    },
+    {
+     "error": "sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 4,
+     "strong": 0
+    },
+    {
+     "error": "job-title-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 4,
+     "caught": 4,
+     "strong": 0
+    },
+    {
+     "error": "table-row-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 33,
+     "caught": 32,
+     "strong": 22
+    },
+    {
+     "error": "beside-greeting-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 2,
+     "strong": 2
+    },
+    {
+     "error": "beside-sign-off-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 5,
+     "caught": 5,
+     "strong": 5
+    },
+    {
+     "error": "beside-table-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "letters",
+     "planted": 16,
+     "caught": 14,
+     "strong": 14
+    }
+   ]
+  }
+ ]
+}

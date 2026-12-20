@@ -1,0 +1,1193 @@
+/* The first page: the opening example, the tool, the results and the sheet of questions. */
+
+/* Facts and threads ----------------------------------------------------------- */
+
+.fact {
+  background: none;
+  color: inherit;
+  border-bottom: 2px solid var(--teal);
+}
+.fact-broken,
+.fact-lost {
+  /* The box of a word is taller than its letters, so the wash starts a little lower. */
+  background: linear-gradient(transparent 14%, var(--amber-wash) 14%);
+  border-bottom: 2px dashed var(--amber-line);
+  font-weight: 600;
+}
+.fact-whole {
+  font-weight: inherit;
+}
+/* What stands before a cell of a table, so that a date alone has a meaning. */
+.passage-before {
+  position: relative;
+  z-index: 2;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.threads {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thread {
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}
+.thread-broken,
+.thread-loose {
+  stroke: var(--amber-line);
+  stroke-width: 2;
+}
+.thread-fray {
+  stroke-width: 1;
+}
+
+/* The documents speak in the serif, and the page in the sans. */
+
+.passage,
+.opening-text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+}
+
+.passage:lang(ar),
+.passage:lang(fa),
+.passage:lang(ps),
+.passage:lang(ckb),
+.file-text:lang(ar),
+.file-text:lang(fa),
+.file-text:lang(ps),
+.file-text:lang(ckb),
+textarea:lang(ar),
+textarea:lang(fa),
+textarea:lang(ps),
+textarea:lang(ckb) {
+  font-family: 'Segoe UI', 'Geeza Pro', 'Noto Naskh Arabic', 'Noto Sans Arabic', Tahoma, sans-serif;
+  font-weight: 400;
+  line-height: 2.05;
+}
+/* Nastaliq slopes down along the line and needs more room between lines. */
+.passage:lang(ur),
+.file-text:lang(ur),
+textarea:lang(ur) {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Segoe UI', 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  font-weight: 400;
+  line-height: 2.3;
+}
+.passage:lang(hi),
+.passage:lang(mr),
+.passage:lang(ne),
+.file-text:lang(hi),
+textarea:lang(hi) {
+  font-family: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', Mangal, sans-serif;
+  font-weight: 400;
+}
+.passage:lang(bn),
+.file-text:lang(bn),
+textarea:lang(bn) {
+  font-family: 'Nirmala UI', 'Kohinoor Bangla', 'Noto Sans Bengali', Vrinda, sans-serif;
+  font-weight: 400;
+}
+.passage:lang(pa),
+.passage:lang(gu),
+.passage:lang(ta),
+.passage:lang(ti) {
+  font-family: 'Nirmala UI', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Tamil', Nyala, Ebrima, 'Noto Sans Ethiopic', sans-serif;
+  font-weight: 400;
+}
+
+/* Opening ---------------------------------------------------------------------- */
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(0.75rem, 2vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+.opening h1 {
+  font-size: clamp(2rem, 1.1rem + 2.7vw, 3.125rem);
+  line-height: 1.04;
+}
+.opening-words p {
+  margin-top: 0.9rem;
+  max-width: 31rem;
+  color: var(--soft);
+}
+
+.opening-example {
+  position: relative;
+}
+.opening-line {
+  display: flex;
+  flex-direction: column;
+}
+.opening-line + .opening-line {
+  flex-direction: column-reverse;
+  margin-top: clamp(2.25rem, 4.6vw, 3.5rem);
+}
+.opening-label {
+  color: var(--soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.opening-text {
+  font-size: clamp(1rem, 0.42rem + 2vw, 1.875rem);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.opening-example .fact-joined {
+  border-bottom-width: 1.5px;
+}
+.opening-line + .opening-line .fact-joined {
+  border-top: 1.5px solid var(--teal);
+  border-bottom: 0;
+}
+.opening-example figcaption {
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Drawn once: the threads that hold, then the one that does not. */
+  .opening-example .thread-line {
+    stroke-dasharray: 1;
+    animation: draw 0.7s 0.25s ease-out backwards;
+  }
+  .opening-example .thread-loose .thread-line {
+    animation: draw 0.6s 0.95s ease-in backwards;
+  }
+  .opening-example .thread-fray {
+    animation: appear 0.15s 1.5s backwards;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tabs -------------------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--soft);
+  font: 500 1rem/1.3 var(--sans);
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tool-place {
+  min-height: 27rem;
+}
+.tool-place > .tabs button {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  border-radius: 6px 6px 0 0;
+}
+.tool-place > .tabs button[aria-selected='true'] {
+  border-color: var(--rule);
+  border-bottom-color: var(--sheet);
+  background: var(--sheet);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 3px 0 var(--teal);
+}
+
+/* The two texts ------------------------------------------------------------------- */
+
+.tool-panel {
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 0 6px 6px 6px;
+  background: var(--sheet);
+}
+.tool-hint {
+  margin-bottom: 1rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+.pane-head h3 {
+  margin-right: auto;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.pane-head select {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 14rem;
+  min-height: 2.25rem;
+}
+.pane-head input:focus-visible + label {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.pane-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pane textarea,
+.file-text {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 33vh - 6rem, 14.5rem);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+}
+.pane textarea {
+  resize: vertical;
+}
+.pane textarea::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.pane textarea[aria-invalid='true'] {
+  border: 2px solid var(--amber-line);
+}
+.pane-error:not(:empty) {
+  margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--amber);
+  font-weight: 500;
+}
+.pane-support {
+  min-height: 1.4em;
+  margin-top: 0.45rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.pane.is-offered::after,
+.pane.is-target::after {
+  content: attr(data-drop);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--edge);
+  border-radius: 4px;
+  background: var(--sheet);
+  font-weight: 600;
+}
+.pane.is-target::after {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+}
+
+.file-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+.file-name {
+  margin-right: auto;
+  color: var(--soft);
+}
+.file-name strong {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.file-text {
+  overflow: auto;
+}
+.file-text .block + .block {
+  margin-top: 0.6em;
+}
+.file-note {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.block {
+  white-space: pre-line;
+}
+.block-heading {
+  font-weight: 600;
+}
+.block-list-item {
+  display: list-item;
+  margin-inline-start: 1.2em;
+  list-style: disc;
+}
+.block-footnote,
+.block-table-cell {
+  font-size: 0.94em;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+.tool-examples {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.tool-examples .link-button {
+  margin-left: 0.6rem;
+}
+.tool-clear {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.tool-problem:not(:empty) {
+  margin-top: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 4px solid var(--amber);
+  background: var(--paper);
+  font-weight: 500;
+}
+.tool-problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Results ------------------------------------------------------------------------------ */
+
+.results {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.results-heading {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem);
+}
+.results-heading.is-sentence {
+  max-width: 46rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.results-detail {
+  margin-top: 0.4rem;
+  max-width: 46rem;
+}
+.results-warnings p,
+.results-outdated:not(:empty) {
+  max-width: 46rem;
+  margin-top: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--amber);
+  background: var(--paper);
+  font-weight: 500;
+}
+.results-example {
+  max-width: 46rem;
+  margin-top: 0.85rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.translation {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 4px;
+  background: var(--teal-wash);
+  font-size: 0.9375rem;
+}
+.translation-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+.translation-progress {
+  display: grid;
+  grid-template-columns: 16rem minmax(6rem, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+.translation-words {
+  font-variant-numeric: tabular-nums;
+}
+.translation progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--teal);
+}
+.translation-problem {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.translation-done {
+  font-weight: 500;
+}
+.translation-done + .translation-offer {
+  margin-top: 0.25rem;
+}
+
+.loose {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.loose h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.loose ul {
+  margin-block: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.loose li + li {
+  margin-top: 0.75rem;
+}
+.loose-note {
+  font-weight: 500;
+  white-space: pre-line;
+}
+.loose-about,
+.loose-dropped {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.loose-dropped {
+  margin-top: 1rem;
+}
+
+.results-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.results-bar .tabs {
+  gap: 1.25rem;
+  margin-right: auto;
+}
+.results-bar .tabs button {
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+}
+.results-bar .tabs button[aria-selected='true'] {
+  border-bottom-color: var(--teal);
+  color: var(--ink);
+}
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.position,
+.marked {
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.position {
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+/* One place ------------------------------------------------------------------------------ */
+
+.places {
+  padding: 0;
+  list-style: none;
+}
+.place {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.places > .place:last-child {
+  border-bottom: 0;
+}
+.place-head {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+.place-number,
+.place-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--amber-line);
+  border-radius: 50%;
+  background: var(--amber-wash);
+  color: var(--ink);
+  font: 400 0.8125rem/1 var(--mono);
+}
+.hints .place-number,
+.place-dot-hint {
+  border: 1.5px dashed var(--edge);
+  background: none;
+}
+.place-check {
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.75rem;
+}
+.place-sentence {
+  scroll-margin-top: 6.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.place-carried {
+  margin-top: 0.3rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.facing {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 8vw, 6rem) minmax(0, 1fr);
+  margin: 1rem 0 0 2.5rem;
+}
+.column {
+  padding: 0.6rem 1.1rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.column-other {
+  grid-column: 3;
+}
+.column-name,
+.english-label {
+  position: relative;
+  z-index: 2;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+.facing .passage {
+  font-size: 1.1875rem;
+  line-height: 1.95;
+}
+.facing .passage:lang(ar) {
+  line-height: 2.1;
+}
+.facing .passage:lang(ur) {
+  font-size: 1.25rem;
+  line-height: 2.4;
+}
+.no-passage {
+  margin-top: 0.5rem;
+  color: var(--soft);
+}
+.english {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dotted var(--edge);
+}
+.english-text {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.ask {
+  margin: 0.9rem 0 0 2.5rem;
+  max-width: 56rem;
+}
+.ask strong {
+  font-weight: 600;
+}
+.place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin: 0.9rem 0 0 2.5rem;
+  font-size: 0.9375rem;
+}
+.verdicts {
+  display: flex;
+}
+.verdict {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  font-weight: 400;
+}
+.verdict:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.verdict + .verdict {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+.verdict:hover,
+.verdict:focus-visible {
+  position: relative;
+}
+.verdict[aria-pressed='true'] {
+  font-weight: 600;
+}
+.verdict[aria-pressed='true']::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.verdict-fine[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.verdict-change[aria-pressed='true'] {
+  border-color: var(--amber-line);
+  background: var(--amber);
+  color: #0e2233;
+}
+/* The buttons show the same on the screen. */
+.place-marked {
+  display: none;
+}
+.note {
+  margin: 0.8rem 0 0 2.5rem;
+  max-width: 40rem;
+}
+.note label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+}
+.note textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+}
+
+.hints {
+  border-top: 1px solid var(--rule);
+}
+.places + .hints {
+  margin-top: 0;
+}
+.hints summary {
+  padding-block: 1rem;
+  cursor: pointer;
+}
+.hints summary h3 {
+  display: inline;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.hints-explained {
+  max-width: 46rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* Whole document ---------------------------------------------------------------------------- */
+
+.document-explained {
+  margin-block: 1rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.document th {
+  padding: 0 0 0.5rem;
+  color: var(--soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: start;
+}
+.document th:nth-child(2) {
+  width: 4.5rem;
+}
+.document td {
+  padding: 0.35rem 0.75rem;
+  vertical-align: top;
+}
+.document .passage {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.document .passage:lang(ur) {
+  font-size: 1.125rem;
+  line-height: 2.2;
+}
+.document .block-heading {
+  font-weight: 600;
+}
+.document-places {
+  text-align: center;
+}
+.document-places .place-dot {
+  margin: 0 auto 0.3rem;
+  padding: 0;
+  cursor: pointer;
+}
+.document .place-dot:hover {
+  border-style: solid;
+  border-color: var(--ink);
+}
+.has-places .document-text {
+  background: var(--paper);
+}
+.has-places .document-text:first-child {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.has-places .document-text:last-child {
+  box-shadow: inset -3px 0 0 var(--amber);
+}
+/* Hints are quieter here too: no wash, and grey in place of amber. */
+.only-hints .document-text:first-child,
+.only-hints .document-text:last-child {
+  box-shadow: none;
+}
+.only-hints .fact {
+  background: none;
+  border-color: var(--edge);
+  font-weight: inherit;
+}
+.is-current .document-text {
+  background: var(--amber-wash);
+}
+
+/* What these checks miss ------------------------------------------------------------------------ */
+
+.limits {
+  margin-top: 2rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+}
+.limits h2 {
+  font-size: 1.5rem;
+}
+.limits-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem 3rem;
+  margin-top: 0.75rem;
+}
+.limits h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.limits ul {
+  margin-top: 0.4rem;
+  padding-left: 1.15rem;
+}
+.limits li + li {
+  margin-top: 0.3rem;
+}
+.limits li::marker {
+  color: var(--soft);
+}
+.limits-parts p {
+  margin-top: 0.6rem;
+}
+.limits-translator {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.limits-translator p {
+  margin-top: 0.3rem;
+}
+
+/* Below the tool ----------------------------------------------------------------------------------- */
+
+.looks-for {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 clamp(2rem, 6vw, 5.5rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+.looks-for h2 {
+  font-size: 1.625rem;
+}
+.looks-for > h2 {
+  grid-column: 1;
+}
+.looks-for dl {
+  grid-column: 1;
+  margin-top: 0.5rem;
+}
+.looks-for dl > div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.looks-for dl > div:last-child {
+  border-bottom: 0;
+}
+.looks-for dt {
+  font-weight: 600;
+}
+.looks-for dd {
+  margin-top: 0.15rem;
+  max-width: 40rem;
+}
+.looks-for-limits {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.looks-for-limits p {
+  margin-top: 0.85rem;
+}
+
+/* Questions to take away ------------------------------------------------------------------------------ */
+
+.questions {
+  max-width: 46rem;
+  padding-top: 1rem;
+}
+.questions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.questions-status {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.questions h1 {
+  font-size: 2.125rem;
+}
+.questions-from {
+  margin-top: 0.6rem;
+  color: var(--soft);
+}
+.questions-limits {
+  margin-top: 1rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--edge);
+}
+.questions-limits p + p {
+  margin-top: 0.5rem;
+}
+.question-list {
+  padding: 0;
+  list-style: none;
+}
+.questions h2 {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+}
+.question {
+  position: relative;
+  padding: 1.4rem 0 1.4rem 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.question-number {
+  position: absolute;
+  left: 0;
+  font: 400 1rem/1.6 var(--mono);
+}
+.question-text {
+  font-weight: 600;
+}
+.question-why {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.question-passages {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin-top: 0.75rem;
+}
+.question-passages dt {
+  padding-top: 0.3rem;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+.question-passages .passage {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.question-passages .passage:lang(ur) {
+  line-height: 2.2;
+}
+.question-mark,
+.question-note {
+  margin-top: 0.5rem;
+}
+.question-answer {
+  margin-top: 0.75rem;
+  min-height: 3.25rem;
+  color: var(--soft);
+}
+.questions-less-certain,
+.questions-left-out {
+  margin-top: 0.6rem;
+  color: var(--soft);
+}
+
+/* A quoted date in another script, whose parts would stand in a strange order on two lines. */
+.together {
+  white-space: nowrap;
+}
+
+/* Narrow windows ------------------------------------------------------------------------------------------ */
+
+/* A low window, such as that of a small laptop, keeps the panes in view. */
+@media (min-width: 56rem) and (max-height: 50rem) {
+  .opening {
+    padding-block: 0.5rem 1.25rem;
+  }
+  /* Gives up the height of the line with the name of the file, so that the main button stays in view. */
+  .file-text {
+    height: calc(clamp(8rem, 33vh - 6rem, 14.5rem) - 2.6rem);
+  }
+}
+
+/* Too narrow for one row: the questions stay beside the views, and the steps go below. */
+@media (min-width: 46.01rem) and (max-width: 70rem) {
+  .results-bar:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .to-questions {
+    grid-area: 1 / 2;
+  }
+  .steps {
+    grid-area: 2 / 1;
+  }
+  .marked {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 56rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opening-text {
+    font-size: clamp(0.9375rem, 0.1rem + 4vw, 1.75rem);
+  }
+  .translation-row {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .looks-for {
+    display: block;
+  }
+  .looks-for-limits {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane textarea,
+  .file-text {
+    height: 10.5rem;
+  }
+  .tool-panel {
+    margin-inline: calc(-1 * var(--edge-space));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .tool-clear {
+    margin-left: 0;
+  }
+  .tool-examples .link-button {
+    display: block;
+    margin-left: 0;
+  }
+  .translation-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane-head select {
+    order: 1;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+
+  /* Only the steps stay in view, since the whole bar would cover a third of the screen. */
+  .results-bar {
+    display: contents;
+  }
+  .results-bar .tabs {
+    margin-top: 1.5rem;
+  }
+  .to-questions {
+    margin-block: 1rem 0.5rem;
+  }
+  .marked {
+    display: none;
+  }
+  .steps {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    justify-content: space-between;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--sheet);
+  }
+  .place-sentence {
+    scroll-margin-top: 6rem;
+  }
+
+  /* The passages stack, and the thread runs down the margin beside them. */
+  .facing,
+  .ask,
+  .place-actions,
+  .note {
+    margin-left: 0;
+  }
+  .facing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .column {
+    padding-left: 1.75rem;
+  }
+  .column-other {
+    grid-column: 1;
+  }
+  .facing .passage {
+    font-size: 1.125rem;
+  }
+
+  .document table,
+  .document tbody,
+  .document tr,
+  .document td {
+    display: block;
+  }
+  .document thead {
+    display: none;
+  }
+  .document tr {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .document td {
+    grid-column: 2;
+    padding: 0.2rem 0.5rem;
+  }
+  .document .document-places {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding: 0.2rem 0;
+  }
+  .document-text + .document-places + .document-text .passage {
+    color: var(--soft);
+  }
+  .has-places .document-text:last-child {
+    box-shadow: inset 3px 0 0 var(--amber);
+  }
+  .question-passages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  /* Browsers give marked words a black of their own, which a dark contrast theme would hide. */
+  .fact {
+    background: Canvas;
+    color: CanvasText;
+    border-bottom-color: CanvasText;
+  }
+  .fact-broken,
+  .fact-lost {
+    border-bottom: 3px dashed CanvasText;
+  }
+  .thread {
+    stroke: CanvasText;
+  }
+  .verdict[aria-pressed='true']::before {
+    background: CanvasText;
+  }
+  /* Borders that are transparent elsewhere are drawn here, so the chosen tab needs a sign of its own. */
+  .tool-place > .tabs button[aria-selected='true'],
+  .results-bar .tabs button[aria-selected='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .results-bar .tabs button {
+    padding-inline: 0.75rem;
+  }
+}

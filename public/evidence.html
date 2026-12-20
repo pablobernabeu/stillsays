@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How StillSays was tested</title>
+    <meta name="description" content="Known errors were planted in translations and rewrites, to count how many the checks caught, how many they missed and how often they flagged text that had no planted error.">
+    <link rel="canonical" href="https://pablobernabeu.github.io/stillsays/evidence.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StillSays">
+    <meta property="og:title" content="How StillSays was tested">
+    <meta property="og:description" content="Known errors were planted in translations and rewrites, to count how many the checks caught, how many they missed and how often they flagged text that had no planted error.">
+    <meta property="og:url" content="https://pablobernabeu.github.io/stillsays/evidence.html">
+    <meta property="og:image" content="https://pablobernabeu.github.io/stillsays/social.png">
+    <meta property="og:image:alt" content="An English sentence above its Spanish translation. Threads join the time and the date, and the thread from the word ‘not’ is broken.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1b29" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="theme.js"></script>
+    <script type="module" src="main.js"></script>
+  </head>
+  <body data-page="evidence">
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-head">
+      <a class="wordmark" href="./">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+          <path class="mark-held" d="M3 9.5h10c5 0 5 2.4 4.3 5"/>
+          <path class="mark-lost" d="M29 22.5H19c-5 0-5-2.4-4.3-5"/>
+        </svg>
+        <span>StillSays</span>
+      </a>
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="./">Check</a></li>
+          <li><a href="evidence.html" aria-current="page">Evidence</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" hidden></button>
+    </header>
+    <main id="content" class="reading" tabindex="-1">
+      <h1>How it was tested</h1>
+      <p class="lead">A check that flags nothing tells you little until you know how often it misses an error. The checks were therefore tested, as a diagnostic test is, on texts with known errors.</p>
+
+      <h2 id="method">What was done</h2>
+      <ol class="steps-list">
+        <li>Translations made by people were taken from three openly licensed collections, WMT24++, FLORES-200 and NTREX-128, which hold news, social media posts, speech transcripts, stories, non-fiction for children and a travel guide. A language model, Claude Sonnet 5.5, wrote letters and leaflets of the kinds that offices send, in English and in six languages. The texts were put together into documents of about 40 sentences, the length of a two-page letter.</li>
+        <li>One known error at a time was planted in a document: a digit changed, a month changed, a ‘not’ removed, a sentence left out. There were up to 150 errors of most kinds in each language.</li>
+        <li>The checks read whole documents and had to pair the sentences by themselves, as they do with yours. An error counts as caught when the right kind of finding points to the sentence that holds it.</li>
+        <li>The same checks read the documents as they were. Every finding there counts as a false flag, although some of them point to real slips in the published translations. A language model, Claude Opus 5.5, judged the findings in WMT24++, the letters and the rewrites, a random sample of 150 main findings in FLORES-200 and NTREX-128, and every finding on the published leaflets below, without being told how they arose. No person has checked its verdicts.</li>
+        <li>The rules were written on other texts. WMT24++, the letters and part of the rewrites were read once, after the rules of this version had been fixed. FLORES-200 and NTREX-128 had been read once before, with version 0.1.0, and rules were changed after that reading, so their figures are a second use. The <a href="https://github.com/pablobernabeu/stillsays/blob/main/docs/EVIDENCE.md">full report</a> says how often each text was used.</li>
+      </ol>
+      <p>For rewrites, 30 passages of GOV.UK guidance were put into plain English, polished, made easy to read or shortened by two language models, Claude Haiku 5.5 and Claude Sonnet 5.5, and the errors were planted in the results.</p>
+
+      <h2 id="rule">When a check is shown</h2>
+      <p>The rule was fixed before the first final test. The stronger findings of a check are main findings in a language only if they come to at most one false flag in 40 sentences. Up to three, they are shown as weaker hints, and above that the check is left out. The less certain findings of every check are hints from the start, and they are left out when they alone come to more than three.</p>
+      <p>In Spanish, French, Polish, Arabic, Hindi and Urdu, and in English rewrites, the texts that were read once decide. There, the rule moved the search for lost negatives by word lists to the hints in French, Polish and Hindi and left it out in Arabic. In the other languages, the second reading of FLORES-200 and NTREX-128 decides, and the page says so beside their figures.</p>
+
+      <h2 id="figures">The figures</h2>
+      <p id="evidence-notice" class="notice" hidden></p>
+      <div id="evidence-figures" hidden>
+        <p id="evidence-made"></p>
+        <p>Each dot is the share of planted errors that the checks caught, as a main finding or as a hint, on a scale from 0 to 100%. The line through it is the 95% interval, the range in which the true share for sentences of this kind plausibly lies. A short line means a large test. The rows are grouped by their texts, with the texts that were read once first and those read a second time after them.</p>
+        <p id="hints-counted"></p>
+        <p id="figures-status" class="visually-hidden" role="status"></p>
+        <h3>The languages compared</h3>
+        <p class="figures-choice"><label for="error">Planted error</label> <select id="error"></select></p>
+        <div id="by-error"></div>
+        <h3 id="one-language">One language</h3>
+        <p class="figures-choice"><label for="language">Figures for</label> <select id="language"></select></p>
+        <div id="by-language"></div>
+        <div id="verdicts" hidden>
+          <h3 id="false-flags">What the false flags pointed to</h3>
+          <p id="verdicts-judge"></p>
+          <p>A real difference is one that could lead a reader to act wrongly. A harmless one is true but changes nothing that a reader must do, pay, know or expect. Choosing a language above also shows the verdicts for that language.</p>
+          <div id="verdicts-table"></div>
+        </div>
+        <p>The figures are also in a file for reuse, <a href="evidence.json">evidence.json</a>, which keeps those of version 0.1.0 as well. The <a href="https://github.com/pablobernabeu/stillsays/blob/main/docs/EVIDENCE.md">full report</a> has the details of the method.</p>
+        <div id="beside-chatbot" hidden>
+          <h3 id="chatbot">Beside a general chatbot</h3>
+          <div id="chatbot-results"></div>
+          <p>Some of what the chatbot pointed to in the untouched pairs are real mistakes in the published translations. The test is small, so a difference of a few errors may be chance.</p>
+          <p>The chatbot pointed to more, including wrong words, which StillSays cannot see. StillSays is for texts that may not be sent to such a service, for offices where one is not allowed, and for a check that gives the same answer every time, with known error rates. If a text is not confidential, using both is better than using either.</p>
+        </div>
+      </div>
+      <noscript><p class="notice">The tables need JavaScript. The same figures are in <a href="evidence.json">evidence.json</a>.</p></noscript>
+
+      <h2 id="leaflets">Published leaflets</h2>
+      <p>The figures above decide which checks are shown. Two later tests used real translations, read once after the checks had been fixed, and both show the checks in a harsher light.</p>
+      <p>The first took 109 NHS leaflets and Homes for Ukraine guides from GOV.UK, as their publishers had translated them into 25 languages. Without English, the checks would have shown 67 main findings in their 10,423 sentences, about one in every four documents of 40 sentences. The same language model, judging blind, found 47 of the 67 false, 5 harmless and 9 real, and could not decide 6.</p>
+      <p>Five of the 9 real ones can be checked by anybody, because the digits differ from the English. They point to a rate of 5 in 10,000 given as 5 in 1,000 in Urdu, one of 11 in 100 given as 50 in 100 in Gujarati, and a wrong telephone number for the Information Commissioner’s Office in Russian and Ukrainian. The other 4, about negatives in Ukrainian guides of the Homes for Ukraine scheme, rest on the model’s reading alone. In places these guides follow another version of the English page, so such a difference may come from that version and not from a mistake of the translator. None of these findings had been reported to the publishers by 20 December 2026.</p>
+      <p>With the English translation, in five languages, the checks for negatives and passages gave 21 main findings in 1,595 sentences, and the judge found 17 of them false and none real. In Spanish, they gave 13 main findings on negatives in 506 sentences, and 12 of them were false.</p>
+      <p>Errors could be planted in only 29 of the 102 leaflets set aside for that, those whose two versions the checks had split alike. Without English, the checks found none of 1,304 left-out sentences, none of 1,366 added ones and only 75 of 143 changed units. They found 800 of 804 changed figures and 85% to 99% of lost or added negatives. With the English translation, in four languages, they found 431 of 501 left-out sentences and 429 of 450 added ones.</p>
+      <p>These counts show how often a needless main finding appears on leaflets of this kind. They cannot show how many real mistakes the leaflets hold, because nobody searched them for mistakes that the checks missed, and many languages have only one or two leaflets.</p>
+
+      <h2 id="annotators">Beside professional annotators</h2>
+      <p>The second test used translations in which professional annotators had marked every error before StillSays existed. They are news and other texts from WMT24 in Spanish, and biomedical abstracts from Bio-MQM in Spanish, French, Italian and Portuguese. Most were made by machine translation. In the WMT24 texts, only 8 of 340 main findings fell on words marked as an error of meaning, and 245 stood in passages where nothing at all was marked. The lists of negative words gave 310 of the 340.</p>
+      <p>In the abstracts, 38 of 267 main findings fell on a marked error of meaning. But 146 of the 267 stood in sentences that write decimals with a raised dot, as in ‘13·4 per cent’, which the number check reads as two figures, 13 and 4. This fault is listed for the next version of the checks.</p>
+      <p>Some serious errors that the annotators marked hold a figure in digits that is missing from the translation or differs there. A finding pointed to 3 of 3 such errors in WMT24 and to 8 of 11 in the abstracts. Of all serious errors that involve a number, a date, a negative or something left out, the checks pointed to 9 of 40 and 80 of 318, about 1 in 4 in all. Most of the rest are wrong words around a figure, turns of phrase that hold a negative word, or words left out that hold no figure, and the checks are not built to see them.</p>
+      <p>An annotator reads each passage once and can miss errors, so a finding where nothing was marked is not proved false. Machine translations also hold far more errors than the human translations that StillSays is meant for. In the human reference translations, 0 of 89 findings in WMT24 and 2 of 126 in the abstracts fell on a serious error of meaning.</p>
+
+      <h2 id="limits">What the figures do not say</h2>
+      <ul>
+        <li>The errors were planted by a program. Errors that people make can be harder or easier to find.</li>
+        <li>The letters were written and translated by a language model, and no speaker has checked them. The published leaflets are closer to real use, but errors could be planted in only 29 of them. In Ukrainian, and in Spanish with the English translation, they drew more than one main finding in 40 sentences.</li>
+        <li>Decimals written with a raised dot, as in ‘13·4’, are read as two figures. None of the texts on which the rules were written used them.</li>
+        <li>Only six languages have texts that were read once, after the rules were fixed. In the other 21, the figures come from texts read a second time, and they may be kinder than your texts will be.</li>
+        <li>The rules and word lists were written with a language model, Claude Opus 5.5, and no speaker of the languages has reviewed them.</li>
+        <li>The findings on text without a planted error, those on the published leaflets among them, were judged by the same model, which may share the blind spots of the rules. No person has checked any of its judgements yet.</li>
+        <li>Names, tone, fluency and wrong words were not tested, because the checks do not look at them.</li>
+        <li>A high share caught does not make a translation right. One missed ‘not’ can matter more than a hundred figures that match.</li>
+      </ul>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://huggingface.co/datasets/google/wmt24pp">WMT24++</a>, licensed Apache-2.0, and <a href="https://github.com/facebookresearch/flores">FLORES-200</a> and <a href="https://github.com/MicrosoftTranslator/NTREX">NTREX-128</a>, both licensed CC BY-SA 4.0. They are downloaded when the test runs and are not passed on with this site.</li>
+        <li><a href="https://tico-19.github.io">TICO-19</a>, in the public domain (CC0). It was used to write the rules, and no figure on this page comes from it.</li>
+        <li><a href="https://www.gov.uk">GOV.UK</a> guidance and the published translations of GOV.UK leaflets, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</li>
+        <li>The marked translations of <a href="https://github.com/google/wmt-mqm-human-evaluation">WMT24 MQM</a> and <a href="https://github.com/amazon-science/bio-mqm-dataset">Bio-MQM</a>, both licensed Apache-2.0. They are downloaded when the test runs, and only counts are kept.</li>
+        <li>The letters, the rewrites and the judgements of the findings were made by Claude models. The <a href="https://github.com/pablobernabeu/stillsays/blob/main/bench/data/PROMPTS.md">instructions they received</a> are published with the dates and settings.</li>
+      </ul>
+    </main>
+    <footer class="site-foot">
+      <p>Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Free to use, with open code under the MIT licence.</p>
+      <p><a href="https://github.com/pablobernabeu/stillsays">Code</a> <a href="https://github.com/pablobernabeu/stillsays/issues">Report a problem</a> <a href="about.html#privacy">Privacy</a> <a href="about.html#accessibility">Accessibility</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,625 @@
+{
+ "by": "StillSays 0.1.0",
+ "date": "2026-12-16",
+ "settings": "rules 6ed99411ee7955bc, with the English version made by the translation model of the page",
+ "answers": [
+  {
+   "id": "t01",
+   "differences": [
+    {
+     "original": "Keep in mind while planning that although Southern Africa is stable not all neighboring countries are.",
+     "other": "ضع في اعتبارك أثناء التخطيط أنه على الرغم من أن جنوب أفريقيا مستقرة، لكن جميع البلدان المجاورة كذلك.",
+     "reason": "negation missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "differences": [
+    {
+     "original": "Around 60 cases of malfunctioning iPods overheating have been reported, causing a total of six fires and leaving four people with minor burns.",
+     "other": "Zgłoszono ponad 60 przypadków iPodów działających nieprawidłowo z powodu przegrzania, które spowodowało sześć pożarów, a cztery osoby nie zostały lekko poparzone.",
+     "reason": "negation added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "differences": []
+  },
+  {
+   "id": "t04",
+   "differences": [
+    {
+     "original": "On 13 August 1940, the Allies invaded southern France, the invasion was called \"Operation Dragoon\".",
+     "other": "15اگست 1940 کو اتحادی افواج نے جنوبی فرانس پر حملہ کر دیا، اس حملے کو \"آپریشن ڈریگن\" کا نام دیا گیا۔",
+     "reason": "date changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "differences": [
+    {
+     "original": "Infrared images show that the temperature variations from night and day show that they are likely caves.",
+     "other": "",
+     "reason": "passage missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "differences": [
+    {
+     "original": "In the rainy season (November to September), the water volume will be higher and the Falls will be more dramatic.",
+     "other": "En época de precipitaciones (de noviembre a marzo), el caudal de agua crecerá y las cataratas serán más impresionantes.",
+     "reason": "date changed, main finding"
+    },
+    {
+     "original": "You are guaranteed to get wet if you cross the bridge or walk along the trails winding near the Falls.",
+     "other": "No dude que terminará mojado si atraviesa el puente o recorre los senderos sinuosos próximos a las cataratas.",
+     "reason": "negation added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "differences": []
+  },
+  {
+   "id": "t08",
+   "differences": []
+  },
+  {
+   "id": "t09",
+   "differences": [
+    {
+     "original": "In this dynamic transport shuttle everyone is somehow connected with, and supporting, a transport system based on private cars.",
+     "other": "",
+     "reason": "passage missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "differences": [
+    {
+     "original": "The unmanned lunar orbiter Chandrayaan-1 ejected its Moon Impact Probe (MIP), which hurtled across the surface of the Moon at 1.5 kilometres per second (3000 miles per hour), and successfully crash landed near the Moon's south pole.",
+     "other": "El orbitador lunar sin tripulación, Chandrayaan-1, expulsó su Sonda de Impacto Lunar (MIP), que se precipitó en la superficie de la Luna a 1,5 kilómetros por segundo (30000 millas por hora) y aterrizó estrellándose con éxito cerca del polo sur del satélite natural.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "differences": [
+    {
+     "original": "The 30-year-old husband, who was born in Buffalo, was one of the four killed in the shooting, but his wife was not hurt.",
+     "other": "शूटिंग में मरने वाले चार लोगों में से एक 30 वर्षीय पति था, जिसका जन्म बफ़ेलो में हुआ था, लेकिन उसकी बीवी बच गयी।",
+     "reason": "negation missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "differences": [
+    {
+     "original": "Subcultures bring together like-minded individuals who feel neglected by societal standards and allow them to develop a sense of identity.",
+     "other": "ذیلی تہذیبیں ہم مزاج افراد کو ایک ساتھ لاتی ہیں جو سماجی معیارات کے ذریعے خود کو نظر انداز کیا ہوا محسوس کرتے ہیں اور انہیں اپنے تشخص کا احساس پیدا کرنے کا مجاز بناتی نہیں ہیں۔",
+     "reason": "negation added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "differences": [
+    {
+     "original": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey.",
+     "other": "Las manadas de leones tienen el mismo comportamiento que las de los lobos o los perros, con quienes guardan una sorprendente similitud (a diferencia de los otros grandes felinos) tanto en su conducta como en que son altamente letales para sus presas.",
+     "reason": "negation missing, main finding"
+    },
+    {
+     "original": "Internal poisoning may not be immediately apparent.",
+     "other": "El envenenamiento interno puede evidenciarse de inmediato.",
+     "reason": "negation missing, main finding"
+    },
+    {
+     "original": "Symptoms, such as vomiting are sufficiently general that an immediate diagnosis cannot be made.",
+     "other": "Sus síntomas, como, por ejemplo, el vómito, son demasiado habituales como para poder dar un diagnóstico inmediato.",
+     "reason": "negation missing, hint"
+    },
+    {
+     "original": "They became proficient at amputation to save patients from gangrene as well as tourniquets and arterial clamps to stem blood flow.",
+     "other": "No solo se convirtieron en especialistas en amputación para salvar a quienes padecían gangrena, sino también en hacer torniquetes y pinzas arteriales para cortar el flujo de sangre.",
+     "reason": "negation added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "differences": [
+    {
+     "original": "These monster storms have winds up to 480 km/h (133 m/s; 300 mph).",
+     "other": "इन ख़तरनाक तूफ़ानों में 480 किमी/घंटा (313मी/सेकंड; 300mph) तक की हवाएँ होती हैं.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "differences": []
+  },
+  {
+   "id": "t16",
+   "differences": [
+    {
+     "original": "If you’re detained for longer than 6 months, you can apply once in the second 6 month period, then once in every 12 month period. If you do not apply, you’ll be referred to the tribunal automatically in the second 6 months that you’re detained.",
+     "other": "If you're detained for longer than 6 months, you can apply once in the second 6-month period, then once in every 12-month period.",
+     "reason": "negation missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "differences": [
+    {
+     "original": "do not have a home but spend more days in Scotland than elsewhere in the UK during a tax year, for example you stay offshore or in hotels",
+     "other": "do have a home, but spend more days in Scotland than anywhere else in the UK in a tax year, for example if you stay offshore or in hotels",
+     "reason": "negation missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "differences": [
+    {
+     "original": "The terrified King Louis XVI, Queen Marie Antoinette their two young children (11 year old Marie Therese and four year old Louis-Charles) and the King's sister, Madam Elizabeth, on the 6th October 1790 were forced back to Paris from Versailles by a mob of market women.",
+     "other": "घबराए हुए राजा लुईस XVI, रानी मैरी एंटोनेट और उनके दो बच्चे (11 साल की मैरी थैरेस और चार साल का लुईस चार्ल्स) और राजा की बहन मैडम एलिजावेथ को 6 अक्टूबर 1789 को बाज़ार में मौजूद महिलाओं की भीड़ ने वर्साय से वापस पेरिस जाने के लिए मजबूर किया था.",
+     "reason": "date changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "differences": [
+    {
+     "original": "The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",
+     "other": "وقع حادث التحطم في أعالي التضاريس الجبلية، ويُعتقد أنه لم يكن نتيجةً لنيران عدائية.",
+     "reason": "negation added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "differences": [
+    {
+     "original": "",
+     "other": "इसलिए, अक्सर यात्रा करने वाले यात्रियों की राय ज़्यादा सही होगी जो एक ही क्षेत्र में काम करने वाली अलग-अलग एयरलाइन से यात्रा करते हैं.",
+     "reason": "passage added, hint"
+    },
+    {
+     "original": "No major damage or injuries have been reported in Tonga, but power was temporarily lost, which reportedly prevented Tongan authorities from receiving the tsunami warning issued by the PTWC.",
+     "other": "टोंगा में कोई बड़ी क्षति या चोट की सूचना मिली है, लेकिन बिजली अस्थायी रूप से चली गई थी, जिसके कारण कथित तौर पर टोंगन अधिकारियों को पीटीडब्ल्यूसी द्वारा जारी सूनामी चेतावनी मिलना रुक गई थी.",
+     "reason": "negation missing, hint"
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "differences": [
+    {
+     "original": "The search had been hampered by the same bad weather that had caused the aborted landing.",
+     "other": "खोज में उस ख़राब मौसम के कारण रुकावट पैदा हुई थी जिसकी वजह से लैंडिंग नहीं हो पाई थी.",
+     "reason": "negation added, main finding"
+    },
+    {
+     "original": "The age where the events took place is commonly referred as the High Middle Ages the period of European history in the 11th, 12th, and 13th centuries (AD 1000–1300).",
+     "other": "जिस समय घटनाएँ हुई उसके युग को सामान्य रूप से यूरोप के इतिहास में 11वीं, 15वीं और 13वीं सदी (AD 1000-1300) में यूरोपियन इतिहास के उच्च मध्य युग की अवधि के रूप में बताया जाता है.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "differences": [
+    {
+     "original": "",
+     "other": "A estos niños se los apoda «salvajes».",
+     "reason": "passage added, hint"
+    },
+    {
+     "original": "When completely brought up by non-human animals, the feral child exhibits behaviors (within physical limits) almost entirely like those of the particular care-animal, such as its fear of or indifference to humans.",
+     "other": "Cuando el niño salvaje es criado exclusivamente por animales distintos de los humanos, presenta comportamientos (dentro de sus posibilidades físicas) casi en un todo iguales a las del animal específico que lo cuidó, así como su miedo o indiferencia hacia las personas.",
+     "reason": "negation missing, hint"
+    },
+    {
+     "original": "The PBS show has more than two-dozen Emmy awards, and its run is shorter only than Sesame Street and Mister Rogers' Neighborhood.",
+     "other": "El programa de PBS tiene más de veinticuatro premios Emmy y su duración es más breve que la de Plaza Sésamo y el Vecindario del Señor Roger.",
+     "reason": "number changed, main finding"
+    },
+    {
+     "original": "",
+     "other": "La profesora Pamela Ferguson de la Universidad de Dundee señaló: «al parecer, los periodistas caminan sobre terreno peligroso cuando publican fotos u otra información de los sospechosos».",
+     "reason": "passage added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "differences": []
+  },
+  {
+   "id": "t24",
+   "differences": []
+  },
+  {
+   "id": "t25",
+   "differences": [
+    {
+     "original": "In 1881, Tesla moved to the United States of America to accept a job with the Edison Company in New York City.",
+     "other": "W 1884 roku Tesla zamieszkał w Stanach Zjednoczonych ze względu na pracę w Firmie Edison w Nowym Jorku.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t26",
+   "differences": []
+  },
+  {
+   "id": "t27",
+   "differences": [
+    {
+     "original": "Internationally, there are nearly 200 running tour organizations. Most of them operate independently.",
+     "other": "عالمياً، هناك تقريباً 2000 منظمة سياحية عاملة، معظمها تعمل باستقلالية.",
+     "reason": "number changed, main finding"
+    },
+    {
+     "original": "Robin Uthappa made the innings highest score, 70 runs in just 41 balls by hitting 11 fours and 2 sixes.",
+     "other": "حقق روبن أوثابا أعلى نتيجة في الجولات، 70 ركضةً في 41 كرة فقط بتسجيل 11 من الأربع واثنين من الـستات.",
+     "reason": "number added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "differences": [
+    {
+     "original": "The amount of the fee is stated in section 10 of the RRO1 form.",
+     "other": "The amount of the fee is stated in section 16 of the RRO1 form.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "differences": [
+    {
+     "original": "Your pension provider can claim tax relief for you at 20% on contributions you pay into a pension each tax year (6 April to 5 April) up to either:",
+     "other": "Your pension provider can claim tax relief for you at 20% on contributions you pay into a pension each tax year (6 April to 5 August), up to the lower of:",
+     "reason": "date changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t30",
+   "differences": [
+    {
+     "original": "During the last three decades, despite officially remaining a communist state, China has developed a market economy.",
+     "other": "Chiny rozwinęły gospodarkę rynkową na przestrzeni ostatnich 30 lat, mimo że oficjalny ustrój komunistyczny nie uległ transformacji.",
+     "reason": "number changed, main finding"
+    },
+    {
+     "original": "During the last three decades, despite officially remaining a communist state, China has developed a market economy.",
+     "other": "Chiny rozwinęły gospodarkę rynkową na przestrzeni ostatnich 30 lat, mimo że oficjalny ustrój komunistyczny nie uległ transformacji.",
+     "reason": "negation added, main finding"
+    },
+    {
+     "original": "Since then, China's economic size has grown by 90 times.",
+     "other": "Od tamtej pory gospodarka Chin urosła 74 razy.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t31",
+   "differences": []
+  },
+  {
+   "id": "t32",
+   "differences": [
+    {
+     "original": "",
+     "other": "بالکل اسی طرح جیسے کہ انگشتِ شہادت سے اشارہ کیا جاتا ہے۔",
+     "reason": "passage added, hint"
+    },
+    {
+     "original": "Deputy Inspector General D K Arya said, \"We have arrested four persons who raped the Swiss woman and recovered her mobile and laptop\".",
+     "other": "ڈپٹی انسپیکٹر جنرل ڈی کے آریہ نے کہا ہے کہ\" ہم نے سوئس خاتون کی عصمت ریزی کرنے والے پانچ لوگوں کو گرفتار ہے اور ان کے پاس سے متاثرہ کا موبائل اور لیپ ٹاپ دستیاب کیا ہے۔\"",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t33",
+   "differences": [
+    {
+     "original": "The much-abused and often-ridiculed rule of thirds is a simple guideline creating dynamism while keeping a measure of order in an image.",
+     "other": "Reguła trójpodziału bywa często nadużywana albo obśmiewana, ale stanowi prostą wytyczną pomagająca uzyskać efekt dynamizmu bez zaburzenia porządku.",
+     "reason": "negation added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t34",
+   "differences": [
+    {
+     "original": "The sometimes-violent protests were triggered by failure to hold elections, some due since 2011.",
+     "other": "Protesty przyjmujące czasami gwałtowny przebieg były pokłosiem braku wyborów, zablokowanych w niektórych przypadkach od 2011 roku.",
+     "reason": "negation missing, hint"
+    }
+   ]
+  },
+  {
+   "id": "t35",
+   "differences": [
+    {
+     "original": "Thus, a backcountry permit for any start date in May becomes available on 1 Jan. Space for the most popular areas, such as the Bright Angel Campground adjacent to Phantom Ranch, generally fill up by the requests received on first date they are opened to reservations.",
+     "other": "اس طور مئی میں ابتدا کی کسی بھی تاریخ کے لئے بیک کنٹری پرمٹ 9 جنوری سے مہیا ہوگی۔ سب سے مقبول علاقوں کی جگہ، جیسا کہ فینٹم رینچ سے متصل برائٹ اینجل کیمپ گراؤنڈ، عموماً رزرویشن کھلنے کی پہلی تاریخ پر موصول ہونے والی درخواستوں سے بھر جاتی ہے۔",
+     "reason": "date changed, main finding"
+    },
+    {
+     "original": "",
+     "other": "اس کا تعلق سراسر تحصیلِ زر سے ہے۔",
+     "reason": "passage added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t36",
+   "differences": [
+    {
+     "original": "Since its inception, The Onion has become a veritable news parody empire, with a print edition, a website that drew 5,000,000 unique visitors in the month of October, personal ads, a 24 hour news network, podcasts, and a recently launched world atlas called Our Dumb World.",
+     "other": "Od chwili powstania The Onion stało się prawdziwym imperium parodii wiadomości, w formie drukowanej, na stronie internetowej, którą w październiku odwiedziło 5 000 000 unikalnych gości, z drobnymi ogłoszeniami, całodobową siecią informacyjną, podcastami i ostatnio uruchomionym atlasem świata nazwanym Nasz głupi świat.",
+     "reason": "number missing, hint"
+    }
+   ]
+  },
+  {
+   "id": "t37",
+   "differences": []
+  },
+  {
+   "id": "t38",
+   "differences": [
+    {
+     "original": "Another secondary containment area below the tanks capable of holding 104,500 barrels was not yet filled to capacity.",
+     "other": "Dodatkowa strefa bezpieczeństwa, znajdująca się poniżej zbiorników mieszczących 140 500 baryłek, nie została jeszcze wypełniona.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t39",
+   "differences": [
+    {
+     "original": "If you’ve been told you must attend mediation, the judge can sanction you if you do not attend or make an effort to reach an agreement.",
+     "other": "If you were told you may attend mediation, the judge can penalise you if you do not attend or do not try to reach an agreement.",
+     "reason": "obligation missing, hint"
+    },
+    {
+     "original": "If you’ve been told you must attend mediation, the judge can sanction you if you do not attend or make an effort to reach an agreement.",
+     "other": "If you were told you may attend mediation, the judge can penalise you if you do not attend or do not try to reach an agreement.",
+     "reason": "negation changed, hint"
+    },
+    {
+     "original": "You can tell the court why you did not attend:",
+     "other": "You can tell the court:",
+     "reason": "negation missing, main finding"
+    },
+    {
+     "original": "If you want your reasons for not attending your appointment to be private, contact the court your hearing will be in.",
+     "other": "If you want your reasons to be kept private, contact the court where your hearing will be held.",
+     "reason": "negation missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t40",
+   "differences": []
+  },
+  {
+   "id": "t41",
+   "differences": []
+  },
+  {
+   "id": "t42",
+   "differences": [
+    {
+     "original": "",
+     "other": "پِٹ مین کے مُطابق، پیک آئس کی مقدار اور موٹائی پچھلے 15 سالوں میں اب تک مہر کنندگان کے لیے سب سے بدترین رہی ہے۔",
+     "reason": "passage added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t43",
+   "differences": [
+    {
+     "original": "Stardust will set a new all-time record for being the fastest spacecraft to return to Earth, breaking the previous record set in May of 1969 during the return of the Apollo X command module.",
+     "other": "",
+     "reason": "passage missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t44",
+   "differences": [
+    {
+     "original": "You must not travel outside the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision.",
+     "other": "Do not travel outside the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision.",
+     "reason": "obligation missing, hint"
+    }
+   ]
+  },
+  {
+   "id": "t45",
+   "differences": []
+  },
+  {
+   "id": "t46",
+   "differences": [
+    {
+     "original": "Comets may possibly have been a source of water delivery to the earth along with organic matter that can form proteins and support life.",
+     "other": "धूमकेतु अंग के साथ संभवतः पृथ्वी पर जल वितरण का स्रोत हो सकता नहीं है|”",
+     "reason": "negation added, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t47",
+   "differences": [
+    {
+     "original": "I",
+     "other": "",
+     "reason": "passage missing, main finding"
+    },
+    {
+     "original": "The central authority of the church had been in Rome for over a thousand years and this concentration of power and money led many to question whether this tenet was being met.",
+     "other": "",
+     "reason": "passage missing, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t48",
+   "differences": [
+    {
+     "original": "Dr. Malar Balasubramanian, 29, was found in Blue Ash, Ohio, a suburb approximately 15 miles north of Cincinnati lying on the ground beside the road in a T-shirt and underwear in an apparently heavily medicated state.",
+     "other": "La doctora Malar Balasubramanian, de 28 años, fue hallada en Blue Ash, Ohio, un suburbio ubicado a unas 15 millas al norte de Cincinnati, recostada sobre el suelo al lado de la carretera, vistiendo una remera y ropa interior, y en aparente estado de a sobremedicación.",
+     "reason": "number changed, main finding"
+    },
+    {
+     "original": "The original handwritten copy has not survived.",
+     "other": "El manuscrito original se ha perdido.",
+     "reason": "negation missing, hint"
+    }
+   ]
+  },
+  {
+   "id": "t49",
+   "differences": [
+    {
+     "original": "But, if this ever does happen probably won't happen for a very long time.",
+     "other": "لكن إن حدث هذا فمن المحتمل أن يكون من بعد وقت طويل جداً.",
+     "reason": "negation missing, main finding"
+    },
+    {
+     "original": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+     "other": "فشلت أربع متزلّجات ضمن فريق المعوقين من إكمال أشواطهن، وفشل 26 من إجمالي 117 متزلّجة في سباق التعرّج العملاق في الحصول على ترتيب في السباق.",
+     "reason": "number changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t50",
+   "differences": []
+  },
+  {
+   "id": "t51",
+   "differences": []
+  },
+  {
+   "id": "t52",
+   "differences": []
+  },
+  {
+   "id": "t53",
+   "differences": [
+    {
+     "original": "You (or your letting agent) must put your tenants’ deposit in the scheme within 30 days of getting it.",
+     "other": "You (or your letting agent) should put your tenants' deposit in the scheme within 30 days of getting it.",
+     "reason": "obligation changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t54",
+   "differences": [
+    {
+     "original": "The forests aren't just mangrove swamps though — they include some of the last remaining stands of the mighty jungles which once covered the Gangetic plain.",
+     "other": "Sin perjuicio de ello, los bosques no son solo manglares, sino que poseen algunos de los últimos árboles que quedan de las junglas imponentes que alguna vez cubrieron la llanura de Gangetic.",
+     "reason": "negation missing, hint"
+    },
+    {
+     "original": "The Sundarbans cover an area of 3,850 km², of which about one-third is covered in water/marsh areas.",
+     "other": "El Sundarbans comprende un área de 3850 km2 y cerca de un tercio de su extensión está cubierto por agua o zonas pantanosas.",
+     "reason": "number added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t55",
+   "differences": [
+    {
+     "original": "The top of the tower was special sanctuary for the god.",
+     "other": "",
+     "reason": "passage missing, main finding"
+    },
+    {
+     "original": "Pretty unique just like her. Strong woman.\"",
+     "other": "",
+     "reason": "passage missing, main finding"
+    },
+    {
+     "original": "",
+     "other": "ان سے بڑا لگاؤ تھا اور ان کی بہت یاد آئے گی۔۔۔",
+     "reason": "passage added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t56",
+   "differences": [
+    {
+     "original": "Fifteen of these rocks are attributed to the meteorite shower last June.",
+     "other": "وتُعزى خمسة عشر من هذه الصخور إلى وابل الشهب الذي حدث في يوليو الماضي.",
+     "reason": "date changed, main finding"
+    }
+   ]
+  },
+  {
+   "id": "t57",
+   "differences": [
+    {
+     "original": "",
+     "other": "कुछ वर्षा के समय आंधी आई और बार-बार बिजली गिरी ।",
+     "reason": "passage added, hint"
+    }
+   ]
+  },
+  {
+   "id": "t58",
+   "differences": []
+  },
+  {
+   "id": "t59",
+   "differences": []
+  },
+  {
+   "id": "t60",
+   "differences": [
+    {
+     "original": "",
+     "other": "¿Qué método se empleó para diseñarlos y construirlos?",
+     "reason": "passage added, hint"
+    },
+    {
+     "original": "There's a tiny cave near the top that must be passed through, it is quite low and a rather tight squeeze.",
+     "other": "En la parte superior se encuentra una cueva pequeña por la que no hay que pasar. Es bastante baja y estrecha.",
+     "reason": "negation added, hint"
+    }
+   ]
+  }
+ ]
+}

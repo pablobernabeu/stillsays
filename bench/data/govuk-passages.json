@@ -1,0 +1,3101 @@
+{
+ "source": "GOV.UK guidance, Open Government Licence v3.0",
+ "passages": [
+  {
+   "id": "p01",
+   "split": "dev",
+   "path": "/benefit-cap",
+   "title": "Benefit cap",
+   "seen": "2026-12-16T16:48:13Z",
+   "words": 228,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You will not be affected by the benefit cap if you or your partner get Universal Credit because you have a disability or health condition or because you care for someone with a disability or you earn £881 or more between you."
+    },
+    {
+     "kind": "heading",
+     "text": "How the 9-month grace period works"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re already claiming Universal Credit, the grace period will start on the first day of the assessment period in which your earnings went below the earnings threshold. The threshold was £846 up to 31 March 2026 and is £881 from 1 April 2026."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re making a new claim for Universal Credit, the grace period starts from either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "the day after the last day you worked"
+    },
+    {
+     "kind": "list-item",
+     "text": "the payday when your earnings went below the earnings threshold (this was £846 up to 31 March 2026 and is £881 from 1 April 2026)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The 9-month grace period continues if you stop claiming Universal Credit and then start again."
+    },
+    {
+     "kind": "heading",
+     "text": "Example"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your 9-month grace period starts on 1 February."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You get a job on 1 May and your benefit stops. You stop work and claim again from 1 August."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your 9-month grace period will end on 31 October."
+    },
+    {
+     "kind": "paragraph",
+     "text": "After the 9-month grace period ends, the amount of Universal Credit you get will usually go down. It might not go down if your circumstances change and you are not affected by the benefit cap."
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "split": "test",
+   "path": "/legal-aid",
+   "title": "Legal aid",
+   "seen": "2026-12-16T16:49:52Z",
+   "words": 227,
+   "blocks": [
+    {
+     "kind": "list-item",
+     "text": "be told how to find a mediator near you"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The phone adviser, legal adviser, or mediator will tell you whether you can get legal aid."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You will not be charged for checking your eligibility."
+    },
+    {
+     "kind": "paragraph",
+     "text": "A legal adviser will apply for legal aid for you. You cannot apply for legal aid on your own."
+    },
+    {
+     "kind": "heading",
+     "text": "Check your eligibility"
+    },
+    {
+     "kind": "paragraph",
+     "text": "There’s a different way to apply if you’ve been arrested or charged with a crime."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Start now"
+    },
+    {
+     "kind": "heading",
+     "text": "Other ways to check if you’re eligible"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you cannot use the online service, contact the Civil Legal Advice helpline to check if you can get legal aid."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can also ask for support in British Sign Language (BSL) and other languages."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Civil Legal Advice (CLA)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0345 345 4345"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Relay UK (if you cannot hear or speak on the phone): 18001 then 0345 345 4345"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 8pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Saturday, 9am to 12:30pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "heading",
+     "text": "If you do not want someone to know you’re applying for legal aid"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Read about how to stay safe using the service. This includes information about how to delete your browsing history and how to exit the site quickly."
+    },
+    {
+     "kind": "heading",
+     "text": "If you cannot get legal aid"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be able to get free advice from:"
+    },
+    {
+     "kind": "list-item",
+     "text": "the Law Centres Network"
+    },
+    {
+     "kind": "list-item",
+     "text": "Citizens Advice"
+    },
+    {
+     "kind": "list-item",
+     "text": "AdviceNow"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can also pay for advice from a legal adviser or solicitor."
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "split": "test",
+   "path": "/healthy-start",
+   "title": "Healthy Start",
+   "seen": "2026-12-16T16:49:44Z",
+   "words": 226,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Healthy Start"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re more than 10 weeks pregnant or have a child under 4, the Healthy Start scheme can help you:"
+    },
+    {
+     "kind": "list-item",
+     "text": "buy healthy foods such as milk or fruit"
+    },
+    {
+     "kind": "list-item",
+     "text": "get free vitamins"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You need to be claiming certain benefits to qualify."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re under 18 and more than 10 weeks pregnant, you can claim even if you do not receive any benefits."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can find out more information about the scheme on the NHS Healthy Start website."
+    },
+    {
+     "kind": "heading",
+     "text": "How to apply"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Apply for the Healthy Start scheme"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you live in Scotland you cannot get Healthy Start. You can apply to the Best Start Foods scheme instead."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re not a British citizen but your child is"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You might be eligible for the Healthy Start scheme if all the following are true:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you have at least one British child under 4 years old – check if your child is a British citizen"
+    },
+    {
+     "kind": "list-item",
+     "text": "your family earns £408 or less per month after tax"
+    },
+    {
+     "kind": "list-item",
+     "text": "you cannot claim ‘public funds’ (for example, benefits) – either because of your immigration status or because you do not have an immigration status"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can check if you cannot claim public funds by viewing:"
+    },
+    {
+     "kind": "list-item",
+     "text": "your eVisa (a digital record of your identity and immigration status) – you can get a share code to prove your immigration status"
+    },
+    {
+     "kind": "list-item",
+     "text": "your expired biometric residence permit (BRP)"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "split": "test",
+   "path": "/deposit-protection-schemes-and-landlords",
+   "title": "Deposit protection schemes and landlords",
+   "seen": "2026-12-16T16:49:20Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "The rules about private renting are changing on 1 May 2026. Check how this will affect new and existing tenancies."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must place your tenants’ deposit in a tenancy deposit protection (TDP) scheme if you rent out your home on an assured shorthold tenancy that started after 6 April 2007."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you receive a valuable item as a deposit instead of money (for example a car or watch), you do not have to put it in a TDP."
+    },
+    {
+     "kind": "paragraph",
+     "text": "These government-backed schemes ensure your tenants will get their deposit back if they:"
+    },
+    {
+     "kind": "list-item",
+     "text": "meet the terms of your tenancy agreement"
+    },
+    {
+     "kind": "list-item",
+     "text": "do not damage the property"
+    },
+    {
+     "kind": "list-item",
+     "text": "pay the rent and bills"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You (or your letting agent) must put your tenants’ deposit in the scheme within 30 days of getting it."
+    },
+    {
+     "kind": "heading",
+     "text": "Available schemes"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can use any of the following schemes if your property is in England or Wales:"
+    },
+    {
+     "kind": "list-item",
+     "text": "Deposit Protection Service"
+    },
+    {
+     "kind": "list-item",
+     "text": "MyDeposits"
+    },
+    {
+     "kind": "list-item",
+     "text": "Tenancy Deposit Scheme"
+    },
+    {
+     "kind": "paragraph",
+     "text": "There are separate TDP schemes in Scotland and Northern Ireland."
+    },
+    {
+     "kind": "paragraph",
+     "text": "All TDP schemes offer you 2 options:"
+    },
+    {
+     "kind": "list-item",
+     "text": "the scheme hold the deposit for free - known as a ‘custodial’ scheme"
+    },
+    {
+     "kind": "list-item",
+     "text": "you or the agent holds the deposit and you pay the scheme to insure it - known as an ‘insured’ scheme"
+    },
+    {
+     "kind": "heading",
+     "text": "At the end of the tenancy"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The deposit must be returned to your tenants within 10 days of you both agreeing how much they’ll get back."
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "split": "dev",
+   "path": "/student-finance-if-you-suspend-or-leave",
+   "title": "Student finance if you suspend or leave your course",
+   "seen": "2026-12-16T16:49:35Z",
+   "words": 224,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "If any of your loan covers the period after you’ve left your course, this counts as an overpayment and you’ll need to repay it straight away."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not return to your studies, the Student Loans Company will write and tell you how much you must repay. If you cannot repay the full amount, you can ask them to set up a repayment plan."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The rest of your Maintenance Loan is repaid in the usual way once you start earning over the threshold amount."
+    },
+    {
+     "kind": "heading",
+     "text": "Example"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You get a Maintenance Loan of £1,200 to cover a 12 week term (£100 a week) and you leave your course after 8 weeks."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can keep £800 of the loan (8 weeks X £100 = £800), but you need to repay the remaining £400 straight away as this counts as an overpayment (4 weeks X £100 = £400)."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You repay the rest of the loan (£800) in the usual way."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re planning to return to the same course or a different course before 1 January 2027"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The amount you were overpaid will usually be taken off your student finance payments when you return. You do not have to repay the overpayment straight away."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re planning to start a new course beginning on or after 1 January 2027"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll need to:"
+    },
+    {
+     "kind": "list-item",
+     "text": "repay any previous student finance"
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "split": "test",
+   "path": "/tax-codes",
+   "title": "Tax codes",
+   "seen": "2026-12-16T16:49:03Z",
+   "words": 212,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "This could mean you pay the wrong amount of tax."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’ve started a new job"
+    },
+    {
+     "kind": "paragraph",
+     "text": "When you’re paid for the first time, your new employer tells HM Revenue and Customs (HMRC) that you’ve started working for them."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your new employer does not have your previous income and tax details, you’ll be paid using an emergency tax code. This is usually temporary."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’ve got a P45 from your previous job, give it to your new employer. This gives them your details and can help take you off the emergency tax code. If your previous employer did not give you a P45, ask them for one."
+    },
+    {
+     "kind": "paragraph",
+     "text": "HMRC will usually update your tax code when they get all your details from your new and previous employers. They’ll send the tax code to you and your new employer. This can take up to 35 days from when you start your job."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have not paid enough tax, you’ll stay on the emergency tax code until you’ve paid the correct tax for the year."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’ve paid too much tax, you can get a tax refund."
+    },
+    {
+     "kind": "heading",
+     "text": "If you started a job more than 35 days ago"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you think your tax code is still wrong, find out how to update your tax code."
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "split": "test",
+   "path": "/seasonal-worker-visa",
+   "title": "Seasonal Worker visa (Temporary Work)",
+   "seen": "2026-12-16T16:48:32Z",
+   "words": 213,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "As part of your application, you’ll need to prove your identity and provide your documents."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may need to allow extra time if you need an appointment to do this. You’ll find out if you need one when you start your application."
+    },
+    {
+     "kind": "heading",
+     "text": "Getting a decision"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Once you’ve applied online, proved your identity and provided your documents, you’ll usually get a decision on your visa within 3 weeks."
+    },
+    {
+     "kind": "heading",
+     "text": "How much it costs"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You will need to:"
+    },
+    {
+     "kind": "list-item",
+     "text": "pay the application fee"
+    },
+    {
+     "kind": "list-item",
+     "text": "prove you have enough personal savings - check how much in the eligibility requirements"
+    },
+    {
+     "kind": "heading",
+     "text": "Application fee"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The application fee is £340."
+    },
+    {
+     "kind": "heading",
+     "text": "How long you can stay"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can stay in the UK:"
+    },
+    {
+     "kind": "list-item",
+     "text": "up to 6 months for horticulture work"
+    },
+    {
+     "kind": "list-item",
+     "text": "from 2 October to 31 December each year for poultry work"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can enter the UK as soon as your visa is valid (up to 14 days before the start date of your job)."
+    },
+    {
+     "kind": "heading",
+     "text": "What you can and cannot do"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can:"
+    },
+    {
+     "kind": "list-item",
+     "text": "work in the job described in your certificate of sponsorship"
+    },
+    {
+     "kind": "list-item",
+     "text": "study (for some courses you’ll need an Academic Technology Approval Scheme certificate)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot:"
+    },
+    {
+     "kind": "list-item",
+     "text": "take a permanent job"
+    },
+    {
+     "kind": "list-item",
+     "text": "work in a second job or a job that is not described in your certificate of sponsorship"
+    },
+    {
+     "kind": "list-item",
+     "text": "get public funds"
+    },
+    {
+     "kind": "list-item",
+     "text": "bring family members with you"
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "split": "test",
+   "path": "/employee-rights-when-on-leave",
+   "title": "Employee rights when taking maternity and other types of parental leave",
+   "seen": "2026-12-16T16:48:59Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Employee rights when taking maternity and other types of parental leave"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Employee rights are not usually affected when taking:"
+    },
+    {
+     "kind": "list-item",
+     "text": "maternity leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "paternity leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "adoption leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "parental leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "parental bereavement leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "Shared Parental Leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "Neonatal Care Leave"
+    },
+    {
+     "kind": "list-item",
+     "text": "Bereaved Partner’s Paternity Leave"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Some employees can work up to 10 paid days (20 days for Shared Parental Leave) during their leave."
+    },
+    {
+     "kind": "heading",
+     "text": "Keeping in touch days"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Employees can work up to 10 days during their maternity leave, adoption leave or Bereaved Partner’s Paternity Leave. These days are called ‘keeping in touch days’. Keeping in touch days are optional - both the employee and employer need to agree to them."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The type of work and pay employees get should be agreed before they come into work. The employee’s right to the following is not affected by taking keeping in touch days:"
+    },
+    {
+     "kind": "list-item",
+     "text": "maternity leave and pay"
+    },
+    {
+     "kind": "list-item",
+     "text": "adoption leave and pay"
+    },
+    {
+     "kind": "list-item",
+     "text": "Bereaved Partner’s Paternity Leave"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Employees can work up to 20 days during their Shared Parental Leave. These are called ‘shared parental leave in touch’ (or SPLIT) days. These days are in addition to the 10 ‘keeping in touch’ (or KIT) days already available to employees on maternity leave, adoption leave or Bereaved Partner’s Paternity Leave."
+    },
+    {
+     "kind": "heading",
+     "text": "Terms and conditions protection"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Normally, the employment terms and conditions are protected and employees are entitled to any pay rises and improvements in terms and conditions given during the leave."
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "split": "dev",
+   "path": "/industrial-injuries-disablement-benefit",
+   "title": "Industrial Injuries Disablement Benefit",
+   "seen": "2026-12-16T16:48:19Z",
+   "words": 226,
+   "blocks": [
+    {
+     "kind": "list-item",
+     "text": "you cannot do your usual job or other work with similar pay because of an accident or disease caused by work"
+    },
+    {
+     "kind": "list-item",
+     "text": "you have a disability or injury which began before 1 October 1990"
+    },
+    {
+     "kind": "heading",
+     "text": "Pneumoconiosis Etc. (Workers’ Compensation) Act 1979"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Jobcentre Plus may pay you a lump sum if you have one of the following diseases:"
+    },
+    {
+     "kind": "list-item",
+     "text": "pneumoconiosis (including asbestosis, silicosis and kaolinosis)"
+    },
+    {
+     "kind": "list-item",
+     "text": "byssinosis"
+    },
+    {
+     "kind": "list-item",
+     "text": "diffuse mesothelioma"
+    },
+    {
+     "kind": "list-item",
+     "text": "unilateral or bilateral diffuse pleural thickening"
+    },
+    {
+     "kind": "list-item",
+     "text": "asbestos-related primary carcinoma of the lung"
+    },
+    {
+     "kind": "paragraph",
+     "text": "To get a payment you must meet all the following conditions:"
+    },
+    {
+     "kind": "list-item",
+     "text": "your dust-related disease must have been caused by your employment"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’re getting Industrial Injuries Disablement Benefit for one of the listed diseases"
+    },
+    {
+     "kind": "list-item",
+     "text": "you must claim within 12 months of the decision awarding Industrial Injuries Disablement Benefit"
+    },
+    {
+     "kind": "list-item",
+     "text": "you cannot or have not taken civil action because your former employer has stopped trading"
+    },
+    {
+     "kind": "list-item",
+     "text": "you have not brought a court action or received compensation from an employer in respect of the disease"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be able to make a claim if you’re the dependant of someone who suffered from a dust-related disease but who has died. A dependant claim must be made within 12 months of the death of the sufferer."
+    },
+    {
+     "kind": "heading",
+     "text": "Diffuse mesothelioma payment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may still be able to get a payment for an asbestos-related illness if you are not eligible for compensation under the Pneumoconiosis etc (Workers’ Compensation) Act 1979."
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "split": "test",
+   "path": "/divorce",
+   "title": "Get a divorce",
+   "seen": "2026-12-16T16:49:52Z",
+   "words": 221,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "A decision will then be made about your application for help with fees. Depending on what’s decided, you may be asked to pay some or all of the fee."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you are making a joint divorce application and want help with paying the fee, you must both apply for help. If your husband or wife is not eligible or does not apply, you’ll have to pay the full fee."
+    },
+    {
+     "kind": "heading",
+     "text": "Apply online or continue an existing application"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll need a debit or credit card to apply online."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Apply now"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Solicitors can apply online using a MyHMCTS account."
+    },
+    {
+     "kind": "heading",
+     "text": "If you started an application before 6 April 2022"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Sign in to continue an application started before 6 April 2022."
+    },
+    {
+     "kind": "heading",
+     "text": "If you need help applying online"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Who you contact depends on the type of help you need."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re having technical issues or need guidance about how to apply"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Courts and Tribunals Service Centre"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0300 303 0642"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Webchat"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 10am to 6pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Closed on bank holidays"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Online form"
+    },
+    {
+     "kind": "heading",
+     "text": "If you do not have access to the internet or do not feel confident using it"
+    },
+    {
+     "kind": "paragraph",
+     "text": "We Are Group"
+    },
+    {
+     "kind": "paragraph",
+     "text": "support@wearegroup.com"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 03300 160 051"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 5pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Closed on bank holidays"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Text FORM to 60777 and someone will call you back"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "split": "test",
+   "path": "/take-medicine-in-or-out-uk",
+   "title": "Take medicine in or out of the UK",
+   "seen": "2026-12-16T16:49:45Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "If you’re not a UK resident, you will need to carry a letter of proof that the medicine was prescribed for you."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The letter must include:"
+    },
+    {
+     "kind": "list-item",
+     "text": "your name"
+    },
+    {
+     "kind": "list-item",
+     "text": "the dates you are travelling to or from the UK"
+    },
+    {
+     "kind": "list-item",
+     "text": "a list of your medicine, including how much you have, doses and the strength"
+    },
+    {
+     "kind": "list-item",
+     "text": "the signature of the person who prescribed your drugs"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can only bring up to 3 months supply of your medicine with you."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug. You can also check the drugs listed on the packaging of your medicine and search for them on the controlled drugs list. The list does not give names of medicines, only drugs that are used in medicines."
+    },
+    {
+     "kind": "heading",
+     "text": "If it contains a drug listed as schedule 1"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must contact the DFLU before you travel to the UK."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot bring schedule 1 drugs into the UK without a licence. Licences for schedule 1 drugs are limited to research or other special purposes. You cannot use a Schengen Certificate to bring schedule 1 drugs into the UK."
+    },
+    {
+     "kind": "heading",
+     "text": "If you need more than 3 months supply of your medicine"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll need to contact a UK doctor or pharmacist to prescribe the medicine for you once you’re in the UK. This includes medicines not licensed in the UK. You may need to pay."
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "split": "test",
+   "path": "/penalties-illegal-renting",
+   "title": "Penalties for illegal renting",
+   "seen": "2026-12-16T16:49:22Z",
+   "words": 206,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Details of how to pay are on your civil penalty notice."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can save 30% if you pay your civil penalty within 21 days."
+    },
+    {
+     "kind": "heading",
+     "text": "Objecting to a civil penalty"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can object to a penalty within 28 days of the ‘given’ date on the civil penalty notice."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can object if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you are not liable to pay the penalty, for example you’re not the landlord"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’ve made a correct check on the tenant or made a report to the Home Office after a repeat check (where a tenant no longer has a right to rent)"
+    },
+    {
+     "kind": "list-item",
+     "text": "the penalty was not calculated correctly"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll be sent an ‘objection outcome notice’ within 28 days that will say if you have to pay the penalty or not."
+    },
+    {
+     "kind": "heading",
+     "text": "Appeals"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must appeal against the penalty within 28 days of the date on the objection outcome notice."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can appeal for the same reasons that you made your objection."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You might have to pay the Home Office’s legal costs if you lose your appeal."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Send form N161 to your nearest county court with the correct fee to appeal."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must also send a copy of your completed form to the Government Legal Department."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Government Legal Department"
+    },
+    {
+     "kind": "paragraph",
+     "text": "1 Kemble Street"
+    },
+    {
+     "kind": "paragraph",
+     "text": "London"
+    },
+    {
+     "kind": "paragraph",
+     "text": "WC2B 4TS"
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "split": "dev",
+   "path": "/childcare-grant",
+   "title": "Childcare Grant",
+   "seen": "2026-12-16T16:49:35Z",
+   "words": 224,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You can get 85% of your childcare costs or a fixed maximum amount, whichever is less."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The maximum you can get is:"
+    },
+    {
+     "kind": "list-item",
+     "text": "£199.62 a week for one child"
+    },
+    {
+     "kind": "list-item",
+     "text": "£342.24 a week for 2 or more children"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll have to pay any remaining childcare costs."
+    },
+    {
+     "kind": "heading",
+     "text": "Examples"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your childcare for one child costs £100 a week, you’ll get £85 - this is 85% of your costs. You’ll have to pay the remaining £15 a week."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your childcare for one child costs £250 a week, you’ll get £199.62. You’ll have to pay the remaining £50.38. This is because 85% of your costs is £212.50, which is above the maximum weekly amount."
+    },
+    {
+     "kind": "heading",
+     "text": "How you’re paid"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your grant will be paid into an online Childcare Grant Payment Service (CCGPS) account."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your childcare provider will send requests for payment to the CCGPS, which you can approve through your account. You’ll usually need to do this every week. Your provider will be paid directly from the money in your account."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can only approve payments to your childcare provider once your course has started. You cannot use the Childcare Grant to pay for upfront costs such as deposits."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Any money that’s left over at the end of the academic year will be returned to Student Finance England."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Income-related, unemployment and housing benefits are not affected by a Childcare Grant."
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "split": "test",
+   "path": "/tax-on-your-private-pension",
+   "title": "Tax on your private pension contributions",
+   "seen": "2026-12-16T16:49:13Z",
+   "words": 222,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Your pension provider will let you know if this is the case and ask you to confirm your details are correct. You must do this within 30 days."
+    },
+    {
+     "kind": "heading",
+     "text": "If you do not pay Income Tax"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your pension provider can claim tax relief for you at 20% on contributions you pay into a pension each tax year (6 April to 5 April) up to either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "80% of your earnings in that year"
+    },
+    {
+     "kind": "list-item",
+     "text": "£2,880 if you have no earnings in that year"
+    },
+    {
+     "kind": "heading",
+     "text": "Claiming tax relief yourself"
+    },
+    {
+     "kind": "paragraph",
+     "text": "In some cases, you need to claim tax relief on pension contributions yourself. You’ll need to make a claim if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you pay Income Tax at a rate above 20% and your pension provider claims the first 20% for you (relief at source)"
+    },
+    {
+     "kind": "list-item",
+     "text": "your pension scheme is not set up for automatic tax relief"
+    },
+    {
+     "kind": "list-item",
+     "text": "someone else pays into your pension"
+    },
+    {
+     "kind": "heading",
+     "text": "If you pay Income Tax above 20% (England, Wales or Northern Ireland)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can claim additional tax relief on your Self Assessment tax return for money you put into a private pension of:"
+    },
+    {
+     "kind": "list-item",
+     "text": "20% up to the amount of any income you have paid 40% tax on"
+    },
+    {
+     "kind": "list-item",
+     "text": "25% up to the amount of any income you have paid 45% tax on"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not file a Self Assessment tax return, find out how to claim tax relief."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Example"
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "split": "test",
+   "path": "/eta",
+   "title": "Get an electronic travel authorisation (ETA) to visit the UK",
+   "seen": "2026-12-16T16:48:30Z",
+   "words": 230,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You must follow the rules for digital photos of faces."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the photo of the face of the person applying does not meet the rules, the application may be delayed or rejected."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Start now"
+    },
+    {
+     "kind": "heading",
+     "text": "After you apply"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll usually get a decision by email within a day, but it can take up to 3 working days."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The email will contain your 16 digit ETA reference number."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must wait until you get an email confirming you have an ETA before you travel to the UK."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have not received a decision after 3 working days, check your spam or junk email folder before contacting UK Visas and Immigration (UKVI)."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may get decisions at different times to other people you applied for."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your ETA will be linked to the passport you applied with. You only need to show your passport when you travel to the UK."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get a refund after you apply. If your application is rejected or you need to change the details in your application, you’ll need to apply again."
+    },
+    {
+     "kind": "heading",
+     "text": "How long it lasts"
+    },
+    {
+     "kind": "paragraph",
+     "text": "An ETA lasts for 2 years or until your passport expires, whichever is sooner. You can travel to the UK as many times as you want while you have an ETA."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Check your ETA online."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can check:"
+    },
+    {
+     "kind": "list-item",
+     "text": "if you have an ETA"
+    },
+    {
+     "kind": "list-item",
+     "text": "when your ETA expires"
+    },
+    {
+     "kind": "heading",
+     "text": "Get help"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can:"
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "split": "test",
+   "path": "/paternity-pay-leave",
+   "title": "Paternity pay and leave",
+   "seen": "2026-12-16T16:48:47Z",
+   "words": 228,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "There are extra conditions you need to meet to qualify for leave and pay."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get Paternity Pay and Leave if you’ve taken paid time off to attend adoption appointments."
+    },
+    {
+     "kind": "heading",
+     "text": "Paternity Leave"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must:"
+    },
+    {
+     "kind": "list-item",
+     "text": "be an employee"
+    },
+    {
+     "kind": "list-item",
+     "text": "give the correct notice"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’re eligible for Paternity Leave from the first day of employment."
+    },
+    {
+     "kind": "heading",
+     "text": "Paternity Pay"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must:"
+    },
+    {
+     "kind": "list-item",
+     "text": "be employed by your employer up to the date of birth"
+    },
+    {
+     "kind": "list-item",
+     "text": "earn an average of at least £129 a week (before tax)"
+    },
+    {
+     "kind": "list-item",
+     "text": "give the correct notice"
+    },
+    {
+     "kind": "list-item",
+     "text": "have been continuously employed by your employer for at least 26 weeks up to the end of any day in the ‘qualifying week’"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The ‘qualifying week’ is the 15th week before the baby is due. This is different if you adopt."
+    },
+    {
+     "kind": "heading",
+     "text": "If you lose your baby"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can still get Paternity Pay and Leave if your baby is:"
+    },
+    {
+     "kind": "list-item",
+     "text": "stillborn from 24 weeks of pregnancy"
+    },
+    {
+     "kind": "list-item",
+     "text": "born alive at any point during the pregnancy"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can take any leave you booked before losing the baby. If after losing the baby you have leave left to book, you can still book and take this. You must do this within 8 weeks of the death."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may also be eligible for Statutory Parental Bereavement Pay and Leave."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re not eligible"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your employer must tell you within 28 days if you do not qualify and why using form SPP1."
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "split": "dev",
+   "path": "/child-benefit-16-19",
+   "title": "Child Benefit when your child turns 16",
+   "seen": "2026-12-16T16:48:24Z",
+   "words": 227,
+   "blocks": [
+    {
+     "kind": "list-item",
+     "text": "are accepted onto the course before they turn 19"
+    },
+    {
+     "kind": "list-item",
+     "text": "do not get Universal Credit"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must tell HM Revenue and Customs (HMRC) about their education or training. Only the person who is claiming Child Benefit can do this."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be sent a letter in your child’s last year at school asking you to tell HMRC about your child’s plans."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your Child Benefit automatically stops on 31 August on or after your child’s 16th birthday if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "they leave education or training"
+    },
+    {
+     "kind": "list-item",
+     "text": "you do not tell HMRC that they’re staying in education or training"
+    },
+    {
+     "kind": "list-item",
+     "text": "they’re staying in a type of education or training where you cannot get Child Benefit"
+    },
+    {
+     "kind": "paragraph",
+     "text": "This guide is also available in Welsh (Cymraeg)."
+    },
+    {
+     "kind": "heading",
+     "text": "Check if your child’s education qualifies"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can get Child Benefit if your child is in full time non-advanced education."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Full time is more than an average of 12 hours a week of supervised study or course-related work experience. If your child has an illness or disability, they can do fewer hours if that’s appropriate for them."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Non-advanced education includes:"
+    },
+    {
+     "kind": "list-item",
+     "text": "A levels or similar, for example International Baccalaureate"
+    },
+    {
+     "kind": "list-item",
+     "text": "T levels"
+    },
+    {
+     "kind": "list-item",
+     "text": "GCSEs"
+    },
+    {
+     "kind": "list-item",
+     "text": "Scottish Highers"
+    },
+    {
+     "kind": "list-item",
+     "text": "NVQs and most vocational qualifications up to level 3"
+    },
+    {
+     "kind": "list-item",
+     "text": "home education"
+    },
+    {
+     "kind": "list-item",
+     "text": "study programmes in England"
+    },
+    {
+     "kind": "list-item",
+     "text": "a pre-apprenticeship"
+    },
+    {
+     "kind": "heading",
+     "text": "Education where you cannot get Child Benefit"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get Child Benefit if your child is studying for a:"
+    },
+    {
+     "kind": "list-item",
+     "text": "university degree"
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "split": "test",
+   "path": "/guidance/basic-dbs-check-guidance-for-applicants",
+   "title": "Basic DBS check: guidance for applicants",
+   "seen": "2026-12-16T16:50:02Z",
+   "words": 228,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "A basic check will contain details of convictions and conditional cautions considered to be ‘unspent’ under the terms of the Rehabilitation of Offenders Act 1974."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The Rehabilitation of Offenders Act 1974 aims to give those with convictions or cautions the chance - in certain circumstances - to wipe the slate clean and start afresh."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Under the Act, eligible convictions or cautions become ‘spent’ after a specified period of time known as the ‘rehabilitation period’, the length of which varies depending on how the individual was dealt with."
+    },
+    {
+     "kind": "paragraph",
+     "text": "There is a table of rehabilitation periods for the most common sentences and disposals, along with some example scenarios."
+    },
+    {
+     "kind": "heading",
+     "text": "How do I withdraw my basic DBS check application?"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can contact DBS via telephone to ask to withdraw your application."
+    },
+    {
+     "kind": "paragraph",
+     "text": "DBS is unable to withdraw a basic DBS check once the certificate is ready for issue."
+    },
+    {
+     "kind": "heading",
+     "text": "Can I dispute the information on my basic DBS certificate?"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can raise a dispute about the content of your basic certificate if any of the following apply:"
+    },
+    {
+     "kind": "list-item",
+     "text": "personal information is incorrect, such as a name or place of birth"
+    },
+    {
+     "kind": "list-item",
+     "text": "incorrect information regarding conviction details"
+    },
+    {
+     "kind": "list-item",
+     "text": "the conviction details do not belong to you"
+    },
+    {
+     "kind": "paragraph",
+     "text": "To raise a dispute, get in touch with DBS using the contact details below."
+    },
+    {
+     "kind": "heading",
+     "text": "If you need to contact DBS"
+    },
+    {
+     "kind": "paragraph",
+     "text": "DBS helpline: 03000 200 190 (select option 2 and then press 1)"
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "split": "test",
+   "path": "/mental-health-tribunal",
+   "title": "Apply to the Mental Health Tribunal",
+   "seen": "2026-12-16T16:49:45Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "If you’re detained for longer than 6 months, you can apply once in the second 6 month period, then once in every 12 month period."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not apply, you’ll be referred to the tribunal automatically in the second 6 months that you’re detained. You’ll be referred again after 3 years (if you’re an adult) or after 12 months (if you’re a child or adolescent)."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’ve been detained by a court order (‘section 37’)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can apply between 6 and 12 months from the date of the order made by the court. After that, you can apply once in every 12 month period."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re a restricted patient detained under ‘section 37’ and ‘section 41’"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can apply between 6 and 12 months from the date of the hospital order made by the court. After that, you can apply once in every 12 month period."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re a restricted patient who has been conditionally discharged"
+    },
+    {
+     "kind": "paragraph",
+     "text": "When you can apply depends on whether the conditions ‘deprive you of your liberty’."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the conditions deprive you of your liberty, you can apply once between 6 and 12 months after you were discharged. After that, you can apply once every 2 years."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the conditions do not deprive you of your liberty, you can apply 12 months after you were discharged. After that, you can apply once every 2 years."
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "split": "test",
+   "path": "/guidance/rent-repayment-orders-guidance-for-tenants",
+   "title": "Rent Repayment Orders: guidance for tenants",
+   "seen": "2026-12-16T16:49:31Z",
+   "words": 230,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Applying with your council"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your council is applying for an RRO against your landlord, you can apply at the same time if any money was not paid through Housing Benefit or Universal Credit. Your applications will need to be separate, but if you apply alongside each other, you will have the benefit of sharing information and evidence. This may make your case stronger. Your cases may be heard together at the FTT. This will be decided by the FTT on a case-by-case basis."
+    },
+    {
+     "kind": "heading",
+     "text": "Fees"
+    },
+    {
+     "kind": "paragraph",
+     "text": "When you submit your application to the FTT, you will be asked to pay an application fee. You can enclose a cheque with your application if you would prefer not to pay via online-banking. You will also have to pay a fee for a hearing if the FTT schedules one. This happens later in the process. The amount of the fee is stated in section 10 of the RRO1 form."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The FTT will give you information about how to make these payments, including relevant bank details and what reference to use."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Applicants that were all on the same tenancy agreement will only be charged one fee. Applicants at the same property on different tenancy agreements will each need to pay an application fee."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be eligible to get help with paying the fee. You should also refer to section 10 of the RRO1 form."
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "split": "dev",
+   "path": "/disabled-students-allowance-dsa",
+   "title": "Help if you're a student with a learning difficulty, health problem or disability",
+   "seen": "2026-12-16T16:49:34Z",
+   "words": 223,
+   "blocks": [
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2026 to 2027 academic year"
+    },
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2025 to 2026 academic year"
+    },
+    {
+     "kind": "heading",
+     "text": "If you have not applied for student finance"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can apply for DSA when you apply for student finance online."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not need student finance, you can fill in a DSA1 form to apply just for DSA:"
+    },
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2026 to 2027 academic year"
+    },
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2025 to 2026 academic year"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot apply for student finance online once you’ve applied for DSA."
+    },
+    {
+     "kind": "heading",
+     "text": "Part-time undergraduate courses that started before 1 January 2027 and postgraduate courses"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Fill in a DSA1 form to apply for DSA for the 2026 to 2027 academic year. You’ll need to apply for DSA each year."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re already getting DSA"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Fill in a DSA expenses claim form to claim back your expenses:"
+    },
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2026 to 2027 academic year"
+    },
+    {
+     "kind": "list-item",
+     "text": "DSA forms for the 2025 to 2026 academic year"
+    },
+    {
+     "kind": "heading",
+     "text": "Courses starting on or after 1 January 2027"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your course starts on or after 1 January 2027, you’ll apply for DSA through the Lifelong Learning Entitlement (LLE)."
+    },
+    {
+     "kind": "paragraph",
+     "text": "It does not matter whether you’re studying full-time or part-time - the application process is the same."
+    },
+    {
+     "kind": "heading",
+     "text": "How long it takes"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The Student Loans Company (SLC) will tell you in 4 weeks if your application is successful."
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "split": "test",
+   "path": "/inheritance-tax",
+   "title": "How Inheritance Tax works: thresholds, rules and allowances",
+   "seen": "2026-12-16T16:49:06Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Annual exemption"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can give away a total of £3,000 worth of gifts each tax year without them being added to the value of your estate. This is known as your ‘annual exemption’."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can give gifts or money up to £3,000 to one person or split the £3,000 between several people."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can carry any unused annual exemption forward to the next tax year - but only for one tax year."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The tax year runs from 6 April to 5 April the following year."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Example"
+    },
+    {
+     "kind": "paragraph",
+     "text": "In the 2023 to 2024 tax year, Mark gave £2,000 to his daughter Jane. If he died within 7 years of the gift, this would use £2,000 of his annual exemption."
+    },
+    {
+     "kind": "paragraph",
+     "text": "In the following 2024 to 2025 tax year, Mark gave £4,000 to his other daughter Sarah. If Mark died within 7 years of the gift, this would use his annual exemption of £3,000 plus the £1,000 of annual exemption left over from the previous tax year."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Even if Mark dies within 7 years of giving these gifts, there’s no Inheritance Tax to pay."
+    },
+    {
+     "kind": "heading",
+     "text": "Small gift allowance"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can give as many gifts of up to £250 per person as you want each tax year, as long as you have not used another allowance on the same person."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Birthday or Christmas gifts you give from your regular income are exempt from Inheritance Tax."
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "split": "test",
+   "path": "/settlement-refugee-or-humanitarian-protection",
+   "title": "Indefinite leave to remain (permission to stay as a refugee, humanitarian protection, discretionary or section 67 leave)",
+   "seen": "2026-12-16T16:48:37Z",
+   "words": 228,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Make your applications at the same time. Your adult dependent relative’s visa will expire if you’re granted ILR."
+    },
+    {
+     "kind": "heading",
+     "text": "Fees"
+    },
+    {
+     "kind": "paragraph",
+     "text": "There’s no fee if you have protection status (permission to stay as a refugee or person with humanitarian protection) or section 67 leave. This will also apply to your partner or child."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have discretionary leave it costs £3,226 for you and each other person you include in your application. You’ll each need to have your biometric information (fingerprints and a photo) taken - there’s no fee for this."
+    },
+    {
+     "kind": "heading",
+     "text": "Getting a decision"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll be told whether your application has been successful within 6 months of when you either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "submit your application - if you’re told to use the ‘UK Immigration ID Check’ app"
+    },
+    {
+     "kind": "list-item",
+     "text": "have your fingerprints and photo taken - if you’re told to go to a UKVCAS service point"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have discretionary leave and you paid to use the ‘super priority service’, you’ll get a decision within 2 working days. Working days are Monday to Friday, not including bank holidays."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot use the ‘super priority service’ if you have protection status (permission to stay as a refugee or person with humanitarian protection) or section 67 leave."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must not travel outside the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision. Your application will be withdrawn if you do."
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "split": "test",
+   "path": "/bereaved-partners-paternity-leave",
+   "title": "Bereaved Partner’s Paternity Leave",
+   "seen": "2026-12-16T16:48:49Z",
+   "words": 222,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Sarah’s partner dies on 6 April."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Sarah starts her leave the day after her partner’s death."
+    },
+    {
+     "kind": "paragraph",
+     "text": "She can take 43 weeks of Bereaved Partner’s Paternity Leave, finishing on the first anniversary of the date their child was placed with them."
+    },
+    {
+     "kind": "heading",
+     "text": "If the death was less than 14 days before the child’s first birthday or anniversary of adoption"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can take up to 2 weeks of leave if the death was less than 14 days before either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "your child’s first birthday"
+    },
+    {
+     "kind": "list-item",
+     "text": "the first anniversary of your child’s adoption placement (or arrival in England, Scotland or Wales if they were from overseas)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The leave must end within 14 days of the death."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Example"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Jared’s partner dies 2 days before their child’s first birthday."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Jared starts his leave the day after his partner’s death."
+    },
+    {
+     "kind": "paragraph",
+     "text": "He can take 2 weeks of Bereaved Partner’s Paternity Leave."
+    },
+    {
+     "kind": "heading",
+     "text": "If your child dies while you’re on leave"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The leave must end within 8 weeks, starting from the Sunday after your child’s death, unless your employer agrees otherwise."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be eligible to take Statutory Parental Bereavement Pay and Leave after your Bereaved Partner’s Paternity Leave ends."
+    },
+    {
+     "kind": "heading",
+     "text": "If your adopted child is no longer in your care"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The leave must end within 8 weeks, starting from the Sunday after your child stopped being in your care, unless your employer agrees otherwise."
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "split": "dev",
+   "path": "/short-term-benefit-advance",
+   "title": "Get an advance on your first benefit payment",
+   "seen": "2026-12-16T16:48:22Z",
+   "words": 206,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "ESA or JSA"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0800 169 0310"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Welsh language: 0800 328 1744"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Relay UK (if you cannot hear or speak on the phone): 18001 then 0800 169 0310"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 8am to 5pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Carer’s Allowance"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0800 731 0297"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Welsh language: 0800 731 0297"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Relay UK (if you cannot hear or speak on the phone): 18001 then 0800 731 0297"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday, 8.45am to 2pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Tuesday to Friday, 10am to 2pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Pension Credit or State Pension"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0800 731 0469"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Welsh language: 0800 731 0453"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Relay UK (if you cannot hear or speak on the phone): 18001 then 0800 731 0469"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 8am to 6pm (except public holidays)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges."
+    },
+    {
+     "kind": "heading",
+     "text": "If you cannot use the phone"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can ask to use the phone in your local Jobcentre Plus if you cannot afford to make a phone call."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Ask a Jobcentre Plus adviser to assess you and apply on your behalf if you’re unable to speak on the phone."
+    },
+    {
+     "kind": "heading",
+     "text": "Getting another advance"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You might be able to ask for another advance straight after getting one or being turned down. You can only do this if you can show that your circumstances have changed, meaning you need more money than you previously thought."
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "split": "test",
+   "path": "/respond-to-court-claim-for-money",
+   "title": "Respond to a court claim for money",
+   "seen": "2026-12-16T16:49:50Z",
+   "words": 216,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Small claims mediation service"
+    },
+    {
+     "kind": "paragraph",
+     "text": "scmreferrals@justice.gov.uk"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0300 123 4593"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 5pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "heading",
+     "text": "If you do not attend your mediation appointment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not attend your mediation appointment, you’ll usually need to go to a court hearing instead."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can continue to try to reach an agreement with the claimant up to the date of the hearing (for example, through independent mediation). If you can reach an agreement, you will not need to attend the court hearing."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’ve been told you must attend mediation, the judge can sanction you if you do not attend or make an effort to reach an agreement. Sanctions can include your case being dismissed (‘struck out’) or having to pay all court costs even if you win."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you tell the court why you did not attend your mediation appointment, the judge will take your reasons into account when deciding on your sanctions. You can tell the court why you did not attend:"
+    },
+    {
+     "kind": "list-item",
+     "text": "in your Money Claims online account"
+    },
+    {
+     "kind": "list-item",
+     "text": "at your court hearing"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you want your reasons for not attending your appointment to be private, contact the court your hearing will be in. You may be told to fill in a N244 form to request that the information is kept private."
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "split": "test",
+   "path": "/government/publications/social-care-charging-for-local-authorities-2026-to-2027/social-care-charging-for-care-and-support-2026-to-2027-local-authority-circular",
+   "title": "Social care - charging for care and support 2026 to 2027: local authority circular",
+   "seen": "2026-12-16T16:49:47Z",
+   "words": 221,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "For the next financial year (2026 to 2027), the PEA will increase in line with inflation from its current level of £30.65 per week to £31.80 per week."
+    },
+    {
+     "kind": "heading",
+     "text": "Minimum income guarantee"
+    },
+    {
+     "kind": "paragraph",
+     "text": "People receiving local authority-arranged care and support other than in a care home, need to retain a certain level of income to cover their living costs. Under the Care Act 2014, charges must not reduce people’s income below a certain amount, but local authorities can allow people to keep more of their income if they wish. This is a weekly amount and is known as the MIG."
+    },
+    {
+     "kind": "paragraph",
+     "text": "For the next financial year (2026 to 2027), MIG rates will rise by:"
+    },
+    {
+     "kind": "list-item",
+     "text": "7% for people below Pension Credit age"
+    },
+    {
+     "kind": "list-item",
+     "text": "3.8% (CPI inflation) for those who have attained Pension Credit age"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The updated rates are as follows - where the adult concerned is:"
+    },
+    {
+     "kind": "list-item",
+     "text": "responsible for, and a member of, the same household as a child, the amount of £106.85 in respect of each child"
+    },
+    {
+     "kind": "list-item",
+     "text": "a single person and:"
+    },
+    {
+     "kind": "list-item",
+     "text": "is aged 18 or older but less than 25, the amount of £95.40"
+    },
+    {
+     "kind": "list-item",
+     "text": "is aged 25 or older but less than Pension Credit age, the amount of £120.40"
+    },
+    {
+     "kind": "list-item",
+     "text": "has attained Pension Credit age, the amount of £241.45"
+    },
+    {
+     "kind": "list-item",
+     "text": "is a lone parent aged 18 or over, the amount of £116.80"
+    },
+    {
+     "kind": "list-item",
+     "text": "a member of a couple and:"
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "split": "test",
+   "path": "/check-tenant-right-to-rent-documents",
+   "title": "Checking your tenant's right to rent",
+   "seen": "2026-12-16T16:49:21Z",
+   "words": 229,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "The rules about private renting are changing on 1 May 2026. Check how this will affect new and existing tenancies."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must check that a tenant or lodger can legally rent your residential property in England."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Before the start of a new tenancy, you must check all tenants aged 18 and over, even if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "they’re not named on the tenancy agreement"
+    },
+    {
+     "kind": "list-item",
+     "text": "there’s no tenancy agreement"
+    },
+    {
+     "kind": "list-item",
+     "text": "the tenancy agreement is not in writing"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Check all new tenants. It’s against the law to only check people you think are not British citizens. You must not discriminate against anyone because of where they’re from."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Sign up for email updates about the right to rent policy."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the tenant is only allowed to stay in the UK for a limited time, you need to do the check in the 28 days before the start of the tenancy."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You do not need to check tenants in these types of accommodation:"
+    },
+    {
+     "kind": "list-item",
+     "text": "social housing"
+    },
+    {
+     "kind": "list-item",
+     "text": "a care home, hospice or hospital"
+    },
+    {
+     "kind": "list-item",
+     "text": "a hostel or refuge"
+    },
+    {
+     "kind": "list-item",
+     "text": "a mobile home"
+    },
+    {
+     "kind": "list-item",
+     "text": "student accommodation"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You also do not need to check tenants if they live in accommodation that:"
+    },
+    {
+     "kind": "list-item",
+     "text": "is provided by a local authority"
+    },
+    {
+     "kind": "list-item",
+     "text": "is provided as part of their job (known as ‘tied accommodation’)"
+    },
+    {
+     "kind": "list-item",
+     "text": "has a lease that’s 7 years or longer"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Read the landlords’ code of practice to find out if you need to do any other checks instead."
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "split": "dev",
+   "path": "/free-childcare-if-working",
+   "title": "Free Childcare for Working Parents",
+   "seen": "2026-12-16T16:49:38Z",
+   "words": 225,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You can get 30 hours of free childcare per week for 38 weeks of the year."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be able to get free childcare for more than 38 weeks a year if you take fewer hours over more weeks."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Check with your childcare provider to find out if taking fewer hours over more weeks is something they offer."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can search for a childminder or a nursery school place in your area, if you do not already have a childcare provider."
+    },
+    {
+     "kind": "heading",
+     "text": "If your child is 2 years old and you get certain benefits or support"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can get 30 hours of free childcare through 2 separate schemes. Both of the following must apply:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you or your child are eligible for Early Learning for 2 year olds - you must get certain benefits or support"
+    },
+    {
+     "kind": "list-item",
+     "text": "you are eligible for Free Childcare for Working Parents but not the full 30 hours"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll get:"
+    },
+    {
+     "kind": "list-item",
+     "text": "15 hours per week through Early Learning for 2 year olds (you’ll continue to get these hours even if you are no longer eligible for Free Childcare for Working Parents)"
+    },
+    {
+     "kind": "list-item",
+     "text": "15 hours per week through Free Childcare for Working Parents"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll get these 30 hours for 38 weeks of the year. You may be able to get free childcare for more than 38 weeks a year if you take fewer hours over more weeks."
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "split": "test",
+   "path": "/scottish-income-tax",
+   "title": "Income Tax in Scotland",
+   "seen": "2026-12-16T16:49:14Z",
+   "words": 164,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You pay Scottish Income Tax if you live in Scotland."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may also pay Scottish Income Tax if you:"
+    },
+    {
+     "kind": "list-item",
+     "text": "move to or from Scotland"
+    },
+    {
+     "kind": "list-item",
+     "text": "live in a home in Scotland and one elsewhere in the UK, for example for work"
+    },
+    {
+     "kind": "list-item",
+     "text": "do not have a home but spend more days in Scotland than elsewhere in the UK during a tax year, for example you stay offshore or in hotels"
+    },
+    {
+     "kind": "list-item",
+     "text": "are a member of the Scottish Parliament"
+    },
+    {
+     "kind": "heading",
+     "text": "How you pay"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re employed or get a pension, your tax code will start with an ‘S’. This tells your employer or pension provider to deduct tax at the Scottish rate."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your tax code will be S1257L if you pay Scottish Income Tax and get the standard Personal Allowance of £12,570."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you fill in an online Self Assessment tax return, there’s a box for you to tell HMRC that you pay Scottish Income Tax."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The tax year is from 6 April to 5 April the following year."
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "split": "test",
+   "path": "/immigration-asylum-tribunal",
+   "title": "Appeal against a visa or immigration decision",
+   "seen": "2026-12-16T16:48:41Z",
+   "words": 220,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "If you cannot use this service"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can apply by post or email."
+    },
+    {
+     "kind": "heading",
+     "text": "If you need help appealing online"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Who you contact depends on the type of help you need."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re having technical issues or have questions about your appeal"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Contact the First-tier Tribunal (Immigration and Asylum Chamber). They cannot give you legal advice."
+    },
+    {
+     "kind": "paragraph",
+     "text": "First-tier Tribunal (Immigration and Asylum Chamber)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "contactia@justice.gov.uk"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0300 123 1711"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 4pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "heading",
+     "text": "If you do not have access to the internet or do not feel confident using it"
+    },
+    {
+     "kind": "paragraph",
+     "text": "We Are Group"
+    },
+    {
+     "kind": "paragraph",
+     "text": "support@wearegroup.com"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 03300 160 051"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 5pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Closed on bank holidays"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Text FORM to 60777 and someone will call you back"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "heading",
+     "text": "Ask for an oral hearing"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can ask during your appeal application for a decision to be made either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "just on the information in your appeal application and any documents supplied to the tribunal"
+    },
+    {
+     "kind": "list-item",
+     "text": "at a hearing that you and your representative can attend"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The tribunal can decide to have a hearing even if you do not ask for one. You’ll be told if this is the case and invited to attend."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the tribunal does not hold a hearing, a judge will decide your case based on your appeal form and the documents."
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "split": "test",
+   "path": "/agency-workers-your-rights",
+   "title": "Your rights as an agency worker",
+   "seen": "2026-12-16T16:48:52Z",
+   "words": 202,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Entertainment agencies can charge you a fee:"
+    },
+    {
+     "kind": "list-item",
+     "text": "for finding you work, for example taking a commission (percentage fee) from your earnings"
+    },
+    {
+     "kind": "list-item",
+     "text": "to publish your details online or in a publication"
+    },
+    {
+     "kind": "paragraph",
+     "text": "They must tell you in writing if a fee is involved."
+    },
+    {
+     "kind": "heading",
+     "text": "If they’re publishing your details"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Once you receive the contract, you have a 30-day ‘cooling off’ period when you:"
+    },
+    {
+     "kind": "list-item",
+     "text": "can cancel or withdraw from it without getting a penalty"
+    },
+    {
+     "kind": "list-item",
+     "text": "do not have to pay"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The agency must show you what it plans to publish about you before it’s published."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You then have up to 7 days after the cooling off period to say if you do not want the information to be published. If you’re happy, you must pay after the 7 days."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Example"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ve paid to be promoted on a casting agency’s website. The agency shows you the photos 29 days after you signed the contract and you’re not happy with them. You have 8 days to demand a refund."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If the agency charged you but did not publish your name, you have the right to a refund for up to 60 days."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Contact the Advisory, Conciliation and Arbitration Service (Acas) for advice if you believe you’ve been charged unfairly."
+    }
+   ]
+  },
+  {
+   "id": "p33",
+   "split": "dev",
+   "path": "/pension-credit",
+   "title": "Pension Credit",
+   "seen": "2026-12-16T16:48:13Z",
+   "words": 224,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You cannot build up extra amounts for deferring your State Pension if you or your partner are getting Pension Credit."
+    },
+    {
+     "kind": "heading",
+     "text": "Your savings and investments"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have £10,000 or less in savings and investments this will not affect your Pension Credit."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you have more than £10,000, every £500 over £10,000 counts as £1 income a week. For example, if you have £11,000 in savings, this counts as £2 income a week."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Contact the Pension Service helpline if your circumstances change."
+    },
+    {
+     "kind": "heading",
+     "text": "If you’re away from Great Britain"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can continue to get Pension Credit if you’re away from Great Britain for 4 weeks or less - for example, on a holiday."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must:"
+    },
+    {
+     "kind": "list-item",
+     "text": "be eligible for Pension Credit when you go away"
+    },
+    {
+     "kind": "list-item",
+     "text": "remain eligible for it while you’re away"
+    },
+    {
+     "kind": "list-item",
+     "text": "contact the Pension Service helpline to tell them you’re going away"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can get Pension Credit for up to 4 more weeks if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’re away from Great Britain because of the death of a close relative"
+    },
+    {
+     "kind": "list-item",
+     "text": "a close relative dies while you’re away and you cannot reasonably return to the UK"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot apply for Pension Credit if you’re already outside Great Britain."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get Pension Credit if you’re moving away from Great Britain permanently."
+    },
+    {
+     "kind": "heading",
+     "text": "Leaving Great Britain for medical treatment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can continue to get Pension Credit for up to 26 weeks if:"
+    }
+   ]
+  },
+  {
+   "id": "p34",
+   "split": "test",
+   "path": "/your-rights-bailiffs",
+   "title": "Bailiff powers when they visit your home",
+   "seen": "2026-12-16T16:49:50Z",
+   "words": 224,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "An Approved Enforcement Agent can arrest you if there’s a warrant for your arrest for breaking a community penalty order."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Bailiffs must usually give you at least 14 days’ notice of their first visit."
+    },
+    {
+     "kind": "paragraph",
+     "text": "There’s a different process in Scotland."
+    },
+    {
+     "kind": "heading",
+     "text": "Pay what you owe before a bailiff visits"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you think a bailiff might visit you to collect debts, you can stop this by paying the money you owe. Get advice about how to pay your debt from whoever you owe money to as soon as possible."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out what to do if you have a debt that you cannot pay."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You might be arrested if you do not pay criminal debts, such as fines or penalty notices."
+    },
+    {
+     "kind": "heading",
+     "text": "Dealing with bailiffs"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You usually do not have to open your door to a bailiff or let them in."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Bailiffs cannot enter your home:"
+    },
+    {
+     "kind": "list-item",
+     "text": "by force, for example by pushing past you"
+    },
+    {
+     "kind": "list-item",
+     "text": "if only children under 16 or vulnerable people (with disabilities, for example) are present"
+    },
+    {
+     "kind": "list-item",
+     "text": "between 9pm and 6am"
+    },
+    {
+     "kind": "list-item",
+     "text": "through anything except the door"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Bailiffs are allowed to force their way into your home to collect unpaid criminal fines, Income Tax or Stamp Duty, but only as a last resort."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you do not let a bailiff in or agree to pay them:"
+    },
+    {
+     "kind": "list-item",
+     "text": "they could take things from outside your home, for example your car"
+    }
+   ]
+  },
+  {
+   "id": "p35",
+   "split": "test",
+   "path": "/visit-uk-medical-treatment",
+   "title": "Visit the UK for medical treatment",
+   "seen": "2026-12-16T16:49:46Z",
+   "words": 230,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You must meet the Standard Visitor eligibility requirements even if you do not need a visa."
+    },
+    {
+     "kind": "heading",
+     "text": "Check if you need a visa"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Depending on the country you're from, you might be able to visit the UK without a visa or by applying for an electronic travel authorisation (ETA)."
+    },
+    {
+     "kind": "list-item",
+     "text": "Check if you need a visa or an ETA to come to the UK"
+    },
+    {
+     "kind": "heading",
+     "text": "Apply for a visa"
+    },
+    {
+     "kind": "list-item",
+     "text": "Apply for a Standard Visitor visa for medical treatment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "A Standard Visitor visa costs £135 and allows you to stay in the UK for up to 6 months."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If your treatment will last longer than 6 months, you can apply to stay for up to 11 months. This costs £234."
+    },
+    {
+     "kind": "heading",
+     "text": "Apply for an electronic travel authorisation"
+    },
+    {
+     "kind": "list-item",
+     "text": "Apply for an electronic travel authorisation (ETA)"
+    },
+    {
+     "kind": "paragraph",
+     "text": "An ETA costs £20 and allows you to stay in the UK for up to 6 months."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may want to apply for a Standard Visitor visa if your treatment will last longer than 6 months."
+    },
+    {
+     "kind": "heading",
+     "text": "Apply for a family permit"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be able to visit on a family permit if you have a family member who is:"
+    },
+    {
+     "kind": "list-item",
+     "text": "a citizen of an EU country, Iceland, Liechtenstein, Norway or Switzerland"
+    },
+    {
+     "kind": "list-item",
+     "text": "a Person of Northern Ireland"
+    },
+    {
+     "kind": "list-item",
+     "text": "a British citizen"
+    },
+    {
+     "kind": "list-item",
+     "text": "Check if you can apply for a family permit"
+    },
+    {
+     "kind": "heading",
+     "text": "Check what you can bring with you"
+    },
+    {
+     "kind": "list-item",
+     "text": "Check what you can bring with you"
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "split": "test",
+   "path": "/challenge-council-tax-band",
+   "title": "Challenge your Council Tax band",
+   "seen": "2026-12-16T16:49:27Z",
+   "words": 217,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You can ask for your band to be reviewed if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you have been paying Council Tax for more than 6 months"
+    },
+    {
+     "kind": "list-item",
+     "text": "there have not been any changes to the property recently but you think the band is wrong"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll need to provide evidence of why you think your property is in the wrong band."
+    },
+    {
+     "kind": "heading",
+     "text": "Evidence to support your challenge"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You’ll need to provide addresses for up to 5 similar properties in a lower band than yours."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The properties should be the same as your property in terms of:"
+    },
+    {
+     "kind": "list-item",
+     "text": "type - for example, if you live in a semi-detached house the properties should be semi-detached houses"
+    },
+    {
+     "kind": "list-item",
+     "text": "size - for example, number of bedrooms and total area"
+    },
+    {
+     "kind": "list-item",
+     "text": "age"
+    },
+    {
+     "kind": "list-item",
+     "text": "style and design"
+    },
+    {
+     "kind": "paragraph",
+     "text": "The properties should also be either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "in the same street or estate - if you live in a town or city"
+    },
+    {
+     "kind": "list-item",
+     "text": "in the same village or area - if you live in the countryside"
+    },
+    {
+     "kind": "heading",
+     "text": "Evidence from house prices"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can also use the price that your property or similar properties sold for as evidence, if the sales were between:"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 April 1989 and 31 March 1993 - if your property is in England"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 April 2001 and 31 March 2005 - if your property is in Wales"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can look up property sale prices online from 1995 onwards."
+    }
+   ]
+  },
+  {
+   "id": "p37",
+   "split": "dev",
+   "path": "/masters-loan",
+   "title": "Master's Loan",
+   "seen": "2026-12-16T16:49:33Z",
+   "words": 218,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You can only apply for the Postgraduate Master’s Loan to support your MArch course if one of the following applies:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’re taking a part-time course"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’re not eligible for undergraduate funding support"
+    },
+    {
+     "kind": "list-item",
+     "text": "the course does not lead to an accredited qualification as an architect"
+    },
+    {
+     "kind": "heading",
+     "text": "Healthcare and social work"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get a Postgraduate Master’s Loan if you:"
+    },
+    {
+     "kind": "list-item",
+     "text": "are eligible for an NHS bursary"
+    },
+    {
+     "kind": "list-item",
+     "text": "get a Social Work Bursary - unless you only get a Placement Travel Allowance"
+    },
+    {
+     "kind": "paragraph",
+     "text": "This also applies for health and social work bursaries in Scotland, Wales and Northern Ireland."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You also cannot get a Postgraduate Master’s Loan if you’re starting a full-time postgraduate pre-registration healthcare course on or after 1 August 2018. You may be eligible for a Tuition Fee Loan and Maintenance Loan instead. If the course is part-time you can get a Postgraduate Master’s Loan."
+    },
+    {
+     "kind": "heading",
+     "text": "Your age"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must be under 60 on the first day of the first academic year of your course."
+    },
+    {
+     "kind": "paragraph",
+     "text": "The academic year is a period of 12 months starting on:"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 September, if your course starts between 1 August and 31 December"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 January, if your course starts between 1 January and 31 March"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 April, if your course starts between 1 April and 30 June"
+    },
+    {
+     "kind": "list-item",
+     "text": "1 July, if your course starts between 1 July and 31 July"
+    }
+   ]
+  },
+  {
+   "id": "p38",
+   "split": "test",
+   "path": "/voluntary-national-insurance-contributions",
+   "title": "Voluntary National Insurance",
+   "seen": "2026-12-16T16:49:08Z",
+   "words": 227,
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "If you’re paying for the 2026 to 2027 tax year onwards"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot pay voluntary Class 2 National Insurance contributions for time abroad."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can apply to pay Class 3 contributions for time spent abroad after 5 April 2026 if you have either:"
+    },
+    {
+     "kind": "list-item",
+     "text": "previously lived in the UK for 10 years in a row"
+    },
+    {
+     "kind": "list-item",
+     "text": "paid 10 years of qualifying National Insurance contributions in total"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Qualifying National Insurance contributions are:"
+    },
+    {
+     "kind": "list-item",
+     "text": "Class 1, 2 or 3 contributions paid, or treated as paid, while in the UK"
+    },
+    {
+     "kind": "list-item",
+     "text": "Class 1 or 2 contributions paid, or treated as paid, while working abroad under a Social Security Agreement"
+    },
+    {
+     "kind": "list-item",
+     "text": "Class 1 contributions paid by posted workers for the first 52 weeks abroad"
+    },
+    {
+     "kind": "list-item",
+     "text": "Class 2 contributions paid by volunteer development workers"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Qualifying National Insurance contributions do not include:"
+    },
+    {
+     "kind": "list-item",
+     "text": "any other voluntary National Insurance contributions paid for other periods abroad"
+    },
+    {
+     "kind": "list-item",
+     "text": "National Insurance credits"
+    },
+    {
+     "kind": "heading",
+     "text": "If you applied before 6 April 2026"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You may be able to pay Class 3 National Insurance contributions for periods spent abroad using the previous rules (that ended on 5 April 2026). These required 3 years of continuous UK residency or National Insurance contributions rather than 10 years."
+    },
+    {
+     "kind": "paragraph",
+     "text": "All the following must also be true:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you applied to pay voluntary Class 2 or Class 3 contributions for the 2024 to 2025 or 2025 to 2026 tax year on or before 5 April 2026"
+    }
+   ]
+  },
+  {
+   "id": "p39",
+   "split": "test",
+   "path": "/claim-asylum",
+   "title": "Claim asylum in the UK",
+   "seen": "2026-12-16T16:48:39Z",
+   "words": 225,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "You will not be asked why you’re claiming asylum during this call."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Tell the asylum registration appointment line if:"
+    },
+    {
+     "kind": "list-item",
+     "text": "you need to bring any dependants to your screening appointment"
+    },
+    {
+     "kind": "list-item",
+     "text": "you’re a child and need to be accompanied"
+    },
+    {
+     "kind": "list-item",
+     "text": "you need an interpreter at your screening appointment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Asylum registration appointment line"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Telephone: 0300 123 4193"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monday to Friday, 9am to 5pm"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Find out about call charges"
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re eligible, you will be offered a registration screening appointment at your nearest asylum registration location."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your asylum claim is not registered until you attend your screening appointment and your application has been accepted."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Do not attend an asylum registration location without a screening appointment. If the asylum registration location does not know you’re coming, you may not be seen."
+    },
+    {
+     "kind": "heading",
+     "text": "Attending your screening appointment"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can bring a legal representative and an interpreter to your screening appointment if you need them. You must bring any dependants who are claiming asylum with you."
+    },
+    {
+     "kind": "paragraph",
+     "text": "If you’re helping a child register their own asylum claim, you can go with them to their screening appointment."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must also bring the documents you need for your application."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot get financial help for travel to or from the asylum registration location."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Tell the appointment service if your situation changes before your appointment date, for example if you can no longer stay where you are living."
+    }
+   ]
+  },
+  {
+   "id": "p40",
+   "split": "test",
+   "path": "/maximum-weekly-working-hours",
+   "title": "Maximum weekly working hours",
+   "seen": "2026-12-16T16:48:51Z",
+   "words": 230,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can opt out for a certain period or indefinitely. It must be voluntary and in writing."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your employer must keep a record that you’ve opted out."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Example of opt-out agreement:"
+    },
+    {
+     "kind": "paragraph",
+     "text": "I [worker’s name] agree that I may work for more than an average of 48 hours a week. If I change my mind, I will give my employer [amount of time - up to 3 months’] notice in writing to end this agreement. Signed…………………………………… Dated……………………………………."
+    },
+    {
+     "kind": "heading",
+     "text": "Workers who cannot opt out"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You cannot opt-out of the 48 hour week if you’re:"
+    },
+    {
+     "kind": "list-item",
+     "text": "airline staff"
+    },
+    {
+     "kind": "list-item",
+     "text": "a worker on ships or boats"
+    },
+    {
+     "kind": "list-item",
+     "text": "a worker in the road transport industry, for example delivery drivers (except for drivers of vehicles under 3.5 tonnes using GB Domestic drivers’ hours rules)"
+    },
+    {
+     "kind": "list-item",
+     "text": "other staff who travel in and operate vehicles covered by EU rules on drivers’ hours, for example bus conductors"
+    },
+    {
+     "kind": "list-item",
+     "text": "a security guard on a vehicle carrying high-value goods"
+    },
+    {
+     "kind": "heading",
+     "text": "Cancelling an opt-out agreement"
+    },
+    {
+     "kind": "paragraph",
+     "text": "You can cancel your opt-out agreement whenever you want - even if it’s part of your employment contract."
+    },
+    {
+     "kind": "paragraph",
+     "text": "You must give your employer at least 7 days’ notice. You may have to give your employer up to 3 months’ notice depending on what’s in your agreement."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Your employer cannot force you to cancel your opt-out agreement."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+/* On paper: the sheet of questions, or the results without the controls around them. */
+
+@page {
+  margin: 18mm 16mm;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --sheet: #ffffff;
+  --ink: #000000;
+  --soft: #333333;
+  --rule: #bbbbbb;
+  --edge: #666666;
+  --teal: #0f6e6e;
+  --amber-line: #8a5000;
+  --amber-wash: #fdebc8;
+}
+
+body {
+  font-size: 10.5pt;
+}
+
+.site-head,
+.site-foot,
+.skip,
+.opening,
+.looks-for,
+.tool-place > .tabs,
+.tool-hint,
+.panes,
+.tool-actions,
+.translation,
+.results-bar,
+.place-actions,
+.threads,
+.questions-actions,
+.new-version {
+  display: none !important;
+}
+
+main,
+.questions {
+  max-width: none;
+  padding: 0;
+}
+.tool-panel,
+.results {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The wide lines make room for the threads, which are not printed. */
+.facing .passage {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.facing .passage:lang(ar) {
+  line-height: 1.9;
+}
+.facing .passage:lang(ur) {
+  line-height: 2.2;
+}
+
+.place-marked:not(:empty) {
+  display: block;
+  margin: 0.6rem 0 0 2.5rem;
+  font-weight: 600;
+}
+
+.questions h1 {
+  font-size: 18pt;
+}
+.questions h2 {
+  break-after: avoid;
+}
+.question,
+.place {
+  break-inside: avoid;
+}
+.question-answer {
+  min-height: 18mm;
+}
+.fact-broken,
+.fact-lost {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}

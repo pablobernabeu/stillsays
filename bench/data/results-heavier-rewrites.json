@@ -1,0 +1,349 @@
+{
+ "about": "The 120 heavier rewrites of the 30 test passages (rewrites-plain.json, tasks 'easy' and 'shorten'). The 40 rewrites of the 10 development passages are kept for later work and were not read.",
+ "version": "0.2.0",
+ "engine": "dd23040fc2dfb191",
+ "results": [
+  {
+   "lang": "en",
+   "layer": "rules",
+   "split": "final",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "obligation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "GOV.UK",
+     "documents": 120,
+     "sentences": 2336,
+     "checks": {
+      "number": {
+       "flags": 21,
+       "strongFlags": 0,
+       "flagged": 21,
+       "strongFlagged": 0
+      },
+      "date": {
+       "flags": 1,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 3,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 56,
+       "strongFlags": 22,
+       "flagged": 56,
+       "strongFlagged": 22
+      },
+      "obligation": {
+       "flags": 55,
+       "strongFlags": 8,
+       "flagged": 54,
+       "strongFlagged": 8
+      },
+      "passage": {
+       "flags": 124,
+       "strongFlags": 31,
+       "flagged": 124,
+       "strongFlagged": 31
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 120,
+    "sentences": 2336,
+    "checks": {
+     "number": {
+      "flags": 21,
+      "strongFlags": 0,
+      "flagged": 21,
+      "strongFlagged": 0
+     },
+     "date": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 3,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 57,
+      "strongFlags": 23,
+      "flagged": 57,
+      "strongFlagged": 23
+     },
+     "obligation": {
+      "flags": 55,
+      "strongFlags": 8,
+      "flagged": 54,
+      "strongFlagged": 8
+     },
+     "passage": {
+      "flags": 123,
+      "strongFlags": 31,
+      "flagged": 123,
+      "strongFlagged": 31
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 0,
+    "right": 0
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 149,
+     "strong": 145
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 150,
+     "strong": 146
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 149,
+     "strong": 144
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 150,
+     "strong": 144
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 1,
+     "caught": 1,
+     "strong": 1
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 60,
+     "caught": 60,
+     "strong": 60
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 60,
+     "caught": 60,
+     "strong": 60
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 77,
+     "caught": 77,
+     "strong": 77
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 4,
+     "caught": 4,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 4,
+     "caught": 4,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 150,
+     "strong": 150
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 150,
+     "strong": 150
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 113,
+     "strong": 113,
+     "noted": 113
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 145,
+     "strong": 142,
+     "noted": 145
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 41,
+     "caught": 36,
+     "strong": 35,
+     "noted": 35
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 56,
+     "caught": 46,
+     "strong": 45,
+     "noted": 41
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 144,
+     "strong": 120
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 142,
+     "strong": 133
+    },
+    {
+     "error": "must-to-should",
+     "check": "obligation",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 145,
+     "strong": 124
+    },
+    {
+     "error": "must-to-may",
+     "check": "obligation",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 146,
+     "caught": 121,
+     "strong": 106
+    },
+    {
+     "error": "will-to-may",
+     "check": "obligation",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 112,
+     "strong": 112
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 98,
+     "caught": 85,
+     "strong": 63
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 149,
+     "caught": 122,
+     "strong": 67
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "GOV.UK",
+     "planted": 150,
+     "caught": 144,
+     "strong": 95
+    }
+   ]
+  }
+ ]
+}

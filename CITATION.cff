@@ -1,0 +1,23 @@
+# GitHub turns this file into a 'Cite this repository' button, and reference
+# managers can import it.
+cff-version: 1.2.0
+message: "If you use StillSays, please cite it as below."
+title: "StillSays"
+abstract: "A web page that compares a document with its translation or rewritten version and points to the numbers, dates, links and negatives that do not match, without uploading anything."
+type: software
+authors:
+  - family-names: Bernabeu
+    given-names: Pablo
+    orcid: "https://orcid.org/0000-0003-1083-2460"
+version: "0.1.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/pablobernabeu/stillsays"
+url: "https://pablobernabeu.github.io/stillsays/"
+keywords:
+  - translation
+  - plain language
+  - document comparison
+  - quality assurance
+  - multilingual communication
+  - privacy

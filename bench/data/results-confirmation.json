@@ -1,0 +1,2881 @@
+{
+ "about": "WMT24++ (google/wmt24pp), read once with the rules of version 0.2.0; no rule was written or changed with it in view. Varieties: es es_MX, fr fr_FR, pl pl_PL, ar ar_SA, hi hi_IN, ur ur_PK. The rules read every usable segment. The English version was made for a seeded sample of documents only, with fewer errors of each kind.",
+ "version": "0.2.0",
+ "engine": "dd23040fc2dfb191",
+ "results": [
+  {
+   "lang": "es",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 33,
+       "strongFlags": 8,
+       "flagged": 28,
+       "strongFlagged": 7
+      },
+      "date": {
+       "flags": 1,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 3,
+       "strongFlags": 3,
+       "flagged": 3,
+       "strongFlagged": 3
+      },
+      "link": {
+       "flags": 2,
+       "strongFlags": 2,
+       "flagged": 2,
+       "strongFlagged": 2
+      },
+      "negation": {
+       "flags": 87,
+       "strongFlags": 37,
+       "flagged": 87,
+       "strongFlagged": 37
+      },
+      "passage": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 35,
+      "strongFlags": 8,
+      "flagged": 30,
+      "strongFlagged": 7
+     },
+     "date": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 3,
+      "strongFlags": 3,
+      "flagged": 3,
+      "strongFlagged": 3
+     },
+     "link": {
+      "flags": 2,
+      "strongFlags": 2,
+      "flagged": 2,
+      "strongFlagged": 2
+     },
+     "negation": {
+      "flags": 89,
+      "strongFlags": 38,
+      "flagged": 89,
+      "strongFlagged": 38
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2211,
+    "right": 2209
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 146,
+     "caught": 146,
+     "strong": 139
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 82,
+     "caught": 82,
+     "strong": 81
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 134,
+     "caught": 134,
+     "strong": 130
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 133,
+     "caught": 133,
+     "strong": 131
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 59,
+     "strong": 55
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 20
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 43,
+     "caught": 43,
+     "strong": 42
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 149
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 147
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 37,
+     "caught": 34,
+     "strong": 34,
+     "noted": 34
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 13,
+     "caught": 9,
+     "strong": 8,
+     "noted": 9
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 19,
+     "strong": 19,
+     "noted": 19
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 13,
+     "caught": 11,
+     "strong": 11,
+     "noted": 2
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 134,
+     "strong": 95
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 122,
+     "strong": 91
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 142,
+     "strong": 113
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 140,
+     "strong": 119
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 84,
+     "strong": 1
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "84f0ef84258bcb84",
+   "translated": 168,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 3,
+       "strongFlags": 0,
+       "flagged": 3,
+       "strongFlagged": 0
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 12,
+       "strongFlags": 9,
+       "flagged": 12,
+       "strongFlagged": 9
+      },
+      "passage": {
+       "flags": 17,
+       "strongFlags": 6,
+       "flagged": 17,
+       "strongFlagged": 6
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 356,
+    "right": 356
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 18,
+     "strong": 18
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 20,
+     "caught": 15,
+     "strong": 11
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 33,
+     "strong": 29
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 26,
+     "caught": 25,
+     "strong": 23
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 40,
+     "strong": 37
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 49,
+     "strong": 44
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 45,
+     "strong": 20
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 29,
+       "strongFlags": 13,
+       "flagged": 24,
+       "strongFlagged": 10
+      },
+      "date": {
+       "flags": 2,
+       "strongFlags": 0,
+       "flagged": 2,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 3,
+       "strongFlags": 3,
+       "flagged": 3,
+       "strongFlagged": 3
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 158,
+       "strongFlags": 80,
+       "flagged": 158,
+       "strongFlagged": 80
+      },
+      "passage": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 29,
+      "strongFlags": 13,
+      "flagged": 24,
+      "strongFlagged": 10
+     },
+     "date": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 3,
+      "strongFlags": 3,
+      "flagged": 3,
+      "strongFlagged": 3
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 157,
+      "strongFlags": 81,
+      "flagged": 157,
+      "strongFlagged": 81
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2266,
+    "right": 2263
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 143,
+     "strong": 138
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 85,
+     "caught": 85,
+     "strong": 81
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 121,
+     "caught": 121,
+     "strong": 114
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 121,
+     "caught": 119,
+     "strong": 113
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 57,
+     "strong": 55
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 44,
+     "caught": 44,
+     "strong": 44
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 150
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 150
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 32,
+     "caught": 28,
+     "strong": 28,
+     "noted": 28
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 12,
+     "caught": 8,
+     "strong": 8,
+     "noted": 8
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 19,
+     "strong": 19,
+     "noted": 19
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 8,
+     "caught": 7,
+     "strong": 7,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 129,
+     "strong": 97
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 122,
+     "caught": 105,
+     "strong": 62
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 136,
+     "strong": 111
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 144,
+     "strong": 116
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 82,
+     "strong": 1
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "66819fc214fc526c",
+   "translated": 453,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 2,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 12,
+       "strongFlags": 4,
+       "flagged": 12,
+       "strongFlagged": 4
+      },
+      "passage": {
+       "flags": 13,
+       "strongFlags": 1,
+       "flagged": 13,
+       "strongFlagged": 1
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 366,
+    "right": 366
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 18,
+     "strong": 17
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 15,
+     "caught": 13,
+     "strong": 10
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 35,
+     "strong": 30
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 23,
+     "caught": 22,
+     "strong": 20
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 39,
+     "strong": 37
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 47,
+     "strong": 46
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 50,
+     "strong": 22
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 23,
+       "strongFlags": 4,
+       "flagged": 21,
+       "strongFlagged": 3
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 2,
+       "strongFlags": 2,
+       "flagged": 2,
+       "strongFlagged": 2
+      },
+      "link": {
+       "flags": 1,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 156,
+       "strongFlags": 73,
+       "flagged": 156,
+       "strongFlagged": 73
+      },
+      "passage": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 21,
+      "strongFlags": 4,
+      "flagged": 19,
+      "strongFlagged": 3
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 2,
+      "strongFlags": 2,
+      "flagged": 2,
+      "strongFlagged": 2
+     },
+     "link": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 154,
+      "strongFlags": 73,
+      "flagged": 154,
+      "strongFlagged": 73
+     },
+     "passage": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2227,
+    "right": 2208
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 146,
+     "caught": 146,
+     "strong": 143
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 84,
+     "caught": 84,
+     "strong": 81
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 143,
+     "caught": 143,
+     "strong": 139
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 142,
+     "caught": 142,
+     "strong": 140
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 5,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 56,
+     "strong": 45
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 44,
+     "caught": 44,
+     "strong": 44
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 145
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 149
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 39,
+     "caught": 35,
+     "strong": 35,
+     "noted": 35
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 14,
+     "caught": 12,
+     "strong": 11,
+     "noted": 12
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 19,
+     "strong": 19,
+     "noted": 19
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 13,
+     "caught": 11,
+     "strong": 11,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 125,
+     "strong": 85
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 130,
+     "caught": 93,
+     "strong": 68
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 140,
+     "strong": 121
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 137,
+     "strong": 106
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 72,
+     "strong": 1
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 1,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "c8c439010c20bfcd",
+   "translated": 457,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 2,
+       "strongFlags": 0,
+       "flagged": 2,
+       "strongFlagged": 0
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 31,
+       "strongFlags": 14,
+       "flagged": 31,
+       "strongFlagged": 14
+      },
+      "passage": {
+       "flags": 14,
+       "strongFlags": 5,
+       "flagged": 14,
+       "strongFlagged": 5
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 356,
+    "right": 356
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 15,
+     "strong": 11
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 18,
+     "caught": 9,
+     "strong": 7
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 29,
+     "strong": 27
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 17,
+     "caught": 16,
+     "strong": 15
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 40,
+     "strong": 38
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 49,
+     "strong": 45
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 35,
+     "strong": 17
+    }
+   ]
+  },
+  {
+   "lang": "ar",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 37,
+       "strongFlags": 5,
+       "flagged": 34,
+       "strongFlagged": 5
+      },
+      "date": {
+       "flags": 2,
+       "strongFlags": 0,
+       "flagged": 2,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 345,
+       "strongFlags": 246,
+       "flagged": 345,
+       "strongFlagged": 246
+      },
+      "passage": {
+       "flags": 4,
+       "strongFlags": 0,
+       "flagged": 4,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 35,
+      "strongFlags": 5,
+      "flagged": 32,
+      "strongFlagged": 5
+     },
+     "date": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 1,
+      "strongFlags": 1,
+      "flagged": 1,
+      "strongFlagged": 1
+     },
+     "link": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 343,
+      "strongFlags": 249,
+      "flagged": 343,
+      "strongFlagged": 249
+     },
+     "passage": {
+      "flags": 2,
+      "strongFlags": 0,
+      "flagged": 2,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2106,
+    "right": 2060
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 144,
+     "strong": 134
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 82,
+     "caught": 82,
+     "strong": 79
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 134,
+     "caught": 134,
+     "strong": 127
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 2,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 136,
+     "caught": 136,
+     "strong": 129
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 59,
+     "strong": 19
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 9
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 17
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 44,
+     "caught": 44,
+     "strong": 41
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 149
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 147
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 36,
+     "caught": 31,
+     "strong": 31,
+     "noted": 31
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 12,
+     "caught": 6,
+     "strong": 6,
+     "noted": 6
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 14,
+     "caught": 13,
+     "strong": 13,
+     "noted": 13
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 12,
+     "caught": 12,
+     "strong": 11,
+     "noted": 4
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 36,
+     "strong": 24
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 17,
+     "caught": 12,
+     "strong": 8
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 145,
+     "strong": 125
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 100,
+     "caught": 92,
+     "strong": 67
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 50,
+     "strong": 1
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 2,
+     "strong": 1
+    }
+   ]
+  },
+  {
+   "lang": "ar",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "90871f24f05d55ed",
+   "translated": 399,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 4,
+       "strongFlags": 0,
+       "flagged": 4,
+       "strongFlagged": 0
+      },
+      "date": {
+       "flags": 1,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 52,
+       "strongFlags": 25,
+       "flagged": 52,
+       "strongFlagged": 25
+      },
+      "passage": {
+       "flags": 55,
+       "strongFlags": 21,
+       "flagged": 55,
+       "strongFlagged": 21
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 333,
+    "right": 329
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 11,
+     "strong": 7
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 1,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 34,
+     "strong": 30
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 15,
+     "caught": 13,
+     "strong": 12
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 40,
+     "strong": 38
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 48,
+     "strong": 45
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 47,
+     "strong": 14
+    }
+   ]
+  },
+  {
+   "lang": "hi",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 35,
+       "strongFlags": 6,
+       "flagged": 32,
+       "strongFlagged": 6
+      },
+      "date": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 2,
+       "strongFlags": 1,
+       "flagged": 2,
+       "strongFlagged": 1
+      },
+      "negation": {
+       "flags": 216,
+       "strongFlags": 94,
+       "flagged": 216,
+       "strongFlagged": 94
+      },
+      "passage": {
+       "flags": 3,
+       "strongFlags": 0,
+       "flagged": 3,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 35,
+      "strongFlags": 6,
+      "flagged": 32,
+      "strongFlagged": 6
+     },
+     "date": {
+      "flags": 1,
+      "strongFlags": 1,
+      "flagged": 1,
+      "strongFlagged": 1
+     },
+     "time": {
+      "flags": 1,
+      "strongFlags": 1,
+      "flagged": 1,
+      "strongFlagged": 1
+     },
+     "link": {
+      "flags": 2,
+      "strongFlags": 1,
+      "flagged": 2,
+      "strongFlagged": 1
+     },
+     "negation": {
+      "flags": 214,
+      "strongFlags": 96,
+      "flagged": 214,
+      "strongFlagged": 96
+     },
+     "passage": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2275,
+    "right": 2196
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 147,
+     "caught": 146,
+     "strong": 128
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 80,
+     "caught": 79,
+     "strong": 68
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 133,
+     "caught": 132,
+     "strong": 113
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 5,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 135,
+     "caught": 135,
+     "strong": 117
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 0,
+     "strong": 0,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 59,
+     "strong": 29
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 21
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 44,
+     "caught": 44,
+     "strong": 43
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 149,
+     "strong": 145
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 142
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 37,
+     "caught": 36,
+     "strong": 36,
+     "noted": 36
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 12,
+     "caught": 6,
+     "strong": 6,
+     "noted": 6
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 18,
+     "caught": 18,
+     "strong": 18,
+     "noted": 18
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 9,
+     "caught": 8,
+     "strong": 7,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 112,
+     "strong": 82
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 104,
+     "strong": 79
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 138,
+     "strong": 112
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 19,
+     "strong": 0
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 2,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "hi",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "884b0fa66ad948fe",
+   "translated": 514,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 4,
+       "strongFlags": 0,
+       "flagged": 4,
+       "strongFlagged": 0
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 1,
+       "strongFlags": 1,
+       "flagged": 1,
+       "strongFlagged": 1
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 24,
+       "strongFlags": 10,
+       "flagged": 24,
+       "strongFlagged": 10
+      },
+      "passage": {
+       "flags": 68,
+       "strongFlags": 13,
+       "flagged": 68,
+       "strongFlagged": 13
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 359,
+    "right": 356
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 13,
+     "strong": 9
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 26,
+     "caught": 16,
+     "strong": 16
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 26,
+     "strong": 22
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 43,
+     "strong": 38
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 44,
+     "strong": 41
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 47,
+     "strong": 26
+    }
+   ]
+  },
+  {
+   "lang": "ur",
+   "layer": "rules",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 150,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 73,
+     "sentences": 2356,
+     "checks": {
+      "number": {
+       "flags": 16,
+       "strongFlags": 3,
+       "flagged": 15,
+       "strongFlagged": 3
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "link": {
+       "flags": 1,
+       "strongFlags": 0,
+       "flagged": 1,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 108,
+       "strongFlags": 39,
+       "flagged": 108,
+       "strongFlagged": 39
+      },
+      "passage": {
+       "flags": 2,
+       "strongFlags": 0,
+       "flagged": 2,
+       "strongFlagged": 0
+      }
+     }
+    }
+   ],
+   "addressed": {
+    "documents": 73,
+    "sentences": 2356,
+    "checks": {
+     "number": {
+      "flags": 16,
+      "strongFlags": 3,
+      "flagged": 15,
+      "strongFlagged": 3
+     },
+     "date": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "time": {
+      "flags": 0,
+      "strongFlags": 0,
+      "flagged": 0,
+      "strongFlagged": 0
+     },
+     "link": {
+      "flags": 1,
+      "strongFlags": 0,
+      "flagged": 1,
+      "strongFlagged": 0
+     },
+     "negation": {
+      "flags": 108,
+      "strongFlags": 40,
+      "flagged": 108,
+      "strongFlagged": 40
+     },
+     "passage": {
+      "flags": 3,
+      "strongFlags": 0,
+      "flagged": 3,
+      "strongFlagged": 0
+     }
+    }
+   },
+   "pairs": {
+    "pairs": 2289,
+    "right": 2286
+   },
+   "errors": [
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 146,
+     "caught": 146,
+     "strong": 143
+    },
+    {
+     "error": "digit-changed",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "digits-swapped",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 82,
+     "caught": 82,
+     "strong": 81
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 132,
+     "caught": 132,
+     "strong": 131
+    },
+    {
+     "error": "factor-of-ten",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 135,
+     "caught": 135,
+     "strong": 134
+    },
+    {
+     "error": "number-replaced",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 4,
+     "caught": 1,
+     "strong": 1,
+     "label": true
+    },
+    {
+     "error": "number-word-replaced",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 59,
+     "caught": 57,
+     "strong": 28
+    },
+    {
+     "error": "day-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 11,
+     "caught": 11,
+     "strong": 11
+    },
+    {
+     "error": "month-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 21,
+     "caught": 21,
+     "strong": 20
+    },
+    {
+     "error": "year-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 44,
+     "caught": 44,
+     "strong": 43
+    },
+    {
+     "error": "hour-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "minutes-changed",
+     "check": "time",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 3,
+     "caught": 3,
+     "strong": 3
+    },
+    {
+     "error": "link-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 149,
+     "strong": 146
+    },
+    {
+     "error": "email-changed",
+     "check": "link",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 150,
+     "strong": 150
+    },
+    {
+     "error": "unit-changed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 39,
+     "caught": 36,
+     "strong": 36,
+     "noted": 36
+    },
+    {
+     "error": "limit-reversed",
+     "check": "number",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 13,
+     "caught": 7,
+     "strong": 6,
+     "noted": 7
+    },
+    {
+     "error": "weekday-changed",
+     "check": "date",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 15,
+     "caught": 9,
+     "strong": 9,
+     "noted": 9
+    },
+    {
+     "error": "values-exchanged",
+     "check": "number",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 12,
+     "caught": 11,
+     "strong": 10,
+     "noted": 1
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 144,
+     "caught": 130,
+     "strong": 91
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 132,
+     "strong": 99
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 145,
+     "strong": 125
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 146,
+     "strong": 120
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 63,
+     "strong": 1
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 150,
+     "caught": 0,
+     "strong": 0
+    }
+   ]
+  },
+  {
+   "lang": "ur",
+   "layer": "back-translation",
+   "split": "confirmation",
+   "date": "2026-12-17",
+   "engine": "dd23040fc2dfb191",
+   "most": 50,
+   "model": "de06fa673d71ecdc",
+   "translated": 457,
+   "checks": [
+    "number",
+    "date",
+    "time",
+    "link",
+    "negation",
+    "passage"
+   ],
+   "intact": [
+    {
+     "corpus": "WMT24++",
+     "documents": 12,
+     "sentences": 393,
+     "checks": {
+      "number": {
+       "flags": 4,
+       "strongFlags": 1,
+       "flagged": 4,
+       "strongFlagged": 1
+      },
+      "date": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "time": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "link": {
+       "flags": 0,
+       "strongFlags": 0,
+       "flagged": 0,
+       "strongFlagged": 0
+      },
+      "negation": {
+       "flags": 14,
+       "strongFlags": 8,
+       "flagged": 14,
+       "strongFlagged": 8
+      },
+      "passage": {
+       "flags": 14,
+       "strongFlags": 5,
+       "flagged": 14,
+       "strongFlagged": 5
+      }
+     }
+    }
+   ],
+   "pairs": {
+    "pairs": 370,
+    "right": 370
+   },
+   "errors": [
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 19,
+     "caught": 16,
+     "strong": 12
+    },
+    {
+     "error": "negation-removed",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 25,
+     "caught": 21,
+     "strong": 17
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "original",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 33,
+     "strong": 27
+    },
+    {
+     "error": "negation-added",
+     "check": "negation",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 35,
+     "caught": 35,
+     "strong": 31
+    },
+    {
+     "error": "sentence-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 44,
+     "strong": 41
+    },
+    {
+     "error": "paragraph-dropped",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 49,
+     "strong": 45
+    },
+    {
+     "error": "sentence-added",
+     "check": "passage",
+     "side": "other",
+     "corpus": "WMT24++",
+     "planted": 50,
+     "caught": 50,
+     "strong": 22
+    }
+   ]
+  }
+ ]
+}

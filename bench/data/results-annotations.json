@@ -1,0 +1,5479 @@
+{
+ "about": "Findings of the checks on machine and human translations whose errors professional annotators had marked under MQM, before the checks existed. Version 0.2.0 was frozen on 17 December 2026 and these annotations were first read on 19 December 2026, so the figures are untouched results. Counts only: bench/annotations.ts fetches the releases at run time. Each count is given with what it is out of (successes of total). In (a), a finding 'falls on' an error when it overlaps the marked words on the same side, or, with nothing on the translation side, when an omission is marked in its segment. In (b), a major accuracy error 'involves' a number or a date, or a negation, when its marked words, at most ten words long, hold a figure, a number word, a month or weekday name, or a negative word; the lists are written in bench/annotation-data.ts, apart from those of the checks. 'Major' means major or critical. Main findings and hints are as the page would show them under the release rule of public/evidence.json.",
+ "version": "0.2.0",
+ "engine": "dd23040fc2dfb191",
+ "sources": {
+  "WMT24 MQM": {
+   "home": "https://github.com/google/wmt-mqm-human-evaluation",
+   "revision": "1962e5a3a1c7d97e0d2428fc122a74d0867381b4",
+   "licence": "Apache-2.0",
+   "files": 1,
+   "reference": "MQM annotations of WMT24, English to Spanish (Mexico), by professional annotators engaged by Unbabel; every segment read by one annotator"
+  },
+  "Bio-MQM": {
+   "home": "https://github.com/amazon-science/bio-mqm-dataset",
+   "revision": "b35bd758f378e578df1781d2ede5fdb099527696",
+   "licence": "Apache-2.0",
+   "files": 21,
+   "reference": "MQM annotations of WMT21 biomedical abstracts by expert linguists (Zouhar et al., 2024), round two of the main phase, English to Spanish, French, Italian and Portuguese; reference_r1.json, an earlier version of reference.json, is not fetched"
+  }
+ },
+ "preparation": {
+  "wmt": {
+   "rows": 11345,
+   "errors": 4181,
+   "unmarked": 0,
+   "segments": 9330
+  },
+  "bio": {
+   "errors": 13850,
+   "secondAnnotations": 919,
+   "placed": {
+    "index": 11808,
+    "search": 1032,
+    "none": 1010
+   },
+   "segments": 9450
+  }
+ },
+ "run": {
+  "documents": 3239,
+  "passageCheckRanIn": 1594,
+  "failures": [],
+  "findings": 1734,
+  "majorAccuracyErrors": 2735,
+  "longestTypedSpan": 10
+ },
+ "subsets": [
+  {
+   "name": "WMT24 MQM, English to Spanish",
+   "systems": [
+    "Aya23",
+    "Claude-3.5",
+    "CommandR-plus",
+    "Dubformer",
+    "GPT-4",
+    "Gemini-1.5-Pro",
+    "IKUN",
+    "IOL_Research",
+    "Llama3-70B",
+    "MSLC",
+    "Mistral-Large",
+    "ONLINE-B",
+    "ONLINE-W",
+    "Unbabel-Tower70B",
+    "refA"
+   ],
+   "segments": 9330,
+   "a": {
+    "all": {
+     "findings": 863,
+     "onAccuracyError": {
+      "successes": 34,
+      "total": 863
+     },
+     "onMajorAccuracyError": {
+      "successes": 26,
+      "total": 863
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 863
+     },
+     "onAnyMarkedError": {
+      "successes": 45,
+      "total": 863
+     },
+     "accuracyErrorInSegment": {
+      "successes": 163,
+      "total": 863
+     },
+     "noErrorInSegment": {
+      "successes": 591,
+      "total": 863
+     },
+     "outcomes": {
+      "accuracy-major": 26,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 11,
+      "accuracy-elsewhere-in-segment": 129,
+      "other-error-elsewhere-in-segment": 98,
+      "no-error-in-segment": 591
+     },
+     "baseRate": {
+      "segments": 9330,
+      "withAccuracyError": {
+       "successes": 1266,
+       "total": 9330
+      },
+      "withMajorAccuracyError": {
+       "successes": 728,
+       "total": 9330
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 120,
+       "onAccuracyError": {
+        "successes": 20,
+        "total": 120
+       },
+       "onMajorAccuracyError": {
+        "successes": 16,
+        "total": 120
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 120
+       },
+       "onAnyMarkedError": {
+        "successes": 28,
+        "total": 120
+       },
+       "accuracyErrorInSegment": {
+        "successes": 35,
+        "total": 120
+       },
+       "noErrorInSegment": {
+        "successes": 63,
+        "total": 120
+       },
+       "outcomes": {
+        "accuracy-major": 16,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 8,
+        "accuracy-elsewhere-in-segment": 15,
+        "other-error-elsewhere-in-segment": 14,
+        "no-error-in-segment": 63
+       }
+      },
+      "date": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "time": {
+       "findings": 20,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 20
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 20
+       },
+       "noErrorInSegment": {
+        "successes": 14,
+        "total": 20
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 2,
+        "other-error-elsewhere-in-segment": 4,
+        "no-error-in-segment": 14
+       }
+      },
+      "link": {
+       "findings": 8,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 8
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 8
+       },
+       "noErrorInSegment": {
+        "successes": 5,
+        "total": 8
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 2,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 5
+       }
+      },
+      "negation": {
+       "findings": 706,
+       "onAccuracyError": {
+        "successes": 12,
+        "total": 706
+       },
+       "onMajorAccuracyError": {
+        "successes": 8,
+        "total": 706
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 706
+       },
+       "onAnyMarkedError": {
+        "successes": 14,
+        "total": 706
+       },
+       "accuracyErrorInSegment": {
+        "successes": 122,
+        "total": 706
+       },
+       "noErrorInSegment": {
+        "successes": 503,
+        "total": 706
+       },
+       "outcomes": {
+        "accuracy-major": 8,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 2,
+        "accuracy-elsewhere-in-segment": 110,
+        "other-error-elsewhere-in-segment": 79,
+        "no-error-in-segment": 503
+       }
+      },
+      "passage": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 2,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 1,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 4
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 853,
+     "onAccuracyError": {
+      "successes": 25,
+      "total": 853
+     },
+     "onMajorAccuracyError": {
+      "successes": 17,
+      "total": 853
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 853
+     },
+     "onAnyMarkedError": {
+      "successes": 36,
+      "total": 853
+     },
+     "accuracyErrorInSegment": {
+      "successes": 153,
+      "total": 853
+     },
+     "noErrorInSegment": {
+      "successes": 591,
+      "total": 853
+     },
+     "outcomes": {
+      "accuracy-major": 17,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 11,
+      "accuracy-elsewhere-in-segment": 128,
+      "other-error-elsewhere-in-segment": 98,
+      "no-error-in-segment": 591
+     },
+     "baseRate": {
+      "segments": 9330,
+      "withAccuracyError": {
+       "successes": 1266,
+       "total": 9330
+      },
+      "withMajorAccuracyError": {
+       "successes": 728,
+       "total": 9330
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 110,
+       "onAccuracyError": {
+        "successes": 11,
+        "total": 110
+       },
+       "onMajorAccuracyError": {
+        "successes": 7,
+        "total": 110
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 110
+       },
+       "onAnyMarkedError": {
+        "successes": 19,
+        "total": 110
+       },
+       "accuracyErrorInSegment": {
+        "successes": 25,
+        "total": 110
+       },
+       "noErrorInSegment": {
+        "successes": 63,
+        "total": 110
+       },
+       "outcomes": {
+        "accuracy-major": 7,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 8,
+        "accuracy-elsewhere-in-segment": 14,
+        "other-error-elsewhere-in-segment": 14,
+        "no-error-in-segment": 63
+       }
+      },
+      "date": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "time": {
+       "findings": 20,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 20
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 20
+       },
+       "noErrorInSegment": {
+        "successes": 14,
+        "total": 20
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 2,
+        "other-error-elsewhere-in-segment": 4,
+        "no-error-in-segment": 14
+       }
+      },
+      "link": {
+       "findings": 8,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 8
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 8
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 8
+       },
+       "noErrorInSegment": {
+        "successes": 5,
+        "total": 8
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 2,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 5
+       }
+      },
+      "negation": {
+       "findings": 706,
+       "onAccuracyError": {
+        "successes": 12,
+        "total": 706
+       },
+       "onMajorAccuracyError": {
+        "successes": 8,
+        "total": 706
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 706
+       },
+       "onAnyMarkedError": {
+        "successes": 14,
+        "total": 706
+       },
+       "accuracyErrorInSegment": {
+        "successes": 122,
+        "total": 706
+       },
+       "noErrorInSegment": {
+        "successes": 503,
+        "total": 706
+       },
+       "outcomes": {
+        "accuracy-major": 8,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 2,
+        "accuracy-elsewhere-in-segment": 110,
+        "other-error-elsewhere-in-segment": 79,
+        "no-error-in-segment": 503
+       }
+      },
+      "passage": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 2,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 1,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 4
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 340,
+     "onAccuracyError": {
+      "successes": 8,
+      "total": 340
+     },
+     "onMajorAccuracyError": {
+      "successes": 6,
+      "total": 340
+     },
+     "onMinorAccuracyError": {
+      "successes": 2,
+      "total": 340
+     },
+     "onAnyMarkedError": {
+      "successes": 12,
+      "total": 340
+     },
+     "accuracyErrorInSegment": {
+      "successes": 61,
+      "total": 340
+     },
+     "noErrorInSegment": {
+      "successes": 245,
+      "total": 340
+     },
+     "outcomes": {
+      "accuracy-major": 6,
+      "accuracy-minor": 2,
+      "accuracy-neutral": 0,
+      "other-category": 4,
+      "accuracy-elsewhere-in-segment": 53,
+      "other-error-elsewhere-in-segment": 30,
+      "no-error-in-segment": 245
+     },
+     "baseRate": {
+      "segments": 9330,
+      "withAccuracyError": {
+       "successes": 1266,
+       "total": 9330
+      },
+      "withMajorAccuracyError": {
+       "successes": 728,
+       "total": 9330
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 10,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 10
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 10
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 10
+       },
+       "onAnyMarkedError": {
+        "successes": 4,
+        "total": 10
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 10
+       },
+       "noErrorInSegment": {
+        "successes": 4,
+        "total": 10
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 3,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 4
+       }
+      },
+      "time": {
+       "findings": 20,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 20
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 20
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 20
+       },
+       "noErrorInSegment": {
+        "successes": 14,
+        "total": 20
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 2,
+        "other-error-elsewhere-in-segment": 4,
+        "no-error-in-segment": 14
+       }
+      },
+      "negation": {
+       "findings": 310,
+       "onAccuracyError": {
+        "successes": 7,
+        "total": 310
+       },
+       "onMajorAccuracyError": {
+        "successes": 5,
+        "total": 310
+       },
+       "onMinorAccuracyError": {
+        "successes": 2,
+        "total": 310
+       },
+       "onAnyMarkedError": {
+        "successes": 8,
+        "total": 310
+       },
+       "accuracyErrorInSegment": {
+        "successes": 57,
+        "total": 310
+       },
+       "noErrorInSegment": {
+        "successes": 227,
+        "total": 310
+       },
+       "outcomes": {
+        "accuracy-major": 5,
+        "accuracy-minor": 2,
+        "accuracy-neutral": 0,
+        "other-category": 1,
+        "accuracy-elsewhere-in-segment": 50,
+        "other-error-elsewhere-in-segment": 25,
+        "no-error-in-segment": 227
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 523,
+     "onAccuracyError": {
+      "successes": 26,
+      "total": 523
+     },
+     "onMajorAccuracyError": {
+      "successes": 20,
+      "total": 523
+     },
+     "onMinorAccuracyError": {
+      "successes": 6,
+      "total": 523
+     },
+     "onAnyMarkedError": {
+      "successes": 33,
+      "total": 523
+     },
+     "accuracyErrorInSegment": {
+      "successes": 102,
+      "total": 523
+     },
+     "noErrorInSegment": {
+      "successes": 346,
+      "total": 523
+     },
+     "outcomes": {
+      "accuracy-major": 20,
+      "accuracy-minor": 6,
+      "accuracy-neutral": 0,
+      "other-category": 7,
+      "accuracy-elsewhere-in-segment": 76,
+      "other-error-elsewhere-in-segment": 68,
+      "no-error-in-segment": 346
+     },
+     "baseRate": {
+      "segments": 9330,
+      "withAccuracyError": {
+       "successes": 1266,
+       "total": 9330
+      },
+      "withMajorAccuracyError": {
+       "successes": 728,
+       "total": 9330
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 89,
+     "onAccuracyError": {
+      "successes": 1,
+      "total": 89
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 89
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 89
+     },
+     "onAnyMarkedError": {
+      "successes": 2,
+      "total": 89
+     },
+     "accuracyErrorInSegment": {
+      "successes": 16,
+      "total": 89
+     },
+     "noErrorInSegment": {
+      "successes": 58,
+      "total": 89
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 1,
+      "accuracy-elsewhere-in-segment": 15,
+      "other-error-elsewhere-in-segment": 14,
+      "no-error-in-segment": 58
+     },
+     "baseRate": {
+      "segments": 622,
+      "withAccuracyError": {
+       "successes": 50,
+       "total": 622
+      },
+      "withMajorAccuracyError": {
+       "successes": 24,
+       "total": 622
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 52,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 52
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 52
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 52
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 52
+     },
+     "accuracyErrorInSegment": {
+      "successes": 0,
+      "total": 52
+     },
+     "noErrorInSegment": {
+      "successes": 44,
+      "total": 52
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 0,
+      "other-error-elsewhere-in-segment": 8,
+      "no-error-in-segment": 44
+     },
+     "baseRate": {
+      "segments": 515,
+      "withAccuracyError": {
+       "successes": 6,
+       "total": 515
+      },
+      "withMajorAccuracyError": {
+       "successes": 3,
+       "total": 515
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 774,
+     "onAccuracyError": {
+      "successes": 33,
+      "total": 774
+     },
+     "onMajorAccuracyError": {
+      "successes": 26,
+      "total": 774
+     },
+     "onMinorAccuracyError": {
+      "successes": 7,
+      "total": 774
+     },
+     "onAnyMarkedError": {
+      "successes": 43,
+      "total": 774
+     },
+     "accuracyErrorInSegment": {
+      "successes": 147,
+      "total": 774
+     },
+     "noErrorInSegment": {
+      "successes": 533,
+      "total": 774
+     },
+     "outcomes": {
+      "accuracy-major": 26,
+      "accuracy-minor": 7,
+      "accuracy-neutral": 0,
+      "other-category": 10,
+      "accuracy-elsewhere-in-segment": 114,
+      "other-error-elsewhere-in-segment": 84,
+      "no-error-in-segment": 533
+     },
+     "baseRate": {
+      "segments": 8708,
+      "withAccuracyError": {
+       "successes": 1216,
+       "total": 8708
+      },
+      "withMajorAccuracyError": {
+       "successes": 704,
+       "total": 8708
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 1135,
+     "strict": {
+      "successes": 26,
+      "total": 1135
+     },
+     "matchingCheck": {
+      "successes": 9,
+      "total": 1135
+     },
+     "inSegment": {
+      "successes": 147,
+      "total": 1135
+     },
+     "shownStrict": {
+      "successes": 26,
+      "total": 1135
+     }
+    },
+    "eligible": {
+     "errors": 40,
+     "strict": {
+      "successes": 9,
+      "total": 40
+     },
+     "matchingCheck": {
+      "successes": 9,
+      "total": 40
+     },
+     "inSegment": {
+      "successes": 12,
+      "total": 40
+     },
+     "shownStrict": {
+      "successes": 9,
+      "total": 40
+     }
+    },
+    "numberOrDate": {
+     "errors": 15,
+     "strict": {
+      "successes": 4,
+      "total": 15
+     },
+     "matchingCheck": {
+      "successes": 4,
+      "total": 15
+     },
+     "inSegment": {
+      "successes": 4,
+      "total": 15
+     },
+     "shownStrict": {
+      "successes": 4,
+      "total": 15
+     }
+    },
+    "figureDiffers": {
+     "errors": 3,
+     "strict": {
+      "successes": 3,
+      "total": 3
+     },
+     "matchingCheck": {
+      "successes": 3,
+      "total": 3
+     },
+     "inSegment": {
+      "successes": 3,
+      "total": 3
+     },
+     "shownStrict": {
+      "successes": 3,
+      "total": 3
+     }
+    },
+    "negation": {
+     "errors": 13,
+     "strict": {
+      "successes": 2,
+      "total": 13
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 13
+     },
+     "inSegment": {
+      "successes": 3,
+      "total": 13
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 13
+     }
+    },
+    "omission": {
+     "errors": 13,
+     "strict": {
+      "successes": 3,
+      "total": 13
+     },
+     "matchingCheck": {
+      "successes": 3,
+      "total": 13
+     },
+     "inSegment": {
+      "successes": 5,
+      "total": 13
+     },
+     "shownStrict": {
+      "successes": 3,
+      "total": 13
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 6,
+     "strict": {
+      "successes": 1,
+      "total": 6
+     },
+     "matchingCheck": {
+      "successes": 1,
+      "total": 6
+     },
+     "inSegment": {
+      "successes": 1,
+      "total": 6
+     },
+     "shownStrict": {
+      "successes": 1,
+      "total": 6
+     }
+    },
+    "human": {
+     "errors": 1,
+     "strict": {
+      "successes": 0,
+      "total": 1
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 1
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 1
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 1
+     }
+    },
+    "machine": {
+     "errors": 39,
+     "strict": {
+      "successes": 9,
+      "total": 39
+     },
+     "matchingCheck": {
+      "successes": 9,
+      "total": 39
+     },
+     "inSegment": {
+      "successes": 12,
+      "total": 39
+     },
+     "shownStrict": {
+      "successes": 9,
+      "total": 39
+     }
+    },
+    "unplacedSpans": 0,
+    "unplacedAll": 0
+   }
+  },
+  {
+   "name": "Bio-MQM, English to Spanish",
+   "systems": [
+    "TMT_run1",
+    "Transperfect_run1",
+    "Transperfect_run2",
+    "Transperfect_run3",
+    "mtcarousel",
+    "reference",
+    "talp_upc_run1",
+    "talp_upc_run2"
+   ],
+   "segments": 3963,
+   "a": {
+    "all": {
+     "findings": 644,
+     "onAccuracyError": {
+      "successes": 258,
+      "total": 644
+     },
+     "onMajorAccuracyError": {
+      "successes": 251,
+      "total": 644
+     },
+     "onMinorAccuracyError": {
+      "successes": 7,
+      "total": 644
+     },
+     "onAnyMarkedError": {
+      "successes": 291,
+      "total": 644
+     },
+     "accuracyErrorInSegment": {
+      "successes": 361,
+      "total": 644
+     },
+     "noErrorInSegment": {
+      "successes": 65,
+      "total": 644
+     },
+     "outcomes": {
+      "accuracy-major": 251,
+      "accuracy-minor": 7,
+      "accuracy-neutral": 0,
+      "other-category": 33,
+      "accuracy-elsewhere-in-segment": 103,
+      "other-error-elsewhere-in-segment": 185,
+      "no-error-in-segment": 65
+     },
+     "baseRate": {
+      "segments": 3963,
+      "withAccuracyError": {
+       "successes": 1040,
+       "total": 3963
+      },
+      "withMajorAccuracyError": {
+       "successes": 521,
+       "total": 3963
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 520,
+       "onAccuracyError": {
+        "successes": 247,
+        "total": 520
+       },
+       "onMajorAccuracyError": {
+        "successes": 244,
+        "total": 520
+       },
+       "onMinorAccuracyError": {
+        "successes": 3,
+        "total": 520
+       },
+       "onAnyMarkedError": {
+        "successes": 267,
+        "total": 520
+       },
+       "accuracyErrorInSegment": {
+        "successes": 307,
+        "total": 520
+       },
+       "noErrorInSegment": {
+        "successes": 51,
+        "total": 520
+       },
+       "outcomes": {
+        "accuracy-major": 244,
+        "accuracy-minor": 3,
+        "accuracy-neutral": 0,
+        "other-category": 20,
+        "accuracy-elsewhere-in-segment": 60,
+        "other-error-elsewhere-in-segment": 142,
+        "no-error-in-segment": 51
+       }
+      },
+      "date": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 3,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 1,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 2,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 2,
+        "no-error-in-segment": 1
+       }
+      },
+      "link": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 112,
+       "onAccuracyError": {
+        "successes": 5,
+        "total": 112
+       },
+       "onMajorAccuracyError": {
+        "successes": 4,
+        "total": 112
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 112
+       },
+       "onAnyMarkedError": {
+        "successes": 18,
+        "total": 112
+       },
+       "accuracyErrorInSegment": {
+        "successes": 47,
+        "total": 112
+       },
+       "noErrorInSegment": {
+        "successes": 11,
+        "total": 112
+       },
+       "outcomes": {
+        "accuracy-major": 4,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 42,
+        "other-error-elsewhere-in-segment": 41,
+        "no-error-in-segment": 11
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 644,
+     "onAccuracyError": {
+      "successes": 258,
+      "total": 644
+     },
+     "onMajorAccuracyError": {
+      "successes": 251,
+      "total": 644
+     },
+     "onMinorAccuracyError": {
+      "successes": 7,
+      "total": 644
+     },
+     "onAnyMarkedError": {
+      "successes": 291,
+      "total": 644
+     },
+     "accuracyErrorInSegment": {
+      "successes": 361,
+      "total": 644
+     },
+     "noErrorInSegment": {
+      "successes": 65,
+      "total": 644
+     },
+     "outcomes": {
+      "accuracy-major": 251,
+      "accuracy-minor": 7,
+      "accuracy-neutral": 0,
+      "other-category": 33,
+      "accuracy-elsewhere-in-segment": 103,
+      "other-error-elsewhere-in-segment": 185,
+      "no-error-in-segment": 65
+     },
+     "baseRate": {
+      "segments": 3963,
+      "withAccuracyError": {
+       "successes": 1040,
+       "total": 3963
+      },
+      "withMajorAccuracyError": {
+       "successes": 521,
+       "total": 3963
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 520,
+       "onAccuracyError": {
+        "successes": 247,
+        "total": 520
+       },
+       "onMajorAccuracyError": {
+        "successes": 244,
+        "total": 520
+       },
+       "onMinorAccuracyError": {
+        "successes": 3,
+        "total": 520
+       },
+       "onAnyMarkedError": {
+        "successes": 267,
+        "total": 520
+       },
+       "accuracyErrorInSegment": {
+        "successes": 307,
+        "total": 520
+       },
+       "noErrorInSegment": {
+        "successes": 51,
+        "total": 520
+       },
+       "outcomes": {
+        "accuracy-major": 244,
+        "accuracy-minor": 3,
+        "accuracy-neutral": 0,
+        "other-category": 20,
+        "accuracy-elsewhere-in-segment": 60,
+        "other-error-elsewhere-in-segment": 142,
+        "no-error-in-segment": 51
+       }
+      },
+      "date": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 3,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 1,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 2,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 2,
+        "no-error-in-segment": 1
+       }
+      },
+      "link": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 112,
+       "onAccuracyError": {
+        "successes": 5,
+        "total": 112
+       },
+       "onMajorAccuracyError": {
+        "successes": 4,
+        "total": 112
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 112
+       },
+       "onAnyMarkedError": {
+        "successes": 18,
+        "total": 112
+       },
+       "accuracyErrorInSegment": {
+        "successes": 47,
+        "total": 112
+       },
+       "noErrorInSegment": {
+        "successes": 11,
+        "total": 112
+       },
+       "outcomes": {
+        "accuracy-major": 4,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 42,
+        "other-error-elsewhere-in-segment": 41,
+        "no-error-in-segment": 11
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 218,
+     "onAccuracyError": {
+      "successes": 36,
+      "total": 218
+     },
+     "onMajorAccuracyError": {
+      "successes": 35,
+      "total": 218
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 218
+     },
+     "onAnyMarkedError": {
+      "successes": 58,
+      "total": 218
+     },
+     "accuracyErrorInSegment": {
+      "successes": 79,
+      "total": 218
+     },
+     "noErrorInSegment": {
+      "successes": 35,
+      "total": 218
+     },
+     "outcomes": {
+      "accuracy-major": 35,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 22,
+      "accuracy-elsewhere-in-segment": 43,
+      "other-error-elsewhere-in-segment": 82,
+      "no-error-in-segment": 35
+     },
+     "baseRate": {
+      "segments": 3963,
+      "withAccuracyError": {
+       "successes": 1040,
+       "total": 3963
+      },
+      "withMajorAccuracyError": {
+       "successes": 521,
+       "total": 3963
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 174,
+       "onAccuracyError": {
+        "successes": 33,
+        "total": 174
+       },
+       "onMajorAccuracyError": {
+        "successes": 33,
+        "total": 174
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 174
+       },
+       "onAnyMarkedError": {
+        "successes": 53,
+        "total": 174
+       },
+       "accuracyErrorInSegment": {
+        "successes": 71,
+        "total": 174
+       },
+       "noErrorInSegment": {
+        "successes": 29,
+        "total": 174
+       },
+       "outcomes": {
+        "accuracy-major": 33,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 20,
+        "accuracy-elsewhere-in-segment": 38,
+        "other-error-elsewhere-in-segment": 54,
+        "no-error-in-segment": 29
+       }
+      },
+      "date": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 1
+       }
+      },
+      "link": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 38,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 38
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 38
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 38
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 38
+       },
+       "accuracyErrorInSegment": {
+        "successes": 6,
+        "total": 38
+       },
+       "noErrorInSegment": {
+        "successes": 3,
+        "total": 38
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 2,
+        "accuracy-elsewhere-in-segment": 5,
+        "other-error-elsewhere-in-segment": 27,
+        "no-error-in-segment": 3
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 426,
+     "onAccuracyError": {
+      "successes": 222,
+      "total": 426
+     },
+     "onMajorAccuracyError": {
+      "successes": 216,
+      "total": 426
+     },
+     "onMinorAccuracyError": {
+      "successes": 6,
+      "total": 426
+     },
+     "onAnyMarkedError": {
+      "successes": 233,
+      "total": 426
+     },
+     "accuracyErrorInSegment": {
+      "successes": 282,
+      "total": 426
+     },
+     "noErrorInSegment": {
+      "successes": 30,
+      "total": 426
+     },
+     "outcomes": {
+      "accuracy-major": 216,
+      "accuracy-minor": 6,
+      "accuracy-neutral": 0,
+      "other-category": 11,
+      "accuracy-elsewhere-in-segment": 60,
+      "other-error-elsewhere-in-segment": 103,
+      "no-error-in-segment": 30
+     },
+     "baseRate": {
+      "segments": 3963,
+      "withAccuracyError": {
+       "successes": 1040,
+       "total": 3963
+      },
+      "withMajorAccuracyError": {
+       "successes": 521,
+       "total": 3963
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 78,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 78
+     },
+     "onMajorAccuracyError": {
+      "successes": 1,
+      "total": 78
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 78
+     },
+     "onAnyMarkedError": {
+      "successes": 8,
+      "total": 78
+     },
+     "accuracyErrorInSegment": {
+      "successes": 17,
+      "total": 78
+     },
+     "noErrorInSegment": {
+      "successes": 15,
+      "total": 78
+     },
+     "outcomes": {
+      "accuracy-major": 1,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 6,
+      "accuracy-elsewhere-in-segment": 15,
+      "other-error-elsewhere-in-segment": 40,
+      "no-error-in-segment": 15
+     },
+     "baseRate": {
+      "segments": 494,
+      "withAccuracyError": {
+       "successes": 73,
+       "total": 494
+      },
+      "withMajorAccuracyError": {
+       "successes": 18,
+       "total": 494
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 78,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 78
+     },
+     "onMajorAccuracyError": {
+      "successes": 1,
+      "total": 78
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 78
+     },
+     "onAnyMarkedError": {
+      "successes": 8,
+      "total": 78
+     },
+     "accuracyErrorInSegment": {
+      "successes": 17,
+      "total": 78
+     },
+     "noErrorInSegment": {
+      "successes": 15,
+      "total": 78
+     },
+     "outcomes": {
+      "accuracy-major": 1,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 6,
+      "accuracy-elsewhere-in-segment": 15,
+      "other-error-elsewhere-in-segment": 40,
+      "no-error-in-segment": 15
+     },
+     "baseRate": {
+      "segments": 494,
+      "withAccuracyError": {
+       "successes": 73,
+       "total": 494
+      },
+      "withMajorAccuracyError": {
+       "successes": 18,
+       "total": 494
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 566,
+     "onAccuracyError": {
+      "successes": 256,
+      "total": 566
+     },
+     "onMajorAccuracyError": {
+      "successes": 250,
+      "total": 566
+     },
+     "onMinorAccuracyError": {
+      "successes": 6,
+      "total": 566
+     },
+     "onAnyMarkedError": {
+      "successes": 283,
+      "total": 566
+     },
+     "accuracyErrorInSegment": {
+      "successes": 344,
+      "total": 566
+     },
+     "noErrorInSegment": {
+      "successes": 50,
+      "total": 566
+     },
+     "outcomes": {
+      "accuracy-major": 250,
+      "accuracy-minor": 6,
+      "accuracy-neutral": 0,
+      "other-category": 27,
+      "accuracy-elsewhere-in-segment": 88,
+      "other-error-elsewhere-in-segment": 145,
+      "no-error-in-segment": 50
+     },
+     "baseRate": {
+      "segments": 3469,
+      "withAccuracyError": {
+       "successes": 967,
+       "total": 3469
+      },
+      "withMajorAccuracyError": {
+       "successes": 503,
+       "total": 3469
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 580,
+     "strict": {
+      "successes": 73,
+      "total": 580
+     },
+     "matchingCheck": {
+      "successes": 68,
+      "total": 580
+     },
+     "inSegment": {
+      "successes": 131,
+      "total": 580
+     },
+     "shownStrict": {
+      "successes": 73,
+      "total": 580
+     }
+    },
+    "eligible": {
+     "errors": 184,
+     "strict": {
+      "successes": 68,
+      "total": 184
+     },
+     "matchingCheck": {
+      "successes": 68,
+      "total": 184
+     },
+     "inSegment": {
+      "successes": 80,
+      "total": 184
+     },
+     "shownStrict": {
+      "successes": 68,
+      "total": 184
+     }
+    },
+    "numberOrDate": {
+     "errors": 52,
+     "strict": {
+      "successes": 11,
+      "total": 52
+     },
+     "matchingCheck": {
+      "successes": 11,
+      "total": 52
+     },
+     "inSegment": {
+      "successes": 22,
+      "total": 52
+     },
+     "shownStrict": {
+      "successes": 11,
+      "total": 52
+     }
+    },
+    "figureDiffers": {
+     "errors": 7,
+     "strict": {
+      "successes": 5,
+      "total": 7
+     },
+     "matchingCheck": {
+      "successes": 5,
+      "total": 7
+     },
+     "inSegment": {
+      "successes": 7,
+      "total": 7
+     },
+     "shownStrict": {
+      "successes": 5,
+      "total": 7
+     }
+    },
+    "negation": {
+     "errors": 8,
+     "strict": {
+      "successes": 2,
+      "total": 8
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 8
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 8
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 8
+     }
+    },
+    "omission": {
+     "errors": 126,
+     "strict": {
+      "successes": 57,
+      "total": 126
+     },
+     "matchingCheck": {
+      "successes": 57,
+      "total": 126
+     },
+     "inSegment": {
+      "successes": 58,
+      "total": 126
+     },
+     "shownStrict": {
+      "successes": 57,
+      "total": 126
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 126,
+     "strict": {
+      "successes": 57,
+      "total": 126
+     },
+     "matchingCheck": {
+      "successes": 57,
+      "total": 126
+     },
+     "inSegment": {
+      "successes": 58,
+      "total": 126
+     },
+     "shownStrict": {
+      "successes": 57,
+      "total": 126
+     }
+    },
+    "human": {
+     "errors": 4,
+     "strict": {
+      "successes": 1,
+      "total": 4
+     },
+     "matchingCheck": {
+      "successes": 1,
+      "total": 4
+     },
+     "inSegment": {
+      "successes": 1,
+      "total": 4
+     },
+     "shownStrict": {
+      "successes": 1,
+      "total": 4
+     }
+    },
+    "machine": {
+     "errors": 180,
+     "strict": {
+      "successes": 67,
+      "total": 180
+     },
+     "matchingCheck": {
+      "successes": 67,
+      "total": 180
+     },
+     "inSegment": {
+      "successes": 79,
+      "total": 180
+     },
+     "shownStrict": {
+      "successes": 67,
+      "total": 180
+     }
+    },
+    "unplacedSpans": 30,
+    "unplacedAll": 77
+   }
+  },
+  {
+   "name": "Bio-MQM, English to French",
+   "systems": [
+    "Huawei_AGI_run1",
+    "Huawei_AGI_run2",
+    "Huawei_AGI_run3",
+    "LISN_run1",
+    "LISN_run2",
+    "LISN_run3",
+    "TMT_run1",
+    "mtcarousel",
+    "reference"
+   ],
+   "segments": 3456,
+   "a": {
+    "all": {
+     "findings": 177,
+     "onAccuracyError": {
+      "successes": 28,
+      "total": 177
+     },
+     "onMajorAccuracyError": {
+      "successes": 20,
+      "total": 177
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 177
+     },
+     "onAnyMarkedError": {
+      "successes": 54,
+      "total": 177
+     },
+     "accuracyErrorInSegment": {
+      "successes": 64,
+      "total": 177
+     },
+     "noErrorInSegment": {
+      "successes": 48,
+      "total": 177
+     },
+     "outcomes": {
+      "accuracy-major": 20,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 26,
+      "accuracy-elsewhere-in-segment": 36,
+      "other-error-elsewhere-in-segment": 39,
+      "no-error-in-segment": 48
+     },
+     "baseRate": {
+      "segments": 3456,
+      "withAccuracyError": {
+       "successes": 1079,
+       "total": 3456
+      },
+      "withMajorAccuracyError": {
+       "successes": 589,
+       "total": 3456
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 60,
+       "onAccuracyError": {
+        "successes": 13,
+        "total": 60
+       },
+       "onMajorAccuracyError": {
+        "successes": 12,
+        "total": 60
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 60
+       },
+       "onAnyMarkedError": {
+        "successes": 26,
+        "total": 60
+       },
+       "accuracyErrorInSegment": {
+        "successes": 19,
+        "total": 60
+       },
+       "noErrorInSegment": {
+        "successes": 15,
+        "total": 60
+       },
+       "outcomes": {
+        "accuracy-major": 12,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 6,
+        "other-error-elsewhere-in-segment": 13,
+        "no-error-in-segment": 15
+       }
+      },
+      "date": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 6,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 6,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 6,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 6,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 0,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 6,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 0
+       }
+      },
+      "negation": {
+       "findings": 111,
+       "onAccuracyError": {
+        "successes": 9,
+        "total": 111
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 111
+       },
+       "onMinorAccuracyError": {
+        "successes": 7,
+        "total": 111
+       },
+       "onAnyMarkedError": {
+        "successes": 22,
+        "total": 111
+       },
+       "accuracyErrorInSegment": {
+        "successes": 39,
+        "total": 111
+       },
+       "noErrorInSegment": {
+        "successes": 33,
+        "total": 111
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 7,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 30,
+        "other-error-elsewhere-in-segment": 26,
+        "no-error-in-segment": 33
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 177,
+     "onAccuracyError": {
+      "successes": 28,
+      "total": 177
+     },
+     "onMajorAccuracyError": {
+      "successes": 20,
+      "total": 177
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 177
+     },
+     "onAnyMarkedError": {
+      "successes": 54,
+      "total": 177
+     },
+     "accuracyErrorInSegment": {
+      "successes": 64,
+      "total": 177
+     },
+     "noErrorInSegment": {
+      "successes": 48,
+      "total": 177
+     },
+     "outcomes": {
+      "accuracy-major": 20,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 26,
+      "accuracy-elsewhere-in-segment": 36,
+      "other-error-elsewhere-in-segment": 39,
+      "no-error-in-segment": 48
+     },
+     "baseRate": {
+      "segments": 3456,
+      "withAccuracyError": {
+       "successes": 1079,
+       "total": 3456
+      },
+      "withMajorAccuracyError": {
+       "successes": 589,
+       "total": 3456
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 60,
+       "onAccuracyError": {
+        "successes": 13,
+        "total": 60
+       },
+       "onMajorAccuracyError": {
+        "successes": 12,
+        "total": 60
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 60
+       },
+       "onAnyMarkedError": {
+        "successes": 26,
+        "total": 60
+       },
+       "accuracyErrorInSegment": {
+        "successes": 19,
+        "total": 60
+       },
+       "noErrorInSegment": {
+        "successes": 15,
+        "total": 60
+       },
+       "outcomes": {
+        "accuracy-major": 12,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 6,
+        "other-error-elsewhere-in-segment": 13,
+        "no-error-in-segment": 15
+       }
+      },
+      "date": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 6,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 6,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 6,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 6,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 0,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 6,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 0
+       }
+      },
+      "negation": {
+       "findings": 111,
+       "onAccuracyError": {
+        "successes": 9,
+        "total": 111
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 111
+       },
+       "onMinorAccuracyError": {
+        "successes": 7,
+        "total": 111
+       },
+       "onAnyMarkedError": {
+        "successes": 22,
+        "total": 111
+       },
+       "accuracyErrorInSegment": {
+        "successes": 39,
+        "total": 111
+       },
+       "noErrorInSegment": {
+        "successes": 33,
+        "total": 111
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 7,
+        "accuracy-neutral": 0,
+        "other-category": 13,
+        "accuracy-elsewhere-in-segment": 30,
+        "other-error-elsewhere-in-segment": 26,
+        "no-error-in-segment": 33
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 36,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 36
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 36
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 36
+     },
+     "onAnyMarkedError": {
+      "successes": 8,
+      "total": 36
+     },
+     "accuracyErrorInSegment": {
+      "successes": 7,
+      "total": 36
+     },
+     "noErrorInSegment": {
+      "successes": 15,
+      "total": 36
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 6,
+      "accuracy-elsewhere-in-segment": 5,
+      "other-error-elsewhere-in-segment": 8,
+      "no-error-in-segment": 15
+     },
+     "baseRate": {
+      "segments": 3456,
+      "withAccuracyError": {
+       "successes": 1079,
+       "total": 3456
+      },
+      "withMajorAccuracyError": {
+       "successes": 589,
+       "total": 3456
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 36,
+       "onAccuracyError": {
+        "successes": 2,
+        "total": 36
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 36
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 36
+       },
+       "onAnyMarkedError": {
+        "successes": 8,
+        "total": 36
+       },
+       "accuracyErrorInSegment": {
+        "successes": 7,
+        "total": 36
+       },
+       "noErrorInSegment": {
+        "successes": 15,
+        "total": 36
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 6,
+        "accuracy-elsewhere-in-segment": 5,
+        "other-error-elsewhere-in-segment": 8,
+        "no-error-in-segment": 15
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 141,
+     "onAccuracyError": {
+      "successes": 26,
+      "total": 141
+     },
+     "onMajorAccuracyError": {
+      "successes": 18,
+      "total": 141
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 141
+     },
+     "onAnyMarkedError": {
+      "successes": 46,
+      "total": 141
+     },
+     "accuracyErrorInSegment": {
+      "successes": 57,
+      "total": 141
+     },
+     "noErrorInSegment": {
+      "successes": 33,
+      "total": 141
+     },
+     "outcomes": {
+      "accuracy-major": 18,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 20,
+      "accuracy-elsewhere-in-segment": 31,
+      "other-error-elsewhere-in-segment": 31,
+      "no-error-in-segment": 33
+     },
+     "baseRate": {
+      "segments": 3456,
+      "withAccuracyError": {
+       "successes": 1079,
+       "total": 3456
+      },
+      "withMajorAccuracyError": {
+       "successes": 589,
+       "total": 3456
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 22,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 22
+     },
+     "accuracyErrorInSegment": {
+      "successes": 3,
+      "total": 22
+     },
+     "noErrorInSegment": {
+      "successes": 12,
+      "total": 22
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 3,
+      "other-error-elsewhere-in-segment": 7,
+      "no-error-in-segment": 12
+     },
+     "baseRate": {
+      "segments": 384,
+      "withAccuracyError": {
+       "successes": 80,
+       "total": 384
+      },
+      "withMajorAccuracyError": {
+       "successes": 31,
+       "total": 384
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 22,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 22
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 22
+     },
+     "accuracyErrorInSegment": {
+      "successes": 3,
+      "total": 22
+     },
+     "noErrorInSegment": {
+      "successes": 12,
+      "total": 22
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 3,
+      "other-error-elsewhere-in-segment": 7,
+      "no-error-in-segment": 12
+     },
+     "baseRate": {
+      "segments": 384,
+      "withAccuracyError": {
+       "successes": 80,
+       "total": 384
+      },
+      "withMajorAccuracyError": {
+       "successes": 31,
+       "total": 384
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 155,
+     "onAccuracyError": {
+      "successes": 28,
+      "total": 155
+     },
+     "onMajorAccuracyError": {
+      "successes": 20,
+      "total": 155
+     },
+     "onMinorAccuracyError": {
+      "successes": 8,
+      "total": 155
+     },
+     "onAnyMarkedError": {
+      "successes": 54,
+      "total": 155
+     },
+     "accuracyErrorInSegment": {
+      "successes": 61,
+      "total": 155
+     },
+     "noErrorInSegment": {
+      "successes": 36,
+      "total": 155
+     },
+     "outcomes": {
+      "accuracy-major": 20,
+      "accuracy-minor": 8,
+      "accuracy-neutral": 0,
+      "other-category": 26,
+      "accuracy-elsewhere-in-segment": 33,
+      "other-error-elsewhere-in-segment": 32,
+      "no-error-in-segment": 36
+     },
+     "baseRate": {
+      "segments": 3072,
+      "withAccuracyError": {
+       "successes": 999,
+       "total": 3072
+      },
+      "withMajorAccuracyError": {
+       "successes": 558,
+       "total": 3072
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 704,
+     "strict": {
+      "successes": 12,
+      "total": 704
+     },
+     "matchingCheck": {
+      "successes": 10,
+      "total": 704
+     },
+     "inSegment": {
+      "successes": 34,
+      "total": 704
+     },
+     "shownStrict": {
+      "successes": 12,
+      "total": 704
+     }
+    },
+    "eligible": {
+     "errors": 105,
+     "strict": {
+      "successes": 10,
+      "total": 105
+     },
+     "matchingCheck": {
+      "successes": 10,
+      "total": 105
+     },
+     "inSegment": {
+      "successes": 12,
+      "total": 105
+     },
+     "shownStrict": {
+      "successes": 10,
+      "total": 105
+     }
+    },
+    "numberOrDate": {
+     "errors": 53,
+     "strict": {
+      "successes": 5,
+      "total": 53
+     },
+     "matchingCheck": {
+      "successes": 5,
+      "total": 53
+     },
+     "inSegment": {
+      "successes": 5,
+      "total": 53
+     },
+     "shownStrict": {
+      "successes": 5,
+      "total": 53
+     }
+    },
+    "figureDiffers": {
+     "errors": 4,
+     "strict": {
+      "successes": 3,
+      "total": 4
+     },
+     "matchingCheck": {
+      "successes": 3,
+      "total": 4
+     },
+     "inSegment": {
+      "successes": 3,
+      "total": 4
+     },
+     "shownStrict": {
+      "successes": 3,
+      "total": 4
+     }
+    },
+    "negation": {
+     "errors": 8,
+     "strict": {
+      "successes": 2,
+      "total": 8
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 8
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 8
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 8
+     }
+    },
+    "omission": {
+     "errors": 45,
+     "strict": {
+      "successes": 4,
+      "total": 45
+     },
+     "matchingCheck": {
+      "successes": 4,
+      "total": 45
+     },
+     "inSegment": {
+      "successes": 6,
+      "total": 45
+     },
+     "shownStrict": {
+      "successes": 4,
+      "total": 45
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 45,
+     "strict": {
+      "successes": 4,
+      "total": 45
+     },
+     "matchingCheck": {
+      "successes": 4,
+      "total": 45
+     },
+     "inSegment": {
+      "successes": 6,
+      "total": 45
+     },
+     "shownStrict": {
+      "successes": 4,
+      "total": 45
+     }
+    },
+    "human": {
+     "errors": 4,
+     "strict": {
+      "successes": 0,
+      "total": 4
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 4
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 4
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 4
+     }
+    },
+    "machine": {
+     "errors": 101,
+     "strict": {
+      "successes": 10,
+      "total": 101
+     },
+     "matchingCheck": {
+      "successes": 10,
+      "total": 101
+     },
+     "inSegment": {
+      "successes": 12,
+      "total": 101
+     },
+     "shownStrict": {
+      "successes": 10,
+      "total": 101
+     }
+    },
+    "unplacedSpans": 5,
+    "unplacedAll": 16
+   }
+  },
+  {
+   "name": "Bio-MQM, English to Italian",
+   "systems": [
+    "mtcarousel",
+    "reference"
+   ],
+   "segments": 1040,
+   "a": {
+    "all": {
+     "findings": 27,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 27
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 27
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 27
+     },
+     "onAnyMarkedError": {
+      "successes": 6,
+      "total": 27
+     },
+     "accuracyErrorInSegment": {
+      "successes": 5,
+      "total": 27
+     },
+     "noErrorInSegment": {
+      "successes": 11,
+      "total": 27
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 4,
+      "accuracy-elsewhere-in-segment": 3,
+      "other-error-elsewhere-in-segment": 7,
+      "no-error-in-segment": 11
+     },
+     "baseRate": {
+      "segments": 1040,
+      "withAccuracyError": {
+       "successes": 189,
+       "total": 1040
+      },
+      "withMajorAccuracyError": {
+       "successes": 137,
+       "total": 1040
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 4,
+       "onAccuracyError": {
+        "successes": 2,
+        "total": 4
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 4
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onAnyMarkedError": {
+        "successes": 2,
+        "total": 4
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 4
+       },
+       "noErrorInSegment": {
+        "successes": 0,
+        "total": 4
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 2,
+        "no-error-in-segment": 0
+       }
+      },
+      "negation": {
+       "findings": 23,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onAnyMarkedError": {
+        "successes": 4,
+        "total": 23
+       },
+       "accuracyErrorInSegment": {
+        "successes": 3,
+        "total": 23
+       },
+       "noErrorInSegment": {
+        "successes": 11,
+        "total": 23
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 4,
+        "accuracy-elsewhere-in-segment": 3,
+        "other-error-elsewhere-in-segment": 5,
+        "no-error-in-segment": 11
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 27,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 27
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 27
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 27
+     },
+     "onAnyMarkedError": {
+      "successes": 6,
+      "total": 27
+     },
+     "accuracyErrorInSegment": {
+      "successes": 5,
+      "total": 27
+     },
+     "noErrorInSegment": {
+      "successes": 11,
+      "total": 27
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 4,
+      "accuracy-elsewhere-in-segment": 3,
+      "other-error-elsewhere-in-segment": 7,
+      "no-error-in-segment": 11
+     },
+     "baseRate": {
+      "segments": 1040,
+      "withAccuracyError": {
+       "successes": 189,
+       "total": 1040
+      },
+      "withMajorAccuracyError": {
+       "successes": 137,
+       "total": 1040
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 4,
+       "onAccuracyError": {
+        "successes": 2,
+        "total": 4
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 4
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onAnyMarkedError": {
+        "successes": 2,
+        "total": 4
+       },
+       "accuracyErrorInSegment": {
+        "successes": 2,
+        "total": 4
+       },
+       "noErrorInSegment": {
+        "successes": 0,
+        "total": 4
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 2,
+        "no-error-in-segment": 0
+       }
+      },
+      "negation": {
+       "findings": 23,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 23
+       },
+       "onAnyMarkedError": {
+        "successes": 4,
+        "total": 23
+       },
+       "accuracyErrorInSegment": {
+        "successes": 3,
+        "total": 23
+       },
+       "noErrorInSegment": {
+        "successes": 11,
+        "total": 23
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 4,
+        "accuracy-elsewhere-in-segment": 3,
+        "other-error-elsewhere-in-segment": 5,
+        "no-error-in-segment": 11
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 4,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 4
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 4
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 4
+     },
+     "onAnyMarkedError": {
+      "successes": 2,
+      "total": 4
+     },
+     "accuracyErrorInSegment": {
+      "successes": 0,
+      "total": 4
+     },
+     "noErrorInSegment": {
+      "successes": 0,
+      "total": 4
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 2,
+      "accuracy-elsewhere-in-segment": 0,
+      "other-error-elsewhere-in-segment": 2,
+      "no-error-in-segment": 0
+     },
+     "baseRate": {
+      "segments": 1040,
+      "withAccuracyError": {
+       "successes": 189,
+       "total": 1040
+      },
+      "withMajorAccuracyError": {
+       "successes": 137,
+       "total": 1040
+      }
+     },
+     "byCheck": {
+      "negation": {
+       "findings": 4,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onAnyMarkedError": {
+        "successes": 2,
+        "total": 4
+       },
+       "accuracyErrorInSegment": {
+        "successes": 0,
+        "total": 4
+       },
+       "noErrorInSegment": {
+        "successes": 0,
+        "total": 4
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 2,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 2,
+        "no-error-in-segment": 0
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 23,
+     "onAccuracyError": {
+      "successes": 2,
+      "total": 23
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 23
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onAnyMarkedError": {
+      "successes": 4,
+      "total": 23
+     },
+     "accuracyErrorInSegment": {
+      "successes": 5,
+      "total": 23
+     },
+     "noErrorInSegment": {
+      "successes": 11,
+      "total": 23
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 2,
+      "accuracy-elsewhere-in-segment": 3,
+      "other-error-elsewhere-in-segment": 5,
+      "no-error-in-segment": 11
+     },
+     "baseRate": {
+      "segments": 1040,
+      "withAccuracyError": {
+       "successes": 189,
+       "total": 1040
+      },
+      "withMajorAccuracyError": {
+       "successes": 137,
+       "total": 1040
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 15,
+     "onAccuracyError": {
+      "successes": 1,
+      "total": 15
+     },
+     "onMajorAccuracyError": {
+      "successes": 1,
+      "total": 15
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 15
+     },
+     "onAnyMarkedError": {
+      "successes": 3,
+      "total": 15
+     },
+     "accuracyErrorInSegment": {
+      "successes": 2,
+      "total": 15
+     },
+     "noErrorInSegment": {
+      "successes": 6,
+      "total": 15
+     },
+     "outcomes": {
+      "accuracy-major": 1,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 2,
+      "accuracy-elsewhere-in-segment": 1,
+      "other-error-elsewhere-in-segment": 5,
+      "no-error-in-segment": 6
+     },
+     "baseRate": {
+      "segments": 514,
+      "withAccuracyError": {
+       "successes": 73,
+       "total": 514
+      },
+      "withMajorAccuracyError": {
+       "successes": 48,
+       "total": 514
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 15,
+     "onAccuracyError": {
+      "successes": 1,
+      "total": 15
+     },
+     "onMajorAccuracyError": {
+      "successes": 1,
+      "total": 15
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 15
+     },
+     "onAnyMarkedError": {
+      "successes": 3,
+      "total": 15
+     },
+     "accuracyErrorInSegment": {
+      "successes": 2,
+      "total": 15
+     },
+     "noErrorInSegment": {
+      "successes": 6,
+      "total": 15
+     },
+     "outcomes": {
+      "accuracy-major": 1,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 2,
+      "accuracy-elsewhere-in-segment": 1,
+      "other-error-elsewhere-in-segment": 5,
+      "no-error-in-segment": 6
+     },
+     "baseRate": {
+      "segments": 514,
+      "withAccuracyError": {
+       "successes": 73,
+       "total": 514
+      },
+      "withMajorAccuracyError": {
+       "successes": 48,
+       "total": 514
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 12,
+     "onAccuracyError": {
+      "successes": 1,
+      "total": 12
+     },
+     "onMajorAccuracyError": {
+      "successes": 1,
+      "total": 12
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 12
+     },
+     "onAnyMarkedError": {
+      "successes": 3,
+      "total": 12
+     },
+     "accuracyErrorInSegment": {
+      "successes": 3,
+      "total": 12
+     },
+     "noErrorInSegment": {
+      "successes": 5,
+      "total": 12
+     },
+     "outcomes": {
+      "accuracy-major": 1,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 2,
+      "accuracy-elsewhere-in-segment": 2,
+      "other-error-elsewhere-in-segment": 2,
+      "no-error-in-segment": 5
+     },
+     "baseRate": {
+      "segments": 526,
+      "withAccuracyError": {
+       "successes": 116,
+       "total": 526
+      },
+      "withMajorAccuracyError": {
+       "successes": 89,
+       "total": 526
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 156,
+     "strict": {
+      "successes": 2,
+      "total": 156
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 156
+     },
+     "inSegment": {
+      "successes": 5,
+      "total": 156
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 156
+     }
+    },
+    "eligible": {
+     "errors": 24,
+     "strict": {
+      "successes": 2,
+      "total": 24
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 24
+     },
+     "inSegment": {
+      "successes": 3,
+      "total": 24
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 24
+     }
+    },
+    "numberOrDate": {
+     "errors": 7,
+     "strict": {
+      "successes": 0,
+      "total": 7
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 7
+     },
+     "inSegment": {
+      "successes": 1,
+      "total": 7
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 7
+     }
+    },
+    "figureDiffers": {
+     "errors": 0,
+     "strict": {
+      "successes": 0,
+      "total": 0
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 0
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 0
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 0
+     }
+    },
+    "negation": {
+     "errors": 6,
+     "strict": {
+      "successes": 0,
+      "total": 6
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 6
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 6
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 6
+     }
+    },
+    "omission": {
+     "errors": 11,
+     "strict": {
+      "successes": 2,
+      "total": 11
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 11
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 11
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 11
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 9,
+     "strict": {
+      "successes": 0,
+      "total": 9
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 9
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 9
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 9
+     }
+    },
+    "human": {
+     "errors": 6,
+     "strict": {
+      "successes": 1,
+      "total": 6
+     },
+     "matchingCheck": {
+      "successes": 1,
+      "total": 6
+     },
+     "inSegment": {
+      "successes": 1,
+      "total": 6
+     },
+     "shownStrict": {
+      "successes": 1,
+      "total": 6
+     }
+    },
+    "machine": {
+     "errors": 18,
+     "strict": {
+      "successes": 1,
+      "total": 18
+     },
+     "matchingCheck": {
+      "successes": 1,
+      "total": 18
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 18
+     },
+     "shownStrict": {
+      "successes": 1,
+      "total": 18
+     }
+    },
+    "unplacedSpans": 0,
+    "unplacedAll": 0
+   }
+  },
+  {
+   "name": "Bio-MQM, English to Portuguese",
+   "systems": [
+    "mtcarousel",
+    "reference"
+   ],
+   "segments": 991,
+   "a": {
+    "all": {
+     "findings": 23,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 23
+     },
+     "accuracyErrorInSegment": {
+      "successes": 2,
+      "total": 23
+     },
+     "noErrorInSegment": {
+      "successes": 15,
+      "total": 23
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 2,
+      "other-error-elsewhere-in-segment": 6,
+      "no-error-in-segment": 15
+     },
+     "baseRate": {
+      "segments": 991,
+      "withAccuracyError": {
+       "successes": 90,
+       "total": 991
+      },
+      "withMajorAccuracyError": {
+       "successes": 60,
+       "total": 991
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 0,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 6,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 6
+       }
+      },
+      "date": {
+       "findings": 4,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 4
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 4
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 4
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 13,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 13
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 13
+       },
+       "noErrorInSegment": {
+        "successes": 7,
+        "total": 13
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 5,
+        "no-error-in-segment": 7
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 23,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 23
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 23
+     },
+     "accuracyErrorInSegment": {
+      "successes": 2,
+      "total": 23
+     },
+     "noErrorInSegment": {
+      "successes": 15,
+      "total": 23
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 2,
+      "other-error-elsewhere-in-segment": 6,
+      "no-error-in-segment": 15
+     },
+     "baseRate": {
+      "segments": 991,
+      "withAccuracyError": {
+       "successes": 90,
+       "total": 991
+      },
+      "withMajorAccuracyError": {
+       "successes": 60,
+       "total": 991
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 0,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 6,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 6
+       }
+      },
+      "date": {
+       "findings": 4,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 4
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 4
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 4
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 4
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 13,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 13
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 13
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 13
+       },
+       "noErrorInSegment": {
+        "successes": 7,
+        "total": 13
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 5,
+        "no-error-in-segment": 7
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 9,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 9
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 9
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 9
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 9
+     },
+     "accuracyErrorInSegment": {
+      "successes": 0,
+      "total": 9
+     },
+     "noErrorInSegment": {
+      "successes": 8,
+      "total": 9
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 0,
+      "other-error-elsewhere-in-segment": 1,
+      "no-error-in-segment": 8
+     },
+     "baseRate": {
+      "segments": 991,
+      "withAccuracyError": {
+       "successes": 90,
+       "total": 991
+      },
+      "withMajorAccuracyError": {
+       "successes": 60,
+       "total": 991
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 0,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 6,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 6
+       }
+      },
+      "negation": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 0,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 0,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 2
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 14,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 14
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 14
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 14
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 14
+     },
+     "accuracyErrorInSegment": {
+      "successes": 2,
+      "total": 14
+     },
+     "noErrorInSegment": {
+      "successes": 7,
+      "total": 14
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 2,
+      "other-error-elsewhere-in-segment": 5,
+      "no-error-in-segment": 7
+     },
+     "baseRate": {
+      "segments": 991,
+      "withAccuracyError": {
+       "successes": 90,
+       "total": 991
+      },
+      "withMajorAccuracyError": {
+       "successes": 60,
+       "total": 991
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 11,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 11
+     },
+     "accuracyErrorInSegment": {
+      "successes": 1,
+      "total": 11
+     },
+     "noErrorInSegment": {
+      "successes": 7,
+      "total": 11
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 1,
+      "other-error-elsewhere-in-segment": 3,
+      "no-error-in-segment": 7
+     },
+     "baseRate": {
+      "segments": 494,
+      "withAccuracyError": {
+       "successes": 47,
+       "total": 494
+      },
+      "withMajorAccuracyError": {
+       "successes": 29,
+       "total": 494
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 11,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 11
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 11
+     },
+     "accuracyErrorInSegment": {
+      "successes": 1,
+      "total": 11
+     },
+     "noErrorInSegment": {
+      "successes": 7,
+      "total": 11
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 1,
+      "other-error-elsewhere-in-segment": 3,
+      "no-error-in-segment": 7
+     },
+     "baseRate": {
+      "segments": 494,
+      "withAccuracyError": {
+       "successes": 47,
+       "total": 494
+      },
+      "withMajorAccuracyError": {
+       "successes": 29,
+       "total": 494
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 12,
+     "onAccuracyError": {
+      "successes": 0,
+      "total": 12
+     },
+     "onMajorAccuracyError": {
+      "successes": 0,
+      "total": 12
+     },
+     "onMinorAccuracyError": {
+      "successes": 0,
+      "total": 12
+     },
+     "onAnyMarkedError": {
+      "successes": 0,
+      "total": 12
+     },
+     "accuracyErrorInSegment": {
+      "successes": 1,
+      "total": 12
+     },
+     "noErrorInSegment": {
+      "successes": 8,
+      "total": 12
+     },
+     "outcomes": {
+      "accuracy-major": 0,
+      "accuracy-minor": 0,
+      "accuracy-neutral": 0,
+      "other-category": 0,
+      "accuracy-elsewhere-in-segment": 1,
+      "other-error-elsewhere-in-segment": 3,
+      "no-error-in-segment": 8
+     },
+     "baseRate": {
+      "segments": 497,
+      "withAccuracyError": {
+       "successes": 43,
+       "total": 497
+      },
+      "withMajorAccuracyError": {
+       "successes": 31,
+       "total": 497
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 62,
+     "strict": {
+      "successes": 0,
+      "total": 62
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 62
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 62
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 62
+     }
+    },
+    "eligible": {
+     "errors": 5,
+     "strict": {
+      "successes": 0,
+      "total": 5
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 5
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 5
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 5
+     }
+    },
+    "numberOrDate": {
+     "errors": 0,
+     "strict": {
+      "successes": 0,
+      "total": 0
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 0
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 0
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 0
+     }
+    },
+    "figureDiffers": {
+     "errors": 0,
+     "strict": {
+      "successes": 0,
+      "total": 0
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 0
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 0
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 0
+     }
+    },
+    "negation": {
+     "errors": 0,
+     "strict": {
+      "successes": 0,
+      "total": 0
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 0
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 0
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 0
+     }
+    },
+    "omission": {
+     "errors": 5,
+     "strict": {
+      "successes": 0,
+      "total": 5
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 5
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 5
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 5
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 5,
+     "strict": {
+      "successes": 0,
+      "total": 5
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 5
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 5
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 5
+     }
+    },
+    "human": {
+     "errors": 2,
+     "strict": {
+      "successes": 0,
+      "total": 2
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 2
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 2
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 2
+     }
+    },
+    "machine": {
+     "errors": 3,
+     "strict": {
+      "successes": 0,
+      "total": 3
+     },
+     "matchingCheck": {
+      "successes": 0,
+      "total": 3
+     },
+     "inSegment": {
+      "successes": 0,
+      "total": 3
+     },
+     "shownStrict": {
+      "successes": 0,
+      "total": 3
+     }
+    },
+    "unplacedSpans": 0,
+    "unplacedAll": 5
+   }
+  },
+  {
+   "name": "Bio-MQM, all four languages",
+   "systems": [
+    "Huawei_AGI_run1",
+    "Huawei_AGI_run2",
+    "Huawei_AGI_run3",
+    "LISN_run1",
+    "LISN_run2",
+    "LISN_run3",
+    "TMT_run1",
+    "Transperfect_run1",
+    "Transperfect_run2",
+    "Transperfect_run3",
+    "mtcarousel",
+    "reference",
+    "talp_upc_run1",
+    "talp_upc_run2"
+   ],
+   "segments": 9450,
+   "a": {
+    "all": {
+     "findings": 871,
+     "onAccuracyError": {
+      "successes": 288,
+      "total": 871
+     },
+     "onMajorAccuracyError": {
+      "successes": 273,
+      "total": 871
+     },
+     "onMinorAccuracyError": {
+      "successes": 15,
+      "total": 871
+     },
+     "onAnyMarkedError": {
+      "successes": 351,
+      "total": 871
+     },
+     "accuracyErrorInSegment": {
+      "successes": 432,
+      "total": 871
+     },
+     "noErrorInSegment": {
+      "successes": 139,
+      "total": 871
+     },
+     "outcomes": {
+      "accuracy-major": 273,
+      "accuracy-minor": 15,
+      "accuracy-neutral": 0,
+      "other-category": 63,
+      "accuracy-elsewhere-in-segment": 144,
+      "other-error-elsewhere-in-segment": 237,
+      "no-error-in-segment": 139
+     },
+     "baseRate": {
+      "segments": 9450,
+      "withAccuracyError": {
+       "successes": 2398,
+       "total": 9450
+      },
+      "withMajorAccuracyError": {
+       "successes": 1307,
+       "total": 9450
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 590,
+       "onAccuracyError": {
+        "successes": 262,
+        "total": 590
+       },
+       "onMajorAccuracyError": {
+        "successes": 258,
+        "total": 590
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 590
+       },
+       "onAnyMarkedError": {
+        "successes": 295,
+        "total": 590
+       },
+       "accuracyErrorInSegment": {
+        "successes": 328,
+        "total": 590
+       },
+       "noErrorInSegment": {
+        "successes": 72,
+        "total": 590
+       },
+       "outcomes": {
+        "accuracy-major": 258,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 33,
+        "accuracy-elsewhere-in-segment": 66,
+        "other-error-elsewhere-in-segment": 157,
+        "no-error-in-segment": 72
+       }
+      },
+      "date": {
+       "findings": 16,
+       "onAccuracyError": {
+        "successes": 9,
+        "total": 16
+       },
+       "onMajorAccuracyError": {
+        "successes": 7,
+        "total": 16
+       },
+       "onMinorAccuracyError": {
+        "successes": 2,
+        "total": 16
+       },
+       "onAnyMarkedError": {
+        "successes": 9,
+        "total": 16
+       },
+       "accuracyErrorInSegment": {
+        "successes": 10,
+        "total": 16
+       },
+       "noErrorInSegment": {
+        "successes": 3,
+        "total": 16
+       },
+       "outcomes": {
+        "accuracy-major": 7,
+        "accuracy-minor": 2,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 3,
+        "no-error-in-segment": 3
+       }
+      },
+      "link": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 259,
+       "onAccuracyError": {
+        "successes": 14,
+        "total": 259
+       },
+       "onMajorAccuracyError": {
+        "successes": 6,
+        "total": 259
+       },
+       "onMinorAccuracyError": {
+        "successes": 8,
+        "total": 259
+       },
+       "onAnyMarkedError": {
+        "successes": 44,
+        "total": 259
+       },
+       "accuracyErrorInSegment": {
+        "successes": 90,
+        "total": 259
+       },
+       "noErrorInSegment": {
+        "successes": 62,
+        "total": 259
+       },
+       "outcomes": {
+        "accuracy-major": 6,
+        "accuracy-minor": 8,
+        "accuracy-neutral": 0,
+        "other-category": 30,
+        "accuracy-elsewhere-in-segment": 76,
+        "other-error-elsewhere-in-segment": 77,
+        "no-error-in-segment": 62
+       }
+      }
+     }
+    },
+    "withoutEntityArtefacts": {
+     "findings": 871,
+     "onAccuracyError": {
+      "successes": 288,
+      "total": 871
+     },
+     "onMajorAccuracyError": {
+      "successes": 273,
+      "total": 871
+     },
+     "onMinorAccuracyError": {
+      "successes": 15,
+      "total": 871
+     },
+     "onAnyMarkedError": {
+      "successes": 351,
+      "total": 871
+     },
+     "accuracyErrorInSegment": {
+      "successes": 432,
+      "total": 871
+     },
+     "noErrorInSegment": {
+      "successes": 139,
+      "total": 871
+     },
+     "outcomes": {
+      "accuracy-major": 273,
+      "accuracy-minor": 15,
+      "accuracy-neutral": 0,
+      "other-category": 63,
+      "accuracy-elsewhere-in-segment": 144,
+      "other-error-elsewhere-in-segment": 237,
+      "no-error-in-segment": 139
+     },
+     "baseRate": {
+      "segments": 9450,
+      "withAccuracyError": {
+       "successes": 2398,
+       "total": 9450
+      },
+      "withMajorAccuracyError": {
+       "successes": 1307,
+       "total": 9450
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 590,
+       "onAccuracyError": {
+        "successes": 262,
+        "total": 590
+       },
+       "onMajorAccuracyError": {
+        "successes": 258,
+        "total": 590
+       },
+       "onMinorAccuracyError": {
+        "successes": 4,
+        "total": 590
+       },
+       "onAnyMarkedError": {
+        "successes": 295,
+        "total": 590
+       },
+       "accuracyErrorInSegment": {
+        "successes": 328,
+        "total": 590
+       },
+       "noErrorInSegment": {
+        "successes": 72,
+        "total": 590
+       },
+       "outcomes": {
+        "accuracy-major": 258,
+        "accuracy-minor": 4,
+        "accuracy-neutral": 0,
+        "other-category": 33,
+        "accuracy-elsewhere-in-segment": 66,
+        "other-error-elsewhere-in-segment": 157,
+        "no-error-in-segment": 72
+       }
+      },
+      "date": {
+       "findings": 16,
+       "onAccuracyError": {
+        "successes": 9,
+        "total": 16
+       },
+       "onMajorAccuracyError": {
+        "successes": 7,
+        "total": 16
+       },
+       "onMinorAccuracyError": {
+        "successes": 2,
+        "total": 16
+       },
+       "onAnyMarkedError": {
+        "successes": 9,
+        "total": 16
+       },
+       "accuracyErrorInSegment": {
+        "successes": 10,
+        "total": 16
+       },
+       "noErrorInSegment": {
+        "successes": 3,
+        "total": 16
+       },
+       "outcomes": {
+        "accuracy-major": 7,
+        "accuracy-minor": 2,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 3,
+        "no-error-in-segment": 3
+       }
+      },
+      "link": {
+       "findings": 6,
+       "onAccuracyError": {
+        "successes": 3,
+        "total": 6
+       },
+       "onMajorAccuracyError": {
+        "successes": 2,
+        "total": 6
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 6
+       },
+       "onAnyMarkedError": {
+        "successes": 3,
+        "total": 6
+       },
+       "accuracyErrorInSegment": {
+        "successes": 4,
+        "total": 6
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 6
+       },
+       "outcomes": {
+        "accuracy-major": 2,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 1,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 259,
+       "onAccuracyError": {
+        "successes": 14,
+        "total": 259
+       },
+       "onMajorAccuracyError": {
+        "successes": 6,
+        "total": 259
+       },
+       "onMinorAccuracyError": {
+        "successes": 8,
+        "total": 259
+       },
+       "onAnyMarkedError": {
+        "successes": 44,
+        "total": 259
+       },
+       "accuracyErrorInSegment": {
+        "successes": 90,
+        "total": 259
+       },
+       "noErrorInSegment": {
+        "successes": 62,
+        "total": 259
+       },
+       "outcomes": {
+        "accuracy-major": 6,
+        "accuracy-minor": 8,
+        "accuracy-neutral": 0,
+        "other-category": 30,
+        "accuracy-elsewhere-in-segment": 76,
+        "other-error-elsewhere-in-segment": 77,
+        "no-error-in-segment": 62
+       }
+      }
+     }
+    },
+    "shownAsMain": {
+     "findings": 267,
+     "onAccuracyError": {
+      "successes": 38,
+      "total": 267
+     },
+     "onMajorAccuracyError": {
+      "successes": 37,
+      "total": 267
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 267
+     },
+     "onAnyMarkedError": {
+      "successes": 68,
+      "total": 267
+     },
+     "accuracyErrorInSegment": {
+      "successes": 86,
+      "total": 267
+     },
+     "noErrorInSegment": {
+      "successes": 58,
+      "total": 267
+     },
+     "outcomes": {
+      "accuracy-major": 37,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 30,
+      "accuracy-elsewhere-in-segment": 48,
+      "other-error-elsewhere-in-segment": 93,
+      "no-error-in-segment": 58
+     },
+     "baseRate": {
+      "segments": 9450,
+      "withAccuracyError": {
+       "successes": 2398,
+       "total": 9450
+      },
+      "withMajorAccuracyError": {
+       "successes": 1307,
+       "total": 9450
+      }
+     },
+     "byCheck": {
+      "number": {
+       "findings": 216,
+       "onAccuracyError": {
+        "successes": 35,
+        "total": 216
+       },
+       "onMajorAccuracyError": {
+        "successes": 35,
+        "total": 216
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 216
+       },
+       "onAnyMarkedError": {
+        "successes": 61,
+        "total": 216
+       },
+       "accuracyErrorInSegment": {
+        "successes": 78,
+        "total": 216
+       },
+       "noErrorInSegment": {
+        "successes": 50,
+        "total": 216
+       },
+       "outcomes": {
+        "accuracy-major": 35,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 26,
+        "accuracy-elsewhere-in-segment": 43,
+        "other-error-elsewhere-in-segment": 62,
+        "no-error-in-segment": 50
+       }
+      },
+      "date": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 1,
+        "no-error-in-segment": 1
+       }
+      },
+      "link": {
+       "findings": 3,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMajorAccuracyError": {
+        "successes": 1,
+        "total": 3
+       },
+       "onMinorAccuracyError": {
+        "successes": 0,
+        "total": 3
+       },
+       "onAnyMarkedError": {
+        "successes": 1,
+        "total": 3
+       },
+       "accuracyErrorInSegment": {
+        "successes": 1,
+        "total": 3
+       },
+       "noErrorInSegment": {
+        "successes": 2,
+        "total": 3
+       },
+       "outcomes": {
+        "accuracy-major": 1,
+        "accuracy-minor": 0,
+        "accuracy-neutral": 0,
+        "other-category": 0,
+        "accuracy-elsewhere-in-segment": 0,
+        "other-error-elsewhere-in-segment": 0,
+        "no-error-in-segment": 2
+       }
+      },
+      "negation": {
+       "findings": 45,
+       "onAccuracyError": {
+        "successes": 1,
+        "total": 45
+       },
+       "onMajorAccuracyError": {
+        "successes": 0,
+        "total": 45
+       },
+       "onMinorAccuracyError": {
+        "successes": 1,
+        "total": 45
+       },
+       "onAnyMarkedError": {
+        "successes": 5,
+        "total": 45
+       },
+       "accuracyErrorInSegment": {
+        "successes": 6,
+        "total": 45
+       },
+       "noErrorInSegment": {
+        "successes": 5,
+        "total": 45
+       },
+       "outcomes": {
+        "accuracy-major": 0,
+        "accuracy-minor": 1,
+        "accuracy-neutral": 0,
+        "other-category": 4,
+        "accuracy-elsewhere-in-segment": 5,
+        "other-error-elsewhere-in-segment": 30,
+        "no-error-in-segment": 5
+       }
+      }
+     }
+    },
+    "shownAsHint": {
+     "findings": 604,
+     "onAccuracyError": {
+      "successes": 250,
+      "total": 604
+     },
+     "onMajorAccuracyError": {
+      "successes": 236,
+      "total": 604
+     },
+     "onMinorAccuracyError": {
+      "successes": 14,
+      "total": 604
+     },
+     "onAnyMarkedError": {
+      "successes": 283,
+      "total": 604
+     },
+     "accuracyErrorInSegment": {
+      "successes": 346,
+      "total": 604
+     },
+     "noErrorInSegment": {
+      "successes": 81,
+      "total": 604
+     },
+     "outcomes": {
+      "accuracy-major": 236,
+      "accuracy-minor": 14,
+      "accuracy-neutral": 0,
+      "other-category": 33,
+      "accuracy-elsewhere-in-segment": 96,
+      "other-error-elsewhere-in-segment": 144,
+      "no-error-in-segment": 81
+     },
+     "baseRate": {
+      "segments": 9450,
+      "withAccuracyError": {
+       "successes": 2398,
+       "total": 9450
+      },
+      "withMajorAccuracyError": {
+       "successes": 1307,
+       "total": 9450
+      }
+     }
+    },
+    "humanTranslations": {
+     "findings": 126,
+     "onAccuracyError": {
+      "successes": 3,
+      "total": 126
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 126
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 126
+     },
+     "onAnyMarkedError": {
+      "successes": 11,
+      "total": 126
+     },
+     "accuracyErrorInSegment": {
+      "successes": 23,
+      "total": 126
+     },
+     "noErrorInSegment": {
+      "successes": 40,
+      "total": 126
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 8,
+      "accuracy-elsewhere-in-segment": 20,
+      "other-error-elsewhere-in-segment": 55,
+      "no-error-in-segment": 40
+     },
+     "baseRate": {
+      "segments": 1886,
+      "withAccuracyError": {
+       "successes": 273,
+       "total": 1886
+      },
+      "withMajorAccuracyError": {
+       "successes": 126,
+       "total": 1886
+      }
+     }
+    },
+    "humanTranslationsWithoutSpeech": {
+     "findings": 126,
+     "onAccuracyError": {
+      "successes": 3,
+      "total": 126
+     },
+     "onMajorAccuracyError": {
+      "successes": 2,
+      "total": 126
+     },
+     "onMinorAccuracyError": {
+      "successes": 1,
+      "total": 126
+     },
+     "onAnyMarkedError": {
+      "successes": 11,
+      "total": 126
+     },
+     "accuracyErrorInSegment": {
+      "successes": 23,
+      "total": 126
+     },
+     "noErrorInSegment": {
+      "successes": 40,
+      "total": 126
+     },
+     "outcomes": {
+      "accuracy-major": 2,
+      "accuracy-minor": 1,
+      "accuracy-neutral": 0,
+      "other-category": 8,
+      "accuracy-elsewhere-in-segment": 20,
+      "other-error-elsewhere-in-segment": 55,
+      "no-error-in-segment": 40
+     },
+     "baseRate": {
+      "segments": 1886,
+      "withAccuracyError": {
+       "successes": 273,
+       "total": 1886
+      },
+      "withMajorAccuracyError": {
+       "successes": 126,
+       "total": 1886
+      }
+     }
+    },
+    "machineTranslations": {
+     "findings": 745,
+     "onAccuracyError": {
+      "successes": 285,
+      "total": 745
+     },
+     "onMajorAccuracyError": {
+      "successes": 271,
+      "total": 745
+     },
+     "onMinorAccuracyError": {
+      "successes": 14,
+      "total": 745
+     },
+     "onAnyMarkedError": {
+      "successes": 340,
+      "total": 745
+     },
+     "accuracyErrorInSegment": {
+      "successes": 409,
+      "total": 745
+     },
+     "noErrorInSegment": {
+      "successes": 99,
+      "total": 745
+     },
+     "outcomes": {
+      "accuracy-major": 271,
+      "accuracy-minor": 14,
+      "accuracy-neutral": 0,
+      "other-category": 55,
+      "accuracy-elsewhere-in-segment": 124,
+      "other-error-elsewhere-in-segment": 182,
+      "no-error-in-segment": 99
+     },
+     "baseRate": {
+      "segments": 7564,
+      "withAccuracyError": {
+       "successes": 2125,
+       "total": 7564
+      },
+      "withMajorAccuracyError": {
+       "successes": 1181,
+       "total": 7564
+      }
+     }
+    }
+   },
+   "b": {
+    "allMajorAccuracy": {
+     "errors": 1502,
+     "strict": {
+      "successes": 87,
+      "total": 1502
+     },
+     "matchingCheck": {
+      "successes": 80,
+      "total": 1502
+     },
+     "inSegment": {
+      "successes": 172,
+      "total": 1502
+     },
+     "shownStrict": {
+      "successes": 87,
+      "total": 1502
+     }
+    },
+    "eligible": {
+     "errors": 318,
+     "strict": {
+      "successes": 80,
+      "total": 318
+     },
+     "matchingCheck": {
+      "successes": 80,
+      "total": 318
+     },
+     "inSegment": {
+      "successes": 95,
+      "total": 318
+     },
+     "shownStrict": {
+      "successes": 80,
+      "total": 318
+     }
+    },
+    "numberOrDate": {
+     "errors": 112,
+     "strict": {
+      "successes": 16,
+      "total": 112
+     },
+     "matchingCheck": {
+      "successes": 16,
+      "total": 112
+     },
+     "inSegment": {
+      "successes": 28,
+      "total": 112
+     },
+     "shownStrict": {
+      "successes": 16,
+      "total": 112
+     }
+    },
+    "figureDiffers": {
+     "errors": 11,
+     "strict": {
+      "successes": 8,
+      "total": 11
+     },
+     "matchingCheck": {
+      "successes": 8,
+      "total": 11
+     },
+     "inSegment": {
+      "successes": 10,
+      "total": 11
+     },
+     "shownStrict": {
+      "successes": 8,
+      "total": 11
+     }
+    },
+    "negation": {
+     "errors": 22,
+     "strict": {
+      "successes": 4,
+      "total": 22
+     },
+     "matchingCheck": {
+      "successes": 4,
+      "total": 22
+     },
+     "inSegment": {
+      "successes": 4,
+      "total": 22
+     },
+     "shownStrict": {
+      "successes": 4,
+      "total": 22
+     }
+    },
+    "omission": {
+     "errors": 187,
+     "strict": {
+      "successes": 63,
+      "total": 187
+     },
+     "matchingCheck": {
+      "successes": 63,
+      "total": 187
+     },
+     "inSegment": {
+      "successes": 66,
+      "total": 187
+     },
+     "shownStrict": {
+      "successes": 63,
+      "total": 187
+     }
+    },
+    "omissionWherePassageCheckRan": {
+     "errors": 185,
+     "strict": {
+      "successes": 61,
+      "total": 185
+     },
+     "matchingCheck": {
+      "successes": 61,
+      "total": 185
+     },
+     "inSegment": {
+      "successes": 64,
+      "total": 185
+     },
+     "shownStrict": {
+      "successes": 61,
+      "total": 185
+     }
+    },
+    "human": {
+     "errors": 16,
+     "strict": {
+      "successes": 2,
+      "total": 16
+     },
+     "matchingCheck": {
+      "successes": 2,
+      "total": 16
+     },
+     "inSegment": {
+      "successes": 2,
+      "total": 16
+     },
+     "shownStrict": {
+      "successes": 2,
+      "total": 16
+     }
+    },
+    "machine": {
+     "errors": 302,
+     "strict": {
+      "successes": 78,
+      "total": 302
+     },
+     "matchingCheck": {
+      "successes": 78,
+      "total": 302
+     },
+     "inSegment": {
+      "successes": 93,
+      "total": 302
+     },
+     "shownStrict": {
+      "successes": 78,
+      "total": 302
+     }
+    },
+    "unplacedSpans": 35,
+    "unplacedAll": 98
+   }
+  }
+ ],
+ "breakdowns": {
+  "raisedDot": {
+   "about": "Main findings on Bio-MQM whose English sentence writes a decimal with a raised dot, as in '13·4'. The number check of version 0.2.0 reads such a decimal as two figures.",
+   "mainFindings": 267,
+   "withDot": {
+    "successes": 146,
+    "total": 267
+   },
+   "withDotOnAccuracyError": {
+    "successes": 7,
+    "total": 146
+   },
+   "withDotOutcomes": {
+    "other-error-elsewhere-in-segment": 53,
+    "accuracy-elsewhere-in-segment": 38,
+    "no-error-in-segment": 29,
+    "other-category": 19,
+    "accuracy-major": 7
+   },
+   "withDotFromNumberCheck": 146,
+   "withDotFigureIsPiece": {
+    "successes": 143,
+    "total": 146
+   },
+   "withoutDotOnAccuracyError": {
+    "successes": 31,
+    "total": 121
+   },
+   "withoutDotNoErrorInSegment": {
+    "successes": 29,
+    "total": 121
+   }
+  },
+  "bioMajor": {
+   "findings": 273,
+   "bySystem": {
+    "es talp_upc_run1": 98,
+    "es talp_upc_run2": 88,
+    "es Transperfect_run1": 27,
+    "es Transperfect_run3": 20,
+    "fr LISN_run1": 15,
+    "es Transperfect_run2": 14,
+    "es TMT_run1": 3,
+    "fr Huawei_AGI_run2": 2,
+    "es reference": 1,
+    "fr LISN_run2": 1,
+    "fr LISN_run3": 1,
+    "fr TMT_run1": 1,
+    "it mtcarousel": 1,
+    "it reference": 1
+   },
+   "byCheckAndChange": {
+    "number missing": 215,
+    "number changed": 40,
+    "negation added": 4,
+    "date added": 3,
+    "date missing": 3,
+    "number added": 3,
+    "negation changed": 2,
+    "date changed": 1,
+    "link changed": 1,
+    "link missing": 1
+   }
+  },
+  "onlyBySegmentOmission": {
+   "WMT24 MQM en-es": {
+    "successes": 3,
+    "total": 34
+   },
+   "Bio-MQM": {
+    "successes": 3,
+    "total": 288
+   }
+  }
+ },
+ "judgeAndAnnotators": {
+  "about": "The blind verdicts on Spanish findings on WMT24++ (bench/data/judgements-0.2.0.json) beside the marks of the WMT24 MQM annotators on the same segments. Only where the WMT24++ post-editor left the reference unchanged did the judge and the annotators read the same words.",
+  "judged": 147,
+  "unplaced": 6,
+  "notInSample": 83,
+  "postEdited": 43,
+  "readByBoth": 15,
+  "statusByVerdict": {
+   "false": {
+    "notInSample": 63,
+    "postEdited": 36
+   },
+   "harmless": {
+    "notInSample": 17,
+    "postEdited": 7
+   },
+   "real": {
+    "notInSample": 3,
+    "postEdited": 0
+   }
+  },
+  "table": {
+   "real": {
+    "accuracy error on the words raised": 0,
+    "accuracy error in the same sentence": 0,
+    "accuracy error elsewhere in the segment": 0,
+    "other error only": 0,
+    "no error marked": 0
+   },
+   "harmless": {
+    "accuracy error on the words raised": 0,
+    "accuracy error in the same sentence": 0,
+    "accuracy error elsewhere in the segment": 0,
+    "other error only": 0,
+    "no error marked": 2
+   },
+   "false": {
+    "accuracy error on the words raised": 0,
+    "accuracy error in the same sentence": 0,
+    "accuracy error elsewhere in the segment": 0,
+    "other error only": 0,
+    "no error marked": 13
+   },
+   "unsure": {
+    "accuracy error on the words raised": 0,
+    "accuracy error in the same sentence": 0,
+    "accuracy error elsewhere in the segment": 0,
+    "other error only": 0,
+    "no error marked": 0
+   }
+  },
+  "falseWithoutErrorThere": {
+   "successes": 13,
+   "total": 13
+  },
+  "ids": [
+   "f0386",
+   "f0431",
+   "f0459",
+   "f0507",
+   "f0719",
+   "f0723",
+   "f0810",
+   "f0820",
+   "f0889",
+   "f0941",
+   "f1001",
+   "f1501",
+   "f1600",
+   "f1721",
+   "f1813"
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+import type { Lexicon } from './types.ts';
+
+export const es: Lexicon = {
+  lang: 'es',
+  decimal: ',',
+  numbers: {
+    2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve',
+    10: 'diez', 11: 'once', 12: 'doce', 13: 'trece', 14: 'catorce', 15: 'quince',
+    16: 'dieciséis', 17: 'diecisiete', 18: 'dieciocho', 19: 'diecinueve', 20: 'veinte',
+    21: 'veintiuno|veintiún|veintiuna', 22: 'veintidós', 23: 'veintitrés', 24: 'veinticuatro',
+    25: 'veinticinco', 26: 'veintiséis', 27: 'veintisiete', 28: 'veintiocho', 29: 'veintinueve',
+    30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta',
+    90: 'noventa', 200: 'doscientos|doscientas', 300: 'trescientos|trescientas',
+    400: 'cuatrocientos|cuatrocientas', 500: 'quinientos|quinientas', 600: 'seiscientos|seiscientas',
+    700: 'setecientos|setecientas', 800: 'ochocientos|ochocientas', 900: 'novecientos|novecientas',
+  },
+  looseNumbers: {
+    0: 'cero|medianoche',
+    1: 'un|una|uno|primer|primero|primera|primeros|primeras',
+    2: 'quincena|segundo|segunda|segundos|segundas|ambos|ambas|doble|dobles|duplic*|par|pareja|bi*',
+    3: 'tres cuartos|tres cuartas|tercer|tercero|tercera|terceros|terceras|tercio|tercios|triple|triplic*|trío',
+    4: 'cuarto|cuarta|cuartos|cuartas|cuatrimestre', 5: 'quinto|quinta|quintos', 6: 'media docena|semestr*|semestral*|sexto|sexta',
+    7: 'séptimo|séptima', 8: 'octavo|octava|octavos', 9: 'noveno|novena',
+    10: 'décimo|décima|década', 11: 'undécimo|undécima', 12: 'docena|docenas|mediodía|duodécimo|duodécima',
+    14: 'quincena', 15: 'quincena|cuarto|cuarto de hora', 20: 'vigésimo|vigésima|veintena', 25: 'cuarto|cuarta',
+    30: 'media|media hora', 45: 'tres cuartos de hora', 50: 'mitad|medio|media|medios', 75: 'tres cuartos|tres cuartas',
+  },
+  groups: { 10: 'década|décadas', 12: 'docena|docenas', 100: 'siglo|siglos' },
+  numberJoiner: 'y',
+  scales: {
+    100: 'cien|ciento|cientos|centenar|centenares',
+    1e3: 'mil|miles|millar|millares',
+    1e6: 'millón|millones',
+    1e9: 'mil millones|millardo|millardos',
+    1e12: 'billón|billones',
+  },
+  scaleSymbols: { 1e6: 'mill|mln' },
+  months: [
+    'enero|ene', 'febrero|feb', 'marzo|mar', 'abril|abr', 'mayo|may', 'junio|jun', 'julio|jul',
+    'agosto|ago', 'septiembre|setiembre|sept|sep', 'octubre|oct', 'noviembre|nov', 'diciembre|dic',
+  ],
+  dateJoiner: 'de|del',
+  percent: 'por ciento|por cien|porciento',
+  currencies: 'euros|euro|libras|libra|dólares|dólar|pesos|rupias|peniques|centavos',
+  weekdays: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado|sábados', 'domingo|domingos'],
+  looseWeekdays: ['lun', 'mar', 'mié|miér', 'jue', 'vie', 'sáb', 'dom'],
+  units: {
+    second: 'segundo|segundos', minute: 'minuto|minutos|min', hour: 'hora|horas', day: 'día|días',
+    'working-day': 'día hábil|días hábiles|día laborable|días laborables', week: 'semana|semanas', month: 'mes|meses', year: 'año|años',
+    mcg: 'microgramo|microgramos', mg: 'miligramo|miligramos', g: 'gramo|gramos', kg: 'kilo|kilos|kilogramo|kilogramos', ounce: 'onza|onzas',
+    lb: 'libra|libras', ml: 'mililitro|mililitros', l: 'litro|litros', mm: 'milímetro|milímetros', cm: 'centímetro|centímetros',
+    m: 'metro|metros', km: 'kilómetro|kilómetros', inch: 'pulgada|pulgadas', foot: 'pie|pies', mile: 'milla|millas',
+    celsius: 'grados celsius|grados centígrados|grados|grado', fahrenheit: 'grados fahrenheit|grados|grado',
+    sterling: 'libra|libras|libras esterlinas', penny: 'penique|peniques', euro: 'euro|euros', cent: 'centavo|centavos|céntimo|céntimos',
+    dollar: 'dólar|dólares', peso: 'peso|pesos', rupee: 'rupia|rupias',
+  },
+  limits: {
+    most:
+      'no más de|hasta|como máximo|un máximo de|máximo de|máximo|menos de|menor de|menores de|menor a|inferior a|inferiores a|a lo sumo|no superior a|por debajo de',
+    least:
+      'más de|al menos|por lo menos|como mínimo|un mínimo de|mínimo de|mínimo|no menos de|mayor de|mayores de|mayor a|superior a|superiores a|por encima de|no inferior a',
+    mostAfter: 'o menos|como máximo|como mucho|a lo sumo|máximo|a más tardar|o antes|o menores',
+    leastAfter: 'o más|como mínimo|al menos|por lo menos|o mayores|o después|en adelante',
+    until: 'antes de|antes del|hasta|a más tardar|no más tarde de',
+    since: 'después de|después del|a partir de|a partir del|desde|tras|más tarde de',
+  },
+  minus: 'menos',
+  belowZero: 'bajo cero|por debajo de cero|negativo|negativos',
+  halves: [
+    { after: 'y media|y medio', adds: 1 / 2 },
+    { after: 'y cuarto', adds: 1 / 4 },
+    { after: 'menos cuarto', adds: -1 / 4, clock: true },
+  ],
+  dayParts: { place: 'after', morning: 'de la mañana|de la madrugada', afternoon: 'de la tarde', night: 'de la noche' },
+  negation: {
+    strong: 'no',
+    without: 'sin',
+    concord: 'nunca|jamás|nadie|nada|ningún|ninguno|ninguna|ningunos|ningunas|tampoco|ni',
+    idioms:
+      'no dude|no dudes|no duden|no vacile|no vaciles|sin dudarlo|sin más|sin embargo|no obstante|no solo|no sólo|no solamente|no más de|no menos de|no más tarde de|sin duda|sin dudas|sin duda alguna|sin perjuicio|nada más|a no ser que|hasta que no|ni más ni menos|no en vano|no importa|sin importar|sin igual|sin precedentes|por qué no|cómo no',
+    closing: 'o no',
+    neutral: 'hace falta|hacen falta|hará falta|harán falta|hacía falta',
+    alike: 'a menos que|salvo que|incapaz|incapaces',
+    opposites: 'de lo contrario|en caso contrario|prohibid*|exent*|opcional*|optativ*|voluntari*|imposib*|innecesari*|inválid*|ilegal*',
+    soft:
+      'gratis|gratuit*|cerrad*|cierra|cierran|agotad*|incapa*|insuficien*|inadecuad*|incorrect*|incomplet*|inusual*|inesperad*|inexisten*|insegur*|inestab*|inútil*|invisible*|ineficaz|inactiv*|irregular*|irrelevante*|improbable*|desconoc*|desaparec*|desapar*|desempleo|descart*|desacuerdo|despreven*|desagrad*|fall*|falt*|fracas*|neg*|nieg*|niega*|rechaz*|evit*|impid*|impedi*|prohíb*|prohibir*|prohibición|carec*|carenci*|ausen*|apenas|sólo|solamente|salvo|excepto|poco|pocos|poca|pocas|raramente|rara vez|raro|rara|raros|demasiado|en vez|en lugar|sino|libre|libres|ignor*|perd*|pierd*|ajeno*|lejos de|difícil*|difícilmente|más allá|distinto*|independientemente|dejó de|dejar de|deja de|dejan de|dejaron de',
+  },
+  abbreviations:
+    'sr|sra|srta|sres|dr|dra|dres|d|dña|ud|uds|vd|vds|p. ej|p.ej|ej|núm|nº|n.º|pág|págs|art|arts|cap|tel|tfno|av|avda|aprox|dpto|depto|lic|ing|prof|sto|sta|ee|cf|máx|mín|cía|izq|dcha|esq|fdo|ref|vol',
+};

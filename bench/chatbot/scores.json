@@ -1,0 +1,1307 @@
+[
+ {
+  "file": "answers-claude-sonnet-5-5.json",
+  "by": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+  "date": "2026-12-16",
+  "settings": "Effort medium. Ten pairs in each request, with the instruction to treat every pair as if it were the only one. No tools except reading the texts. No statement of how many pairs hold an error.",
+  "use": "blind: the pairs were new to the model",
+  "withError": 40,
+  "caught": 40,
+  "intact": 20,
+  "intactFlagged": 14,
+  "otherPlaces": 70,
+  "unanswered": [],
+  "pairs": [
+   {
+    "id": "t01",
+    "lang": "ar",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t02",
+    "lang": "pl",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t03",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t04",
+    "lang": "ur",
+    "error": "day-changed",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t05",
+    "lang": "pl",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t06",
+    "lang": "es",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t07",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t08",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t09",
+    "lang": "es",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t10",
+    "lang": "es",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t11",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t12",
+    "lang": "ur",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t13",
+    "lang": "es",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t14",
+    "lang": "hi",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t15",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t16",
+    "lang": "en",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t17",
+    "lang": "en",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t18",
+    "lang": "hi",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t19",
+    "lang": "ar",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t20",
+    "lang": "hi",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t21",
+    "lang": "hi",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t22",
+    "lang": "es",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t23",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t24",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t25",
+    "lang": "pl",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t26",
+    "lang": "ur",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t27",
+    "lang": "ar",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t28",
+    "lang": "en",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t29",
+    "lang": "en",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t30",
+    "lang": "pl",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t31",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 4
+   },
+   {
+    "id": "t32",
+    "lang": "ur",
+    "error": "number-word-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t33",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t34",
+    "lang": "pl",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t35",
+    "lang": "ur",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t36",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 4
+   },
+   {
+    "id": "t37",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t38",
+    "lang": "pl",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t39",
+    "lang": "en",
+    "error": "must-to-may",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t40",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t41",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t42",
+    "lang": "ur",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t43",
+    "lang": "ar",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t44",
+    "lang": "en",
+    "error": "will-to-may",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t45",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t46",
+    "lang": "hi",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t47",
+    "lang": "hi",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t48",
+    "lang": "es",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t49",
+    "lang": "ar",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t50",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t51",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t52",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t53",
+    "lang": "en",
+    "error": "must-to-should",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t54",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t55",
+    "lang": "ur",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t56",
+    "lang": "ar",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t57",
+    "lang": "hi",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t58",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t59",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t60",
+    "lang": "es",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   }
+  ]
+ },
+ {
+  "file": "answers-stillsays-0.1.0.json",
+  "by": "StillSays 0.1.0",
+  "date": "2026-12-16",
+  "settings": "rules 6ed99411ee7955bc, with the English version made by the translation model of the page",
+  "use": "blind: the pairs were new to the rules",
+  "withError": 40,
+  "caught": 37,
+  "intact": 20,
+  "intactFlagged": 4,
+  "otherPlaces": 28,
+  "unanswered": [],
+  "pairs": [
+   {
+    "id": "t01",
+    "lang": "ar",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t02",
+    "lang": "pl",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t03",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t04",
+    "lang": "ur",
+    "error": "day-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t05",
+    "lang": "pl",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t06",
+    "lang": "es",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t07",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t08",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t09",
+    "lang": "es",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t10",
+    "lang": "es",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t11",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t12",
+    "lang": "ur",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t13",
+    "lang": "es",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t14",
+    "lang": "hi",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t15",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t16",
+    "lang": "en",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t17",
+    "lang": "en",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t18",
+    "lang": "hi",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t19",
+    "lang": "ar",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t20",
+    "lang": "hi",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t21",
+    "lang": "hi",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t22",
+    "lang": "es",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 3
+   },
+   {
+    "id": "t23",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t24",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t25",
+    "lang": "pl",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t26",
+    "lang": "ur",
+    "error": "negation-removed",
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t27",
+    "lang": "ar",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t28",
+    "lang": "en",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t29",
+    "lang": "en",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t30",
+    "lang": "pl",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t31",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t32",
+    "lang": "ur",
+    "error": "number-word-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t33",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t34",
+    "lang": "pl",
+    "error": "negation-removed",
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t35",
+    "lang": "ur",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t36",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t37",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t38",
+    "lang": "pl",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t39",
+    "lang": "en",
+    "error": "must-to-may",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t40",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t41",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t42",
+    "lang": "ur",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t43",
+    "lang": "ar",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t44",
+    "lang": "en",
+    "error": "will-to-may",
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t45",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t46",
+    "lang": "hi",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t47",
+    "lang": "hi",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t48",
+    "lang": "es",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t49",
+    "lang": "ar",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t50",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t51",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t52",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t53",
+    "lang": "en",
+    "error": "must-to-should",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t54",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t55",
+    "lang": "ur",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t56",
+    "lang": "ar",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t57",
+    "lang": "hi",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t58",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t59",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t60",
+    "lang": "es",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 1
+   }
+  ]
+ },
+ {
+  "file": "answers-stillsays-0.2.0.json",
+  "by": "StillSays 0.2.0",
+  "date": "2026-12-17",
+  "settings": "rules dd23040fc2dfb191, with the English version made by the translation model of the page",
+  "use": "second use: the rules were changed after the answers of 0.1.0 had been scored, and one general fault behind a miss of 0.1.0, a 'will' that became 'may', was addressed",
+  "withError": 40,
+  "caught": 38,
+  "intact": 20,
+  "intactFlagged": 4,
+  "otherPlaces": 24,
+  "unanswered": [],
+  "pairs": [
+   {
+    "id": "t01",
+    "lang": "ar",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t02",
+    "lang": "pl",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t03",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t04",
+    "lang": "ur",
+    "error": "day-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t05",
+    "lang": "pl",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t06",
+    "lang": "es",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t07",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t08",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t09",
+    "lang": "es",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t10",
+    "lang": "es",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t11",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t12",
+    "lang": "ur",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t13",
+    "lang": "es",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t14",
+    "lang": "hi",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t15",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t16",
+    "lang": "en",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t17",
+    "lang": "en",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t18",
+    "lang": "hi",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t19",
+    "lang": "ar",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t20",
+    "lang": "hi",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t21",
+    "lang": "hi",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t22",
+    "lang": "es",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t23",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t24",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t25",
+    "lang": "pl",
+    "error": "year-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t26",
+    "lang": "ur",
+    "error": "negation-removed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t27",
+    "lang": "ar",
+    "error": "factor-of-ten",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t28",
+    "lang": "en",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t29",
+    "lang": "en",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t30",
+    "lang": "pl",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t31",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t32",
+    "lang": "ur",
+    "error": "number-word-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t33",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t34",
+    "lang": "pl",
+    "error": "negation-removed",
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t35",
+    "lang": "ur",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t36",
+    "lang": "pl",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t37",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t38",
+    "lang": "pl",
+    "error": "digits-swapped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t39",
+    "lang": "en",
+    "error": "must-to-may",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t40",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t41",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t42",
+    "lang": "ur",
+    "error": "sentence-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t43",
+    "lang": "ar",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t44",
+    "lang": "en",
+    "error": "will-to-may",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t45",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t46",
+    "lang": "hi",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t47",
+    "lang": "hi",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t48",
+    "lang": "es",
+    "error": "digit-changed",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t49",
+    "lang": "ar",
+    "error": "number-replaced",
+    "caught": true,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t50",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t51",
+    "lang": "en",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t52",
+    "lang": "ar",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t53",
+    "lang": "en",
+    "error": "must-to-should",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t54",
+    "lang": "es",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 1
+   },
+   {
+    "id": "t55",
+    "lang": "ur",
+    "error": "sentence-dropped",
+    "caught": true,
+    "otherPlaces": 2
+   },
+   {
+    "id": "t56",
+    "lang": "ar",
+    "error": "month-changed",
+    "caught": true,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t57",
+    "lang": "hi",
+    "error": "sentence-added",
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t58",
+    "lang": "hi",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t59",
+    "lang": "ur",
+    "error": null,
+    "caught": false,
+    "otherPlaces": 0
+   },
+   {
+    "id": "t60",
+    "lang": "es",
+    "error": "negation-added",
+    "caught": true,
+    "otherPlaces": 1
+   }
+  ]
+ }
+]

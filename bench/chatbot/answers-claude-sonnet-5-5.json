@@ -1,0 +1,867 @@
+{
+ "by": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+ "date": "2026-12-16",
+ "settings": "Effort medium. Ten pairs in each request, with the instruction to treat every pair as if it were the only one. No tools except reading the texts. No statement of how many pairs hold an error.",
+ "answers": [
+  {
+   "id": "t01",
+   "differences": [
+    {
+     "original": "Southern Africa",
+     "other": "جنوب أفريقيا",
+     "reason": "The Arabic names the country South Africa, not the region of Southern Africa. This changes the scope of 'entering by car' and of the stability claim."
+    },
+    {
+     "original": "not all neighboring countries are",
+     "other": "لكن جميع البلدان المجاورة كذلك",
+     "reason": "The negation is lost. The Arabic says all neighbouring countries are also stable, which reverses the warning."
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "differences": [
+    {
+     "original": "Around 60 cases",
+     "other": "ponad 60 przypadków",
+     "reason": "'Around 60' became 'over 60'."
+    },
+    {
+     "original": "leaving four people with minor burns",
+     "other": "a cztery osoby nie zostały lekko poparzone",
+     "reason": "A negation was added. The Polish says four people were not lightly burned, whereas the original says four people were left with minor burns."
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "differences": [
+    {
+     "original": "Louis Jourdain",
+     "other": "Louis Jordain",
+     "reason": "The surname of the arrested boy is misspelled. His father's surname, Jourdain, is spelled correctly in the same sentence."
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "differences": [
+    {
+     "original": "discounts for business or first-class seats on direct flights from A to B",
+     "other": "کاروبار یا ایک جگہ سے دوسری جگہ کیلئے براہ راست پروازوں کے فرسٹ کلاس کیلئے چھوٹ",
+     "reason": "Garbled. 'کاروبار' means commerce, not business class. The sentence is no longer clearly about discounts on both business and first class on direct flights."
+    },
+    {
+     "original": "Around 3 minutes into the launch",
+     "other": "جب لانچنگ میں تقریبا 3 منٹ تھے",
+     "reason": "The Urdu reads as 3 minutes remaining in the launch, not 3 minutes elapsed."
+    },
+    {
+     "original": "",
+     "other": "(فرانس کی کٹھ پتلی حکومت)",
+     "reason": "An added gloss calls Vichy France a puppet government. The original does not say this."
+    },
+    {
+     "original": "On 13 August 1940",
+     "other": "15اگست 1940",
+     "reason": "The date changed from 13 August to 15 August."
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "differences": [
+    {
+     "original": "Infrared images show that the temperature variations from night and day show that they are likely caves.",
+     "other": "",
+     "reason": "This sentence is missing from the Polish. It is the evidence that the features are likely caves."
+    },
+    {
+     "original": "are at least 100 to 250 meters (328 to 820 feet) in diameter",
+     "other": "mają średnicę od 100 do 250 metrów (od 328 do 820 stóp)",
+     "reason": "'At least' is dropped, so the range becomes a firm 100 to 250 m."
+    },
+    {
+     "original": "but it is consistent with these being deep holes in the ground",
+     "other": "ale wynika to z tego, że mamy tu do czynienia z głębokimi otworami",
+     "reason": "'Consistent with' became a causal claim ('results from the fact that these are deep holes'), which is more certain than the original."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "differences": [
+    {
+     "original": "(November to September)",
+     "other": "(de noviembre a marzo)",
+     "reason": "The rainy-season end month changed from September to March."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "differences": []
+  },
+  {
+   "id": "t08",
+   "differences": []
+  },
+  {
+   "id": "t09",
+   "differences": [
+    {
+     "original": "In this dynamic transport shuttle everyone is somehow connected with, and supporting, a transport system based on private cars.",
+     "other": "",
+     "reason": "The sentence is omitted from the Spanish."
+    },
+    {
+     "original": "they walk on their two back legs like a T-Rex",
+     "other": "se desplazan sobre sus patas traseras al igual que el T-Rex",
+     "reason": "'Two' is dropped. This is a minor point."
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "differences": [
+    {
+     "original": "1.5 kilometres per second (3000 miles per hour)",
+     "other": "1,5 kilómetros por segundo (30000 millas por hora)",
+     "reason": "The mile figure changed from 3000 to 30000."
+    },
+    {
+     "original": "the lunar probe also carried the image of the Indian national flag, painted on all sides",
+     "other": "la sonda lunar también fue protagonizada por la bandera nacional india, visible en todos los lados",
+     "reason": "The probe carried an image of the flag painted on it. The Spanish makes the flag itself the 'protagonist' and says it is 'visible', not 'painted'. This is a minor shift."
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "differences": [
+    {
+     "original": "ordered that no one fire until the regulars passed it",
+     "other": "ऑर्डर दिया था कि सैनिकों के निकल जाने तक कोई भी गोली नहीं चलाएगा",
+     "reason": "'The regulars' (the advancing British regular troops) becomes the generic 'soldiers', so it is unclear whose passing the stake is the signal."
+    },
+    {
+     "original": "placed a stake about 100 feet (30 m) in front of the fence",
+     "other": "बाड़ के आगे 100 फ़ीट (30 मीटर) तक एक खूंटा लगा रखा था",
+     "reason": "'About' is lost, and the wording can read as a stake spanning 100 feet rather than placed 100 feet ahead."
+    },
+    {
+     "original": "When low tide opened a gap along the Mystic River",
+     "other": "पानी के कम प्रवाह की वजह से ... मिस्टिक नदी पर एक खाई बन गई",
+     "reason": "Low tide is rendered as 'low water flow' and the gap (open ground) as a ditch or trench."
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "differences": [
+    {
+     "original": "allow them to develop a sense of identity",
+     "other": "انہیں اپنے تشخص کا احساس پیدا کرنے کا مجاز بناتی نہیں ہیں",
+     "reason": "A negation is added: the translation says subcultures do not enable them to develop a sense of identity, the opposite of the source."
+    },
+    {
+     "original": "speakers of both languages can usually understand each other",
+     "other": "ایک دوسرے کو اچھی طرح سمجھ سکتے ہیں",
+     "reason": "'Usually' is replaced by 'well', which changes the hedge into a claim about the degree of understanding."
+    },
+    {
+     "original": "as many as 800 million people",
+     "other": "تقریبا 800 ملین لوگ",
+     "reason": "'As many as' (an upper figure) becomes 'approximately'."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "differences": [
+    {
+     "original": "Internal poisoning may not be immediately apparent.",
+     "other": "El envenenamiento interno puede evidenciarse de inmediato.",
+     "reason": "The negation is lost: the translation says internal poisoning may be apparent immediately, the opposite of the source."
+    },
+    {
+     "original": "open container of medication or toxic household chemicals",
+     "other": "un frasco abierto de medicinas o de productos de limpieza químicos tóxicos",
+     "reason": "'Toxic household chemicals' is narrowed to toxic cleaning chemicals."
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "differences": [
+    {
+     "original": "(133 m/s; 300 mph)",
+     "other": "(313मी/सेकंड; 300mph)",
+     "reason": "The metric wind speed is wrong: 133 m/s became 313 m/s."
+    },
+    {
+     "original": "is currently in waist-high water",
+     "other": "वह वर्तमान में कमर से ऊपर पानी में है",
+     "reason": "'Waist-high' becomes 'above the waist', so the water is deeper than stated."
+    },
+    {
+     "original": "the nearby levee was overtopped",
+     "other": "पास का बाँध ज़्यादा बढ़ गया था",
+     "reason": "'Overtopped' (water went over) is rendered as the levee 'grew too much'/'rose excessively', which is unclear and inaccurate."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "differences": [
+    {
+     "original": "bison, elk, moose, bears",
+     "other": "żubry, łosie, niedźwiedzie",
+     "reason": "Elk and moose are merged into one animal (łosie, moose), so elk is omitted; 'żubry' also means European bison."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "differences": [
+    {
+     "original": "If you do not apply, you’ll be referred to the tribunal automatically in the second 6 months that you’re detained.",
+     "other": "",
+     "reason": "The sentence about automatic referral to the tribunal in the second 6 months is omitted, so 'referred again' in the next sentence has no earlier referral to follow and the reader loses the automatic first referral."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "differences": [
+    {
+     "original": "do not have a home but spend more days in Scotland than elsewhere",
+     "other": "do have a home, but spend more days in Scotland than anywhere else",
+     "reason": "The negation is reversed: the source covers people with no home, the rewrite covers people who do have one, which changes who pays."
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "differences": [
+    {
+     "original": "on the 6th October 1790",
+     "other": "6 अक्टूबर 1789",
+     "reason": "The year is changed from 1790 to 1789."
+    },
+    {
+     "original": "to hone your skills on an established travel blog website",
+     "other": "एक स्थापित यात्रा ब्लॉग वेबसाइट को अच्छी तरह से पढ़कर अपने कौशल में सुधार लाएँ",
+     "reason": "The advice is to practise on an established blog site; the translation says to improve skills by reading the site closely."
+    },
+    {
+     "original": "screaming and shouting threats against the King and Queen",
+     "other": "महाराजा और महारानी के ख़िलाफ़ चीखते-चिल्लाते लोगों की भीड़",
+     "reason": "'Threats' is dropped: the crowd is shouting against them, not threatening them."
+    },
+    {
+     "original": "carriage windows wide open",
+     "other": "अपनी गाड़ी की खिड़की खोलने के लिए",
+     "reason": "'Wide' is lost: the translation says only to open the windows."
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "differences": [
+    {
+     "original": "is believed to have been the result of hostile fire",
+     "other": "ويُعتقد أنه لم يكن نتيجةً لنيران عدائية",
+     "reason": "A negation is added: the translation says the crash is believed not to have been caused by hostile fire, the opposite of the source."
+    },
+    {
+     "original": "from the central gazebo",
+     "other": "من الشرفة المركزية",
+     "reason": "A gazebo/bandstand becomes a 'balcony' or terrace."
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "differences": [
+    {
+     "original": "frequent flyer points may be more generous under a different airline in the same alliance",
+     "other": "इसलिए, अक्सर यात्रा करने वाले यात्रियों की राय ज़्यादा सही होगी जो एक ही क्षेत्र में काम करने वाली अलग-अलग एयरलाइन से यात्रा करते हैं",
+     "reason": "The point about more generous points on another alliance airline is lost and replaced by an unrelated claim about frequent travellers' opinions being more correct."
+    },
+    {
+     "original": "No major damage or injuries have been reported in Tonga",
+     "other": "टोंगा में कोई बड़ी क्षति या चोट की सूचना मिली है",
+     "reason": "The negation is lost: the translation says major damage or injury was reported."
+    },
+    {
+     "original": "as are thunderstorms, tornadoes, waterspouts, and cyclones",
+     "other": "तूफान और बवंडर की तरह",
+     "reason": "Waterspouts and cyclones are omitted, and thunderstorms and tornadoes are turned into a comparison."
+    },
+    {
+     "original": "were closed all of Wednesday",
+     "other": "बुधवार को बंद कर दिए गए",
+     "reason": "'All of' is dropped, so the full-day closure is not stated."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "differences": [
+    {
+     "original": "the creation of the order",
+     "other": "जिसने आदेश दिए जाने की प्रेरणा दी थी",
+     "reason": "'Order' (the Templar religious order) is rendered as an 'order' in the sense of a command being given."
+    },
+    {
+     "original": "11th, 12th, and 13th centuries",
+     "other": "11वीं, 15वीं और 13वीं सदी",
+     "reason": "The 12th century became the 15th, which contradicts the stated range of 1000-1300."
+    },
+    {
+     "original": "followed by the Late Middle Ages",
+     "other": "उसके बाद आधुनिक मध्य युग आया",
+     "reason": "'Late Middle Ages' becomes 'modern Middle Ages'."
+    },
+    {
+     "original": "appears able to reduce Ebola mortality",
+     "other": "इबोला से मृत्यु दर में कमी हो सकती है",
+     "reason": "Minor loss of hedging; 'appears able' becomes 'may be reduced'/'can'."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "differences": [
+    {
+     "original": "",
+     "other": "La profesora Pamela Ferguson de la Universidad de Dundee señaló: «al parecer, los periodistas caminan sobre terreno peligroso cuando publican fotos u otra información de los sospechosos».",
+     "reason": "A whole sentence and quotation that is absent from the source was added."
+    },
+    {
+     "original": "Reading Rainbow's home station",
+     "other": "la estación más importante de Reading Rainbow",
+     "reason": "'Home station' becomes 'most important station', which is a different claim."
+    },
+    {
+     "original": "its run is shorter only than Sesame Street and Mister Rogers' Neighborhood",
+     "other": "su duración es más breve que la de Plaza Sésamo y el Vecindario del Señor Roger",
+     "reason": "The word 'only' is lost, so the point that it is the third-longest run is no longer clear."
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "differences": [
+    {
+     "original": "turns over 10 billion euros",
+     "other": "تدرّ أكثر من 10 مليار يورو",
+     "reason": "'More than' was added, so the figure is no longer the stated amount."
+    },
+    {
+     "original": "round out the top-ten positions",
+     "other": "خرج \"ستيوارت\" و\"دجوردون\" و\"كينسيث\" و\"هارفيك\" من المراكز العشرة الأولى",
+     "reason": "They are said to have left the top ten, the opposite of completing it; 'Gordon' is also garbled."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "differences": [
+    {
+     "original": "booked directly through the airline without first searching and comparing prices",
+     "other": "پہلے سرچ کرنے کے بعد قیمتوں کا موازنہ کیے بغیر بہت کم براہ راست ایر لائن سے بک کیا جاتا ہے",
+     "reason": "The wording is garbled and can be read as searching but not comparing prices, so the point that people rarely book directly without first comparing is unclear."
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "differences": [
+    {
+     "original": "In 1881",
+     "other": "W 1884 roku",
+     "reason": "The year was changed from 1881 to 1884."
+    },
+    {
+     "original": "using saved seed native to the ecoregion",
+     "other": "używający samozaopatrzenia siewnego z ekoregionu",
+     "reason": "'Saved seed' is garbled into 'sowing self-sufficiency', so the meaning is lost."
+    }
+   ]
+  },
+  {
+   "id": "t26",
+   "differences": [
+    {
+     "original": "Luckily nothing happened to me",
+     "other": "خوش قسمتی سے میرے ساتھ کچھ ہوا",
+     "reason": "The negation is missing: it says something happened to the speaker."
+    },
+    {
+     "original": "in stable condition",
+     "other": "اچھی حالت میں",
+     "reason": "'Stable' becomes 'good' condition."
+    },
+    {
+     "original": "had been to Nigeria",
+     "other": "نائجریا میں رہ چکے تھا",
+     "reason": "'Had been to' (visited) becomes 'had lived in'."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "differences": [
+    {
+     "original": "nearly 200 running tour organizations",
+     "other": "تقريباً 2000 منظمة سياحية",
+     "reason": "The number is 2000 instead of 200; 'running' is also dropped."
+    },
+    {
+     "original": "slightly more expensive",
+     "other": "لكنها أغلى",
+     "reason": "'Slightly' is omitted, which overstates the price gap."
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "differences": [
+    {
+     "original": "The amount of the fee is stated in section 10 of the RRO1 form.",
+     "other": "The amount of the fee is stated in section 16 of the RRO1 form.",
+     "reason": "The form section number was changed from 10 to 16."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "differences": [
+    {
+     "original": "(6 April to 5 April)",
+     "other": "(6 April to 5 August)",
+     "reason": "The end of the tax year is wrong."
+    },
+    {
+     "original": "up to either:",
+     "other": "up to the lower of:",
+     "reason": "A 'lower of' rule is added where the source only lists two limits."
+    }
+   ]
+  },
+  {
+   "id": "t30",
+   "differences": [
+    {
+     "original": "China's economic size has grown by 90 times",
+     "other": "gospodarka Chin urosła 74 razy",
+     "reason": "The growth factor was changed from 90 to 74."
+    },
+    {
+     "original": "on private property or in a town of any size",
+     "other": "na terenie prywatnym w mieście dowolnej wielkości",
+     "reason": "Two separate settings (private property, or a town) become one (private property in a town)."
+    }
+   ]
+  },
+  {
+   "id": "t31",
+   "differences": [
+    {
+     "original": "awarding of reconstruction contracts to perceived Washington insiders",
+     "other": "واشنگٹن میں بسنے والے ملازمین کو تعمیر نو کے ٹھیکے دینے",
+     "reason": "'Perceived insiders' becomes 'employees living in Washington'. The idea of connected insiders is lost."
+    },
+    {
+     "original": "achieve greater speeds and pull larger loads than on the slightly more rough roads of the day",
+     "other": "اس دور کی خراب سڑکوں پر تھوڑا زیادہ بوجھ کھینچ پاتے تھے",
+     "reason": "'Slightly' now qualifies the load ('slightly more load') instead of the roughness of the roads, and 'larger loads' is weakened."
+    },
+    {
+     "original": "a stip of iron on the top",
+     "other": "آئرن کی اسٹیپ",
+     "reason": "'Strip of iron' is rendered as a transliterated 'step', which changes the meaning."
+    },
+    {
+     "original": "the iron caused more wear on the wooden wheels of the wagons",
+     "other": "لکڑی کی گاڑیوں کے پہیوں میں زیادہ زیبائش کی جانے لگی",
+     "reason": "'More wear' becomes 'more ornamentation/decoration', which is a different meaning."
+    }
+   ]
+  },
+  {
+   "id": "t32",
+   "differences": [
+    {
+     "original": "We have arrested four persons",
+     "other": "پانچ لوگوں کو گرفتار",
+     "reason": "The number changes from four to five."
+    },
+    {
+     "original": "a wave goodbye involving the palm facing the waver (rather than the person being waved at) as a gesture to come back",
+     "other": "واپس آنے کے اشارے کے طور پر (بجائے اس پر کہ اس شخص کو الوداع کہا جائے) ہتهیلی کا سامنا کرنا شامل کرتے ہوئے کسی کو الوداع کرنے میں غلطی کر سکتا ہے",
+     "reason": "The Urdu is garbled. It does not say that the palm faces the waver, and it blurs who mistakes which gesture for which."
+    }
+   ]
+  },
+  {
+   "id": "t33",
+   "differences": []
+  },
+  {
+   "id": "t34",
+   "differences": [
+    {
+     "original": "While immigration check is usually absent or a formality",
+     "other": "ma kontroli imigracyjnej lub jest ona jedynie formalnością",
+     "reason": "The negation or 'brak' is missing ('ma' for 'nie ma'), so the text reads as if there is immigration control."
+    },
+    {
+     "original": "Martelly swore in a new Provisional Electoral Council (CEP) of nine members yesterday.",
+     "other": "Martelly przysięgał w dniu wczorajszym w nowej Tymczasowej Radzie Wyborczej",
+     "reason": "It now says Martelly took an oath in the council. In the original he swore the council in."
+    },
+    {
+     "original": "some due since 2011",
+     "other": "zablokowanych w niektórych przypadkach od 2011 roku",
+     "reason": "'Due since 2011' becomes 'blocked since 2011', which changes the reason."
+    },
+    {
+     "original": "widespread death, destruction and terrorization of millions upon millions",
+     "other": "szerzenie śmierci, zniszczenia i terroryzowanie milionów",
+     "reason": "'Widespread' and the emphasis on 'millions upon millions' are dropped."
+    }
+   ]
+  },
+  {
+   "id": "t35",
+   "differences": [
+    {
+     "original": "becomes available on 1 Jan",
+     "other": "9 جنوری سے مہیا ہوگی",
+     "reason": "The date changes from 1 January to 9 January."
+    },
+    {
+     "original": "\"prevent piracy\"",
+     "other": "\"رازداری روکنے\"",
+     "reason": "'Piracy' becomes 'privacy/secrecy', which is a different concept."
+    },
+    {
+     "original": "Permits are limited to protect the canyon",
+     "other": "اجازت نامے وادی کی حفاظت تک محدود ہیں",
+     "reason": "The purpose clause is garbled. It now says the permits are limited 'to the protection' of the canyon."
+    }
+   ]
+  },
+  {
+   "id": "t36",
+   "differences": [
+    {
+     "original": "people have carefully built terraces on the rugged, steep landscape",
+     "other": "ludzie pieczołowicie budowali domy na nierównej, stromej ziemi",
+     "reason": "'Terraces' becomes 'houses'."
+    },
+    {
+     "original": "the lack of visible corporate development",
+     "other": "brak widocznego rozwoju",
+     "reason": "'Corporate' is omitted, so the claim about the lack of development is broader."
+    },
+    {
+     "original": "to whom the story was related",
+     "other": "którego dotyczyła ta sprawa",
+     "reason": "'The story was told to Miller' becomes 'the matter concerned Miller'."
+    },
+    {
+     "original": "personal ads",
+     "other": "drobnymi ogłoszeniami",
+     "reason": "'Personal ads' becomes classified or small ads."
+    }
+   ]
+  },
+  {
+   "id": "t37",
+   "differences": [
+    {
+     "original": "two hydrogen atoms and one oxygen atom",
+     "other": "हाइड्रोजन के दो अणुओं से और ऑक्सीजन के एक अणु से",
+     "reason": "'Atoms' becomes 'molecules'. This is a scientific error."
+    },
+    {
+     "original": "A round/onward trip ticket is needed to prove the length of your stay.",
+     "other": "अपने रहने के दौरान आपको राउंड/ऑनवर्ड ट्रिप टिकिट दिखाने की ज़रूरत होती है",
+     "reason": "The ticket is said to be needed 'during your stay', and the purpose of proving the length of stay is lost."
+    }
+   ]
+  },
+  {
+   "id": "t38",
+   "differences": [
+    {
+     "original": "capable of holding 104,500 barrels",
+     "other": "mieszczących 140 500 baryłek",
+     "reason": "The number changes from 104,500 to 140,500."
+    },
+    {
+     "original": "the period at the end of this sentence",
+     "other": "kropka na końcu tego zadania",
+     "reason": "'Sentence' (zdanie) becomes 'task' (zadanie)."
+    }
+   ]
+  },
+  {
+   "id": "t39",
+   "differences": [
+    {
+     "original": "If you've been told you must attend mediation",
+     "other": "If you were told you may attend mediation",
+     "reason": "An obligation ('must') becomes a permission ('may'), which weakens the condition for sanctions."
+    }
+   ]
+  },
+  {
+   "id": "t40",
+   "differences": []
+  },
+  {
+   "id": "t41",
+   "differences": [
+    {
+     "original": "is the best preparation for the running season",
+     "other": "La forma de prepararse para la temporada de carreras es la combinación de",
+     "reason": "The claim that this combination is the 'best' preparation is reduced to a statement of 'the way' to prepare, so the evaluative 'best' is lost."
+    }
+   ]
+  },
+  {
+   "id": "t42",
+   "differences": [
+    {
+     "original": "",
+     "other": "پِٹ مین کے مُطابق، پیک آئس کی مقدار اور موٹائی پچھلے 15 سالوں میں اب تک مہر کنندگان کے لیے سب سے بدترین رہی ہے۔",
+     "reason": "The translation adds a sentence, unrelated to travel booking, saying that according to Pittman the pack ice has been the worst in 15 years for seals. The source has nothing like it."
+    }
+   ]
+  },
+  {
+   "id": "t43",
+   "differories": [],
+   "differences": [
+    {
+     "original": "Stardust will set a new all-time record for being the fastest spacecraft to return to Earth, breaking the previous record set in May of 1969 during the return of the Apollo X command module.",
+     "other": "",
+     "reason": "The Arabic omits the sentence about the record for the fastest spacecraft to return to Earth and the May 1969 Apollo X record it broke. Only the Duxbury quotation that followed it is kept."
+    }
+   ]
+  },
+  {
+   "id": "t44",
+   "differences": [
+    {
+     "original": "you'll get a decision within 2 working days",
+     "other": "you may get a decision within 2 working days",
+     "reason": "A definite promise of a decision within 2 working days becomes only a possibility."
+    }
+   ]
+  },
+  {
+   "id": "t45",
+   "differences": [
+    {
+     "original": "it takes energy to put together a nucleus with many protons and neutrons",
+     "other": "تجمع الطاقة لتكوِّن نواة مليئة بالبروتونات والنيوترونات",
+     "reason": "The source says that energy is required to assemble a nucleus. The Arabic says the bomb gathers energy to form a nucleus, which reverses the direction of the energy."
+    }
+   ]
+  },
+  {
+   "id": "t46",
+   "differences": [
+    {
+     "original": "Comets may possibly have been a source of water delivery to the earth along with organic matter that can form proteins and support life.",
+     "other": "धूमकेतु अंग के साथ संभवतः पृथ्वी पर जल वितरण का स्रोत हो सकता नहीं है|”",
+     "reason": "The Hindi is garbled and ends in a negation ('cannot be'), which contradicts the source. It also drops the organic matter that can form proteins and support life."
+    }
+   ]
+  },
+  {
+   "id": "t47",
+   "differences": [
+    {
+     "original": "For over a thousand years the Christian religion had bound European states together",
+     "other": "हज़ारों सालों से ईसाई धर्म ने यूरोपीय देशों को एक साथ बांधे रखा है",
+     "reason": "'Over a thousand years' becomes 'thousands of years', which is a different duration. The tense also shifts to the present perfect, as if the binding continues."
+    },
+    {
+     "original": "The central authority of the church had been in Rome for over a thousand years and this concentration of power and money led many to question whether this tenet was being met.",
+     "other": "",
+     "reason": "The Hindi omits the sentence about the church's central authority in Rome and the questioning of whether the tenet was being met."
+    }
+   ]
+  },
+  {
+   "id": "t48",
+   "differences": [
+    {
+     "original": "Dr. Malar Balasubramanian, 29",
+     "other": "La doctora Malar Balasubramanian, de 28 años",
+     "reason": "The age is changed from 29 to 28."
+    },
+    {
+     "original": "The 25 Dunlap broadsides still known to exist",
+     "other": "Las 25 fotografías de Dunlap, que se sabe que aún existen",
+     "reason": "'Broadsides', meaning printed sheets, becomes 'fotografías' (photographs), which is wrong. It also no longer matches 'Copias Dunlap' earlier in the text."
+    }
+   ]
+  },
+  {
+   "id": "t49",
+   "differences": [
+    {
+     "original": "45 of the 117 total skiers in the Giant Slalom failed to rank in the race",
+     "other": "فشل 26 من إجمالي 117 متزلّجة في سباق التعرّج العملاق في الحصول على ترتيب في السباق",
+     "reason": "The number who failed to rank is changed from 45 to 26."
+    },
+    {
+     "original": "in the women's sitting group",
+     "other": "ضمن فريق المعوقين",
+     "reason": "The 'women's sitting group' (a sitting-class category) becomes a 'team of the disabled'. This loses the category and the 'women's' qualifier."
+    }
+   ]
+  },
+  {
+   "id": "t50",
+   "differences": []
+  },
+  {
+   "id": "t51",
+   "differences": []
+  },
+  {
+   "id": "t52",
+   "differences": [
+    {
+     "original": "just after an early pit stop for Fernando Alonso, bringing out the safety car",
+     "other": "بعد توقف فيرناندو ألونسو المبكر بسبب حفرة بينما كان يُحضر سيارة الأمان",
+     "reason": "The crash is said to have brought out the safety car. The Arabic says the pit stop was 'because of a hole' while Alonso 'was bringing' the safety car, which reverses the cause and sequence."
+    },
+    {
+     "original": "As the cars ahead of Alonso went in for fuel under the safety car",
+     "other": "علقت السيارات المتقدمة على ألونسو وراء سيارة الأمان خلال تزودها بالوقود",
+     "reason": "The Arabic says the cars were 'stuck' behind the safety car while refuelling. The English says they went in to refuel under the safety car."
+    }
+   ]
+  },
+  {
+   "id": "t53",
+   "differences": [
+    {
+     "original": "You (or your letting agent) must put your tenants’ deposit in the scheme within 30 days of getting it.",
+     "other": "You (or your letting agent) should put your tenants' deposit in the scheme within 30 days of getting it.",
+     "reason": "A legal obligation ('must') becomes a recommendation ('should')."
+    }
+   ]
+  },
+  {
+   "id": "t54",
+   "differences": [
+    {
+     "original": "wildlife sanctuary",
+     "other": "templo de la vida silvestre",
+     "reason": "'Templo' means a temple, not a sanctuary or reserve, so the meaning is wrong."
+    },
+    {
+     "original": "some of the last remaining stands of the mighty jungles",
+     "other": "algunos de los últimos árboles que quedan de las junglas imponentes",
+     "reason": "'Stands' of forest become 'trees', which changes what remains."
+    }
+   ]
+  },
+  {
+   "id": "t55",
+   "differences": [
+    {
+     "original": "The top of the tower was special sanctuary for the god.",
+     "other": "",
+     "reason": "This sentence is missing from the Urdu."
+    },
+    {
+     "original": "Pretty unique just like her. Strong woman.",
+     "other": "",
+     "reason": "These two sentences of Dreamer's quote are missing from the Urdu."
+    },
+    {
+     "original": "",
+     "other": "((نعوذ باللہ))",
+     "reason": "The Urdu adds a religious exclamation ('God forbid') that is not in the source."
+    },
+    {
+     "original": "Luna was as freaky as me",
+     "other": "لونا میری طرح شوقین تھی",
+     "reason": "'Freaky' is rendered as 'enthusiastic' or 'passionate', which changes the sense."
+    }
+   ]
+  },
+  {
+   "id": "t56",
+   "differences": [
+    {
+     "original": "the meteorite shower last June",
+     "other": "وابل الشهب الذي حدث في يوليو الماضي",
+     "reason": "The month changes from June to July."
+    }
+   ]
+  },
+  {
+   "id": "t57",
+   "differences": [
+    {
+     "original": "With two years of the end of the war, the former allies were now enemies",
+     "other": "लड़ाई के आख़िरी दो सालों में, पहले के साथी अब दुश्मन बन गए थे",
+     "reason": "The English says within two years after the war ended. The Hindi says during the last two years of the war, which is a different time."
+    },
+    {
+     "original": "",
+     "other": "कुछ वर्षा के समय आंधी आई और बार-बार बिजली गिरी ।",
+     "reason": "The Hindi adds a sentence about a storm and lightning that is not in the source."
+    }
+   ]
+  },
+  {
+   "id": "t58",
+   "differences": [
+    {
+     "original": "circumventing both political censorship",
+     "other": "राजनीतिक नियंत्रण",
+     "reason": "'Censorship' becomes 'control', which is broader and less specific."
+    },
+    {
+     "original": "Most modern research telescopes are enormous facilities in remote areas with favorable atmospheric conditions.",
+     "other": "अधिकांश आधुनिक अनुसंधान दूरबीनों में अनुकूल वायुमंडलीय परिस्थितियों के साथ दूरदराज के क्षेत्रों में काम करने के लिए बहुत सुविधाएँ हैं.",
+     "reason": "The Hindi says the telescopes have many facilities for working in remote areas. It loses the point that they are enormous facilities located in remote areas."
+    }
+   ]
+  },
+  {
+   "id": "t59",
+   "differences": [
+    {
+     "original": "along the Strand",
+     "other": "ساحل سے ہوتا ہوا",
+     "reason": "'The Strand' is a London street, but the Urdu renders it as 'the coast' or 'shore'."
+    }
+   ]
+  },
+  {
+   "id": "t60",
+   "differences": [
+    {
+     "original": "There's a tiny cave near the top that must be passed through",
+     "other": "una cueva pequeña por la que no hay que pasar",
+     "reason": "The negation reverses the meaning. You must pass through the cave, but the Spanish says you do not have to."
+    }
+   ]
+  }
+ ]
+}

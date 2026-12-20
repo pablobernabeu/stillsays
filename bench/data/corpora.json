@@ -1,0 +1,335 @@
+{
+  "NTREX-128": {
+    "licence": "CC BY-SA 4.0",
+    "home": "https://github.com/MicrosoftTranslator/NTREX",
+    "base": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d",
+    "documents": {
+      "path": "DOCUMENT_IDS.tsv",
+      "bytes": 30754,
+      "sha256": "88a8b0ff1eae47e83f60dcde01075b8c87d75ced59ca09e0af1eb539958e05d5"
+    },
+    "english": {
+      "path": "NTREX-128/newstest2019-src.eng.txt",
+      "bytes": 251739,
+      "sha256": "389e8f5796c66db4f646dfad33e1ec622d74767af5ef112b42a1f2cd814df3cc"
+    },
+    "translations": {
+      "es": {
+        "path": "NTREX-128/newstest2019-ref.spa.txt",
+        "bytes": 299360,
+        "sha256": "1f3f0d2df95dbe000e46af9b281e5df84c5191c65f7d366cc41476fb336e5d0f"
+      },
+      "fr": {
+        "path": "NTREX-128/newstest2019-ref.fra.txt",
+        "bytes": 314688,
+        "sha256": "1dd80d337f6a75c6ed579a95f09ca9b85d87d6e488d0a428c5f89cca99553136"
+      },
+      "pl": {
+        "path": "NTREX-128/newstest2019-ref.pol.txt",
+        "bytes": 302480,
+        "sha256": "95fb2e4b00a41847015eebda8821d52eadb60479507e179e575e3c706e353b77"
+      },
+      "ar": {
+        "path": "NTREX-128/newstest2019-ref.arb.txt",
+        "bytes": 423901,
+        "sha256": "d271c8645933421f760eba8ed8cc1ceaaa052f917d9c2839b8abb27e0ded71e6"
+      },
+      "hi": {
+        "path": "NTREX-128/newstest2019-ref.hin.txt",
+        "bytes": 674699,
+        "sha256": "10d612b3960dc1f90d297aff7e3c6d39e6eb7221b912cef0c053d9f510e41bbc"
+      },
+      "ur": {
+        "path": "NTREX-128/newstest2019-ref.urd.txt",
+        "bytes": 445211,
+        "sha256": "e069058861f5f285c159dbdcf9c40a75fcf897ab4191ca3fadbdd815048f5abe"
+      },
+      "bn": {
+        "path": "NTREX-128/newstest2019-ref.ben.txt",
+        "bytes": 656343,
+        "sha256": "7fae73a2d1d24fdcb47f68a0691253cda05fa55c5ca944bc3cdf8eb2945825f1"
+      },
+      "ro": {
+        "path": "NTREX-128/newstest2019-ref.ron.txt",
+        "bytes": 314018,
+        "sha256": "ad8f396735ffe78f7cbfce1df7782fe587c395ed30b1eee92a16109d62d4648c"
+      },
+      "uk": {
+        "path": "NTREX-128/newstest2019-ref.ukr.txt",
+        "bytes": 481755,
+        "sha256": "310112858e242ee930f53b2c00092b513dc7b4d2327ae6bb19e411a03c044db9"
+      },
+      "pt": {
+        "path": "NTREX-128/newstest2019-ref.por.txt",
+        "bytes": 288192,
+        "sha256": "ad2b8c2d91be6a17f9c0df0dd25e358b8de6168212b4bbc9718ea41c4df9ecd8"
+      },
+      "it": {
+        "path": "NTREX-128/newstest2019-ref.ita.txt",
+        "bytes": 297684,
+        "sha256": "e568982e6249a11a7ada13d5b00fe65ca722479e0399a7a761a905f340dd04d2"
+      },
+      "tr": {
+        "path": "NTREX-128/newstest2019-ref.tur.txt",
+        "bytes": 293653,
+        "sha256": "bd0c3978cb7d283ee5f8834d90a32fe2ffd0c71e4b133c677cff259d07a70ea9"
+      },
+      "fa": {
+        "path": "NTREX-128/newstest2019-ref.fas.txt",
+        "bytes": 435695,
+        "sha256": "17bca2217c74accf95fbdc47b7743402a05abc0d892ae6053477c7aec4a767c1"
+      },
+      "gu": {
+        "path": "NTREX-128/newstest2019-ref.guj.txt",
+        "bytes": 647954,
+        "sha256": "fbe9554a4e71ca9a4367bdd1bba3b5bd3067653ca39ce8492dca3d8f865878e5"
+      },
+      "ta": {
+        "path": "NTREX-128/newstest2019-ref.tam.txt",
+        "bytes": 851931,
+        "sha256": "dbc64d8191738c0bad1b6ee0e4357edfa18a02dedd15cb523ae4c9205dce55eb"
+      },
+      "bg": {
+        "path": "NTREX-128/newstest2019-ref.bul.txt",
+        "bytes": 492965,
+        "sha256": "9497942b166d7d98ad589b16ae9f8af26c093fcd100bcd59331a66f5dbf1b67a"
+      },
+      "lt": {
+        "path": "NTREX-128/newstest2019-ref.lit.txt",
+        "bytes": 284724,
+        "sha256": "2df8551ec5accadddd86c51e371f82339cbd93c46129c23c838b65c60fd62c20"
+      },
+      "hu": {
+        "path": "NTREX-128/newstest2019-ref.hun.txt",
+        "bytes": 310332,
+        "sha256": "c27a8a3689048c97505686eccd25a9a24391a5cba23418b43578637fd4e51e90"
+      },
+      "ru": {
+        "path": "NTREX-128/newstest2019-ref.rus.txt",
+        "bytes": 505414,
+        "sha256": "a7e3601298b0368659a5c006c52809cf6792e02eb94bde9b9693333278d85732"
+      },
+      "vi": {
+        "path": "NTREX-128/newstest2019-ref.vie.txt",
+        "bytes": 359879,
+        "sha256": "dd5d16cf246da57f5ccb7490ae13b8df428e7cb53e17fa04552406d657abfe3c"
+      },
+      "sq": {
+        "path": "NTREX-128/newstest2019-ref.sqi.txt",
+        "bytes": 310123,
+        "sha256": "f2db2832e602fbce679e07672eeb6593c724a22cde723a4443d42d13e2c9c698"
+      },
+      "zh": {
+        "path": "NTREX-128/newstest2019-ref.zho-CN.txt",
+        "bytes": 241603,
+        "sha256": "8bcd6f0868d33f26c8da12f55a82f66088a7b60a5f7b0b1a99dcec51daa8054a"
+      },
+      "so": {
+        "path": "NTREX-128/newstest2019-ref.som.txt",
+        "bytes": 296643,
+        "sha256": "2d13c10e31abc537f66c92d5c5f6fac17348d30d3fe119dc7c11bd6d6ce63240"
+      },
+      "pa": {
+        "path": "NTREX-128/newstest2019-ref.pan.txt",
+        "bytes": 643596,
+        "sha256": "4f715182531a39b0e2aefacd4a71fa11659c71a9cdb2be32e0aa8d7181330d16"
+      },
+      "ps": {
+        "path": "NTREX-128/newstest2019-ref.pus.txt",
+        "bytes": 433453,
+        "sha256": "3b1261e17e59c2bd922d46a8c75a5a281e13ee32af483fecb0e6d29a2306fe83"
+      },
+      "ckb": {
+        "path": "NTREX-128/newstest2019-ref.ckb-Arab.txt",
+        "bytes": 467925,
+        "sha256": "3ffc1c7b7a13557ce43542e6d60383556b16e097dc07a7fa1acbd0197c44c3d7"
+      },
+      "ti": {
+        "path": "NTREX-128/newstest2019-ref.tir.txt",
+        "bytes": 422182,
+        "sha256": "3babe69f9e1081db0a1fdb3d9334bcf62d9a8bb586b387f263a44d7c3ac26a7f"
+      }
+    }
+  },
+  "TICO-19": {
+    "licence": "CC0 1.0",
+    "home": "https://tico-19.github.io/",
+    "address": "https://tico-19.github.io/data/tico19-testset.zip",
+    "bytes": 15168404,
+    "sha256": "0e82fc7ceaa877606c8934f32ead185716c9d2c54b3818f2a7ae655f5e7a08d8"
+  },
+  "FLORES-200": {
+    "licence": "CC BY-SA 4.0",
+    "home": "https://github.com/facebookresearch/flores",
+    "address": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "bytes": 25585843,
+    "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6"
+  },
+  "WMT24++": {
+    "licence": "Apache-2.0",
+    "home": "https://huggingface.co/datasets/google/wmt24pp",
+    "revision": "fd7405c06494bc66a57b25f55d217a72f96e60dc",
+    "base": "https://huggingface.co/datasets/google/wmt24pp/resolve/fd7405c06494bc66a57b25f55d217a72f96e60dc",
+    "reference": "target, the post-edited reference that the dataset card recommends; segments with is_bad_source and the canary row are left out",
+    "files": {
+      "es": {
+        "path": "en-es_MX.jsonl",
+        "bytes": 837846,
+        "sha256": "e88f65699e094b8bf865deb3424aa8d4ef17a6cadf687e2d5af78ab70d98c2ee"
+      },
+      "fr": {
+        "path": "en-fr_FR.jsonl",
+        "bytes": 872013,
+        "sha256": "af9722b702087c0d3dfbd51bf6fd61b5bb89bce5bfc981615c68260253d1e676"
+      },
+      "pl": {
+        "path": "en-pl_PL.jsonl",
+        "bytes": 934176,
+        "sha256": "ad7c214d3e6842740f3e7a1cf99ddf1762b8ab55cc42c4092404dbc14cd50add"
+      },
+      "ar": {
+        "path": "en-ar_SA.jsonl",
+        "bytes": 1925158,
+        "sha256": "bc00ed46a6f76d5ee65fd0a807b045204a28254c748bedc91f16bfba6bf3c924"
+      },
+      "hi": {
+        "path": "en-hi_IN.jsonl",
+        "bytes": 2219711,
+        "sha256": "47c624def1f338dd04d9c2ea54ca124d082f9a39c628f17c9f44819265ad5579"
+      },
+      "ur": {
+        "path": "en-ur_PK.jsonl",
+        "bytes": 2212859,
+        "sha256": "6f041b6d060105379962a80e56f4f5448233d6594f9a520b34b211713efe118c"
+      }
+    }
+  },
+  "WMT24 MQM": {
+    "licence": "Apache-2.0",
+    "home": "https://github.com/google/wmt-mqm-human-evaluation",
+    "revision": "1962e5a3a1c7d97e0d2428fc122a74d0867381b4",
+    "base": "https://raw.githubusercontent.com/google/wmt-mqm-human-evaluation/1962e5a3a1c7d97e0d2428fc122a74d0867381b4",
+    "reference": "MQM annotations of WMT24, English to Spanish (Mexico), by professional annotators engaged by Unbabel; every segment read by one annotator",
+    "files": {
+      "es": {
+        "path": "generalMT2024/mqm_generalMT2024_enes.tsv",
+        "bytes": 7060126,
+        "sha256": "9e29aa0af6f8367ab615d6ad363145ad66a036d09decd301ec2a27827f3fa9d3"
+      }
+    }
+  },
+  "Bio-MQM": {
+    "licence": "Apache-2.0",
+    "home": "https://github.com/amazon-science/bio-mqm-dataset",
+    "revision": "b35bd758f378e578df1781d2ede5fdb099527696",
+    "base": "https://raw.githubusercontent.com/amazon-science/bio-mqm-dataset/b35bd758f378e578df1781d2ede5fdb099527696",
+    "reference": "MQM annotations of WMT21 biomedical abstracts by expert linguists (Zouhar et al., 2024), round two of the main phase, English to Spanish, French, Italian and Portuguese; reference_r1.json, an earlier version of reference.json, is not fetched",
+    "files": {
+      "en2es/TMT_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/TMT_run1.json",
+        "bytes": 852179,
+        "sha256": "3e081966f712a76b26906acb03ce414a76b2c327fb73822267ea49864c5b9103"
+      },
+      "en2es/Transperfect_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/Transperfect_run1.json",
+        "bytes": 597175,
+        "sha256": "ee13720b3760f8f9bfb7744405ef3559dab739e73c90842e20883a7161e91ce5"
+      },
+      "en2es/Transperfect_run2.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/Transperfect_run2.json",
+        "bytes": 615306,
+        "sha256": "a05eb62f02418d31217049f8402952b7d0b63420b1a3f73f72eeeac9c71155ca"
+      },
+      "en2es/Transperfect_run3.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/Transperfect_run3.json",
+        "bytes": 653426,
+        "sha256": "a106028a5c740a38ebd4f8e842e2d7964674d157c59715b82ed6a87fcc2b9ab1"
+      },
+      "en2es/mtcarousel.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/mtcarousel.json",
+        "bytes": 607700,
+        "sha256": "4bd7e323ff93b88a858fd76e8168c8babb8717314236cc4c43867ac8afd315e3"
+      },
+      "en2es/reference.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/reference.json",
+        "bytes": 568192,
+        "sha256": "900c4f2ab7e61e2e30e102e921b9ca1a8f916e49186baef048a6e268c89215be"
+      },
+      "en2es/talp_upc_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/talp_upc_run1.json",
+        "bytes": 683028,
+        "sha256": "3c6be50a26028a0e36bd3a89a5255c64f4265df161f3af9314f39120e5f72892"
+      },
+      "en2es/talp_upc_run2.json": {
+        "path": "data/v2/target/main_phase/round_two/en2es/talp_upc_run2.json",
+        "bytes": 676718,
+        "sha256": "ca0f656bc86b4b174674a3d28ff9f8e2afe174d5e103d24f34718d199e80b614"
+      },
+      "en2fr/Huawei_AGI_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/Huawei_AGI_run1.json",
+        "bytes": 475138,
+        "sha256": "be0c7fa9200f99d56bf58ed18ba6902af463efa3aef47ee5f150955aaec49aaa"
+      },
+      "en2fr/Huawei_AGI_run2.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/Huawei_AGI_run2.json",
+        "bytes": 471925,
+        "sha256": "4ddfc9f4b61d42289abf1398d07721359930633175f92fbb98f5ba4b86584839"
+      },
+      "en2fr/Huawei_AGI_run3.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/Huawei_AGI_run3.json",
+        "bytes": 476540,
+        "sha256": "78920ae654f5ad06595c1fd2cbdd3937157c6329c269bf60d7bfe750d6203e5d"
+      },
+      "en2fr/LISN_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/LISN_run1.json",
+        "bytes": 421766,
+        "sha256": "64cbf2cc8be41c777b2500cdb61b56b9ade9d82ca3b61812722482c5b324b196"
+      },
+      "en2fr/LISN_run2.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/LISN_run2.json",
+        "bytes": 455894,
+        "sha256": "a3eeedcbec5d37a40339077fe93b7f131cc68ff24aff68943d5b5156c7d9d185"
+      },
+      "en2fr/LISN_run3.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/LISN_run3.json",
+        "bytes": 453904,
+        "sha256": "c4b00365f4bb0a46a40aae0d02952be973a224e976c132c501022daf5e358477"
+      },
+      "en2fr/TMT_run1.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/TMT_run1.json",
+        "bytes": 421817,
+        "sha256": "1f0b5d77acef742c1f1706decd7ef82261674a4566cac2c1cbace238721c917a"
+      },
+      "en2fr/mtcarousel.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/mtcarousel.json",
+        "bytes": 395111,
+        "sha256": "1a1aa144993429d6cb6ad701c854245af764b9f0a2953aee6756ee209ab210e3"
+      },
+      "en2fr/reference.json": {
+        "path": "data/v2/target/main_phase/round_two/en2fr/reference.json",
+        "bytes": 376796,
+        "sha256": "6ba09e6ec35f5f16bfaa2c6da7c272509bba58264cdf105bf30a6cdc7c0054df"
+      },
+      "en2it/mtcarousel.json": {
+        "path": "data/v2/target/main_phase/round_two/en2it/mtcarousel.json",
+        "bytes": 551078,
+        "sha256": "a225ffe4e8e01fad29879899af791b43a58b75722d0b3ad129d6a675c3e7bc40"
+      },
+      "en2it/reference.json": {
+        "path": "data/v2/target/main_phase/round_two/en2it/reference.json",
+        "bytes": 491590,
+        "sha256": "9ea4a9de9534b3fcf0101a251093ae9c3b67324ce4fdc62828e1a69ee713a43c"
+      },
+      "en2pt/mtcarousel.json": {
+        "path": "data/v2/target/main_phase/round_two/en2pt/mtcarousel.json",
+        "bytes": 397923,
+        "sha256": "a3e4fdaced3687f5aeea6f200dc021c3bb4f5c4bf8de24af63e435bf4bc09778"
+      },
+      "en2pt/reference.json": {
+        "path": "data/v2/target/main_phase/round_two/en2pt/reference.json",
+        "bytes": 400123,
+        "sha256": "e9478af2531113045f300237781fb52261481287772a9f1b754d1464d2186882"
+      }
+    }
+  }
+}

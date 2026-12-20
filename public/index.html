@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StillSays: does it still say the same thing?</title>
+    <meta name="description" content="Compare a document with its translation, or with a simpler version of it, and look for numbers, dates, links and negatives that do not match. It runs in your browser and uploads nothing.">
+    <link rel="canonical" href="https://pablobernabeu.github.io/stillsays/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StillSays">
+    <meta property="og:title" content="StillSays: does it still say the same thing?">
+    <meta property="og:description" content="Compare a document with its translation, or with a simpler version of it, and look for numbers, dates, links and negatives that do not match. It runs in your browser and uploads nothing.">
+    <meta property="og:url" content="https://pablobernabeu.github.io/stillsays/">
+    <meta property="og:image" content="https://pablobernabeu.github.io/stillsays/social.png">
+    <meta property="og:image:alt" content="An English sentence above its Spanish translation. Threads join the time and the date, and the thread from the word ‘not’ is broken.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1b29" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/tool.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="theme.js"></script>
+    <script type="module" src="main.js"></script>
+  </head>
+  <body data-page="check">
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-head">
+      <a class="wordmark" href="./">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+          <path class="mark-held" d="M3 9.5h10c5 0 5 2.4 4.3 5"/>
+          <path class="mark-lost" d="M29 22.5H19c-5 0-5-2.4-4.3-5"/>
+        </svg>
+        <span>StillSays</span>
+      </a>
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="./" aria-current="page">Check</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" hidden></button>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="sheet-place"></div>
+      <section class="opening" aria-labelledby="strapline">
+        <div class="opening-words">
+          <h1 id="strapline">Does it still say the same thing?</h1>
+          <p>Put a document beside its translation, or beside a simpler version of it. StillSays looks for numbers, dates, links and negatives that do not match, so that you know what to ask. Nothing is uploaded.</p>
+        </div>
+        <figure class="opening-example">
+          <div class="opening-line" data-side="original">
+            <p class="opening-label">English</p>
+            <p class="opening-text" lang="en">Do <mark class="fact fact-lost" data-fact="not">not</mark> arrive before <mark class="fact fact-joined" data-fact="time">9.30am</mark> on <mark class="fact fact-joined" data-fact="date">14&nbsp;May</mark>.</p>
+          </div>
+          <div class="opening-line" data-side="other">
+            <p class="opening-label">Spanish</p>
+            <p class="opening-text" lang="es">Llegue antes de las <mark class="fact fact-joined" data-fact="time">9:30</mark> del <mark class="fact fact-joined" data-fact="date">14&nbsp;de&nbsp;mayo</mark>.</p>
+          </div>
+          <figcaption>The time and the date match. The ‘not’ is lost, so the Spanish tells people to arrive early.</figcaption>
+        </figure>
+      </section>
+
+      <section class="tool" aria-labelledby="tool-heading">
+        <h2 id="tool-heading" class="visually-hidden">Compare two versions</h2>
+        <div class="tool-place">
+          <noscript><p class="notice">The comparison runs in your browser, so this page needs JavaScript. No part of your text is sent anywhere.</p></noscript>
+        </div>
+      </section>
+
+      <section class="looks-for" aria-labelledby="looks-for-heading">
+        <h2 id="looks-for-heading">What it looks for</h2>
+        <dl>
+          <div>
+            <dt>Numbers, dates and times</dt>
+            <dd>‘28 days’ that became ‘<span lang="es">18 días</span>’, a Wednesday that became a Tuesday, or ‘at least 5’ that became ‘up to 5’. It reads the digits and month names of many languages, so <span class="together">‘<bdi lang="ur">۱۶ جولائی</bdi>’</span> counts as 16 July, and ‘9.30am’ as ‘9:30’.</dd>
+          </div>
+          <div>
+            <dt>Links, addresses and telephone numbers</dt>
+            <dd>One wrong character is enough to send somebody to the wrong place.</dd>
+          </div>
+          <div>
+            <dt>Negatives</dt>
+            <dd>‘You do not have to pay’ that became ‘you have to pay’.</dd>
+          </div>
+          <div>
+            <dt>Words of obligation, in rewrites</dt>
+            <dd>‘Must’ that became ‘should’ when a text was made simpler.</dd>
+          </div>
+          <div>
+            <dt>Missing passages</dt>
+            <dd>A paragraph that has no counterpart on the other side, or a version that stops early. Single sentences are compared in rewrites, and in translations after the optional step that turns them back into English.</dd>
+          </div>
+        </dl>
+        <div class="looks-for-limits">
+          <h2>What it leaves to people</h2>
+          <p>It does not judge whether a translation is right. It looks only at figures, dates, links, negatives and missing passages, so it says nothing about names, tone, fluency or a badly chosen word. Professional annotators had marked the errors in a set of test translations, most of them made by machine. Of the serious errors there that involved a figure, a date, a negative or something left out, it pointed to only about 1 in 4. The <a href="evidence.html">evidence page</a> gives the figures for each language.</p>
+          <p>Where a mistake could harm somebody, as in health information for patients, consent forms, medicines, legal notices, safety instructions and emergencies, have the translation checked by a qualified translator who did not make it, whatever this page shows.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <p>Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Free to use, with open code under the MIT licence.</p>
+      <p><a href="https://github.com/pablobernabeu/stillsays">Code</a> <a href="https://github.com/pablobernabeu/stillsays/issues">Report a problem</a> <a href="about.html#privacy">Privacy</a> <a href="about.html#accessibility">Accessibility</a></p>
+    </footer>
+  </body>
+</html>
