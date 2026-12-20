@@ -6,6 +6,10 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Changed
+
+- The README, `docs/EVIDENCE.md` and the evidence page say that the 5 findings on published leaflets that anybody can check by their digits were reported to GOV.UK on 20 December 2026.
+
 ## [0.1.0] - 2026-12-20
 
 The first public release of the site. It carries version 0.2.0 of the checks.
