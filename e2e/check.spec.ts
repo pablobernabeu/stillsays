@@ -207,12 +207,13 @@ test('nothing about the texts is stored', async ({ page }) => {
     session: { ...sessionStorage },
     databases: await indexedDB.databases(),
     cookies: document.cookie,
-    kept: (await Promise.all((await caches.keys()).map(async (name) => (await caches.open(name)).keys()))).flat().length,
+    caches: await caches.keys(),
     history: history.state as unknown,
     address: location.hash + location.search,
   }));
+  // The theme was chosen, so it is kept, but only until the tab is closed.
   expect(stored).toEqual({
-    local: { 'stillsays-theme': 'dark' }, session: {}, databases: [], cookies: '', kept: 0, history: { sheet: true }, address: '',
+    local: {}, session: { 'stillsays-theme': 'dark' }, databases: [], cookies: '', caches: [], history: { sheet: true }, address: '',
   });
 });
 

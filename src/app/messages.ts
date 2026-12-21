@@ -970,3 +970,17 @@ export const tableCopyFailed = (): string => 'The browser did not allow copying.
 export const themeButton = (dark: boolean): string => (dark ? 'Light theme' : 'Dark theme');
 export const newVersion = (): string => 'A newer version of this page is ready. Reloading clears the texts that you entered.';
 export const reloadNow = (): string => 'Reload now';
+
+// The copy for use without a connection, on the About page --------------------------------
+
+export const keepCopyButton = (): string => 'Keep a copy on this computer';
+export const removeCopyButton = (): string => 'Remove the copy';
+export const copyNone = (): string => 'No copy of the site is kept in this browser.';
+export const copyKeeping = (): string => 'Keeping a copy…';
+export const copyKept = (): string => 'A copy of the site is kept in this browser, so its pages open without a connection.';
+export const copyNotKept = (): string => 'The copy could not be kept. Check the internet connection and try again.';
+export const copyRemoving = (): string => 'Removing the copy…';
+export const copyRemoved = (): string => 'The copy was removed, so the pages need a connection again.';
+export const copyNotRemoved = (): string =>
+  'The copy could not be removed. Clearing the data of this site in the settings of the browser removes it as well.';
+export const copyUnavailable = (): string => 'This browser cannot keep a copy of the site, so the pages need a connection.';

@@ -19,6 +19,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       test(`axe finds nothing on ${name}`, async ({ page }) => {
         await page.goto(`./${name}`);
         await page.waitForLoadState('networkidle');
+        // The buttons that keep a copy of the site appear once the page knows whether there is one.
+        if (name === 'about.html') await expect(page.getByRole('button', { name: 'Keep a copy on this computer' })).toBeVisible();
         await expectNoViolations(page, name);
       });
     }
@@ -54,6 +56,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
   });
 }
+
+test.describe('with a copy of the site kept', () => {
+  test.use({ serviceWorkers: 'allow' });
+
+  test('axe finds nothing in the controls of the About page', async ({ page }) => {
+    await page.goto('./about.html');
+    await page.getByRole('button', { name: 'Keep a copy on this computer' }).click();
+    await expect(page.getByRole('button', { name: 'Remove the copy' })).toBeFocused();
+    await expectNoViolations(page, 'a copy kept');
+  });
+});
 
 /** The narrowest window that WCAG asks for, which is also 1280 pixels at 400%. */
 test('no page scrolls sideways at 320 pixels', async ({ page }) => {

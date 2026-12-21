@@ -26,7 +26,9 @@ npm run test:e2e    # browser tests, with Playwright
 ```
 
 The browser tests that translate need the Spanish and Polish models, which
-`npm run models -- es pl` fetches. Without them, those tests are skipped.
+`npm run models -- es pl` fetches. Without them, those tests are skipped. The
+browser tests of the offline copy build version 0.1.0 of the site from its tag,
+so a clone without tags needs `git fetch origin tag v0.1.0` first.
 
 ## Conventions
 
@@ -34,6 +36,13 @@ The browser tests that translate need the Spanish and Polish models, which
   run in a browser and in Node.
 - There are no run-time dependencies, and no text of a document may leave the
   browser or be stored.
+- Nothing else is stored in the browser until the visitor asks for something
+  that needs it, and a choice such as the theme lasts only until the tab is
+  closed. `docs/DESIGN.md` gives the reason.
+- A copy of the site kept on request registers its service worker at
+  `service-worker.js?kept=1`. The bare address is the one that version 0.1.0
+  used without asking, and a worker there removes its copy, so the mark must
+  stay.
 - The page never says that a text is right. Its limits are in `docs/DESIGN.md`.
 - Rules are adjusted on development text only. The texts of the final split and
   the untouched texts that test a version are listed in `bench/splits.ts` and

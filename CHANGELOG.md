@@ -6,13 +6,25 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+The site stores nothing in the browser until the visitor asks for something that needs it, and everything it then stores is strictly necessary for a service that the visitor requested. Under the UK's rules on storage in browsers, such storage needs no consent. The rules are in regulation 6 of the Privacy and Electronic Communications (EC Directive) Regulations 2003 and in their Schedule A1, in force since 5 February 2026. Version 0.1.0 kept a copy of the site on every visit without asking, and kept a chosen theme and tab after the visit had ended. It also made an empty store for models wherever it offered a translation. Copies of the site kept without asking now remove themselves, and a page removes the settings and the empty store when it opens. The checks are unchanged at version 0.2.0.
+
 ### Added
 
+- A button on the About page keeps a copy of the site in the browser, so that it works without a connection, and another removes the copy. Removing it unregisters the service worker and deletes every copy of the site's files, but leaves the translation models alone.
+- Unit tests and browser tests check that a visit stores nothing in the browser and that the copy is kept and removed only on request. They also check that the settings of version 0.1.0 and an empty store for models are removed, and that a chosen theme lasts through a reload in the same tab. The axe tests cover the buttons on the About page, before and after a copy is kept.
+- Browser tests build version 0.1.0 from its tag, let a visitor keep its copy and then deploy the current build at the same address. They check that the copy removes itself, that nothing new is stored, that the worker never reloads the open page, that the models stay and that a copy can then be kept on request. One of them keeps a page of version 0.1.0 open in another tab while the copy is removed. The workflow fetches the tag for them.
 - A job in the workflow runs the type check and the unit tests on Node 22.18.0, the minimum that `package.json`, the README and the contributing guide state. It is the first release of Node 22 that strips types by default and has `import.meta.main`.
 - `docs/DESIGN.md` lists two more faults to mend in the next version of the checks. First, the release rule should only ever demote a check, since on the published leaflets Ukrainian, and Spanish with the English version, went over one main finding in 40 sentences. Second, the page lists names of months as not checked in six languages whose months the checks read from the browser.
 
 ### Changed
 
+- The copy of the site that works without a connection is kept only when the visitor asks for it, and its service worker is then registered at `service-worker.js?kept=1`.
+- A copy that version 0.1.0 kept without asking, with its worker at the bare address `service-worker.js`, removes itself the next time the site is opened with a connection. The updated worker stores nothing and handles no request. Once a page of version 0.1.0 is reloaded from its note about a newer version, or every such page is closed, the worker deletes the copy and unregisters. A page that the old worker does not serve removes such a copy itself, and a page that finds no worker deletes any cache of version 0.1.0 that was left behind. The worker and the page delete these caches by name, so that the names of other sites' caches at the same address are not read. The About page says what the visitor sees.
+- A chosen theme and the last tab used are kept in the browser's session storage, so that they last until the tab is closed. The keys that version 0.1.0 left in local storage are removed when a page opens.
+- When the page offers a translation into English, it looks for a model already on the computer without creating an empty store for models in the browser. A page removes an empty store that version 0.1.0 made this way, and a download opens the store again before it writes a file, so that this removal cannot lose a model.
+- The README, the About page and `docs/DESIGN.md` say what the site stores in the browser, and when.
 - The README, `docs/EVIDENCE.md` and the evidence page say that the 5 findings on published leaflets that anybody can check by their digits were reported to GOV.UK on 20 December 2026.
 - The workflow uploads the site with `actions/upload-pages-artifact` 5.0.1, pinned by its commit.
 - The code of conduct gives a way to report a problem without a GitHub account, by writing to the maintainer through <https://pablobernabeu.github.io>.
@@ -61,5 +73,6 @@ These are the changes in the checks since their version 0.1.0, which was tested 
 - Kurdish (Sorani) has the language code 'ckb' throughout.
 - The release rule is now applied to texts that were read once, after the rules had been frozen, wherever a language has them: Spanish, French, Polish, Arabic, Hindi, Urdu and English rewrites. On these texts, the negation check by word lists became a hint in French, Polish and Hindi and is left out in Arabic. Four checks that use the English version changed as well.
 
-[Unreleased]: https://github.com/pablobernabeu/stillsays/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pablobernabeu/stillsays/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/pablobernabeu/stillsays/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pablobernabeu/stillsays/releases/tag/v0.1.0

@@ -7,7 +7,7 @@ import {
   type TranslateErrorCode,
   type Translator,
 } from '../../src/translate/client.ts';
-import { MODEL_CACHE } from '../../src/translate/download.ts';
+import { dropEmptyStore, MODEL_CACHE } from '../../src/translate/download.ts';
 import { BASE, DOWNLOAD_BYTES, FakeCaches, FakeSite, FakeWorker, LOCK } from './fakes.ts';
 
 let site: FakeSite;
@@ -73,6 +73,21 @@ describe('loading a model', () => {
     assert.equal(await second.isDownloaded('es'), false);
   });
 
+  it('stores nothing when asked whether a model is there', async () => {
+    assert.equal(await translator().isDownloaded('es'), false);
+    assert.deepEqual(await caches.keys(), []);
+  });
+
+  it('keeps the model when a page in another tab removes the empty store during the first download', async () => {
+    // Every request lets that page look at the store, as it does when it opens.
+    site.answer = async (url) => {
+      await dropEmptyStore(() => caches.asStorage());
+      return FakeSite.normal(url);
+    };
+    await translator().load('es');
+    site.answer = () => Promise.reject(new TypeError('Failed to fetch'));
+    assert.equal(await translator().isDownloaded('es'), true);
+  });
   it('works where nothing can be stored', async () => {
     await translator(false).load('es');
     caches.full = true;
@@ -168,6 +183,40 @@ describe('loading a model', () => {
       if (place) Object.defineProperty(globalThis, 'location', place);
       else Reflect.deleteProperty(globalThis, 'location');
     }
+  });
+});
+
+describe('an empty store for models', () => {
+  it('is removed, as version 0.1.0 left it where it offered a translation', async () => {
+    caches.stores.set(MODEL_CACHE, new Map());
+    caches.stores.set('stillsays-site-a1b2c3', new Map());
+    await dropEmptyStore(() => caches.asStorage());
+    assert.deepEqual(await caches.keys(), ['stillsays-site-a1b2c3']);
+  });
+
+  it('is not made where there is none, and a store with a model stays', async () => {
+    // Opening a store makes it, even for a moment.
+    const open = caches.open.bind(caches);
+    const opened: string[] = [];
+    caches.open = (name) => {
+      opened.push(name);
+      return open(name);
+    };
+    await dropEmptyStore(() => caches.asStorage());
+    assert.deepEqual(opened, []);
+    assert.deepEqual(await caches.keys(), []);
+    await translator().load('es');
+    await dropEmptyStore(() => caches.asStorage());
+    assert.equal(caches.stores.get(MODEL_CACHE)?.size, 4);
+  });
+
+  it('does no harm where the browser refuses storage', async () => {
+    await dropEmptyStore(() => undefined);
+    await dropEmptyStore(() => {
+      throw new DOMException('refused', 'SecurityError');
+    });
+    caches.has = () => Promise.reject(new DOMException('refused', 'SecurityError'));
+    await dropEmptyStore(() => caches.asStorage());
   });
 });
 

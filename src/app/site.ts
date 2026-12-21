@@ -2,6 +2,7 @@
 
 import { el, need } from './dom.ts';
 import * as say from './messages.ts';
+import { canKeepCopy, keepCopy, removeCopy, settleCopy, TAKE_OVER, type OfflineTools } from './offline-copy.ts';
 import { writeSetting } from './settings.ts';
 
 export function startThemeSwitch(): void {
@@ -26,7 +27,7 @@ export function startThemeSwitch(): void {
 function offerNewVersion(waiting: ServiceWorker): void {
   const reload = (): void => {
     navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-    waiting.postMessage('take-over');
+    waiting.postMessage(TAKE_OVER);
   };
   need('body').append(
     el(
@@ -38,20 +39,92 @@ function offerNewVersion(waiting: ServiceWorker): void {
   );
 }
 
-export async function startOfflineCopy(): Promise<void> {
-  if (!('serviceWorker' in navigator)) return;
+/** Where storage is refused, some browsers throw an error when the property is read. */
+function reach<T>(get: () => T): T | undefined {
   try {
-    const registration = await navigator.serviceWorker.register('service-worker.js');
-    const watch = (worker: ServiceWorker | null): void => {
-      worker?.addEventListener('statechange', () => {
-        // Without a controller this is the first visit, and nothing is replaced.
-        if (worker.state === 'installed' && navigator.serviceWorker.controller) offerNewVersion(worker);
-      });
-    };
-    if (registration.waiting && navigator.serviceWorker.controller) offerNewVersion(registration.waiting);
-    watch(registration.installing);
-    registration.addEventListener('updatefound', () => watch(registration.installing));
+    return get();
   } catch {
-    // The page works without an offline copy.
+    return undefined;
   }
+}
+
+const offlineTools = (root: string): OfflineTools => ({
+  // Both are missing where the browser cannot keep a copy.
+  workers: reach(() => navigator.serviceWorker as ServiceWorkerContainer | undefined),
+  caches: reach(() => globalThis.caches as CacheStorage | undefined),
+  root,
+});
+
+/**
+ * Watches the copy for a new version if the visitor kept one, and returns it.
+ * A copy that version 0.1.0 kept without asking is removed instead. Without a
+ * copy, nothing is registered, so a visit stores nothing.
+ */
+export async function watchOfflineCopy(root: string): Promise<ServiceWorkerRegistration | undefined> {
+  const registration = await settleCopy(offlineTools(root));
+  if (!registration) return undefined;
+  const watch = (worker: ServiceWorker | null): void => {
+    worker?.addEventListener('statechange', () => {
+      // Without a controller, the copy is new and nothing is replaced.
+      if (worker.state === 'installed' && navigator.serviceWorker.controller) offerNewVersion(worker);
+    });
+  };
+  if (registration.waiting && navigator.serviceWorker.controller) offerNewVersion(registration.waiting);
+  watch(registration.installing);
+  registration.addEventListener('updatefound', () => watch(registration.installing));
+  // The browser looks for a new version when the worker serves a page, but not when a reload bypasses the worker.
+  registration.update().catch(() => undefined);
+  return registration;
+}
+
+/**
+ * The buttons on the About page that keep the copy and remove it. Both stay
+ * in the page and one of them is hidden, so that the focus can pass from the
+ * one that was pressed to the other. The copy is the one that
+ * watchOfflineCopy returns, so that a copy kept without asking is removed
+ * before the visitor can ask for one.
+ */
+export async function startOfflineChoice(root: string, copy: Promise<ServiceWorkerRegistration | undefined>): Promise<void> {
+  const place = document.querySelector<HTMLElement>('.offline-copy');
+  if (!place) return;
+  const tools = offlineTools(root);
+  const status = el('p', { role: 'status' });
+  place.replaceChildren(status);
+  if (!canKeepCopy(tools)) {
+    status.textContent = say.copyUnavailable();
+    place.hidden = false;
+    return;
+  }
+
+  const keep = el('button', { type: 'button', class: 'button' }, say.keepCopyButton());
+  const remove = el('button', { type: 'button', class: 'button' }, say.removeCopyButton());
+  const show = (kept: boolean, text: string): void => {
+    const focused = document.activeElement === keep || document.activeElement === remove;
+    keep.hidden = kept;
+    remove.hidden = !kept;
+    status.textContent = text;
+    if (focused) (kept ? remove : keep).focus();
+  };
+  let busy = false;
+  const run = async (button: HTMLButtonElement, during: string, work: () => Promise<boolean>, after: (done: boolean) => void): Promise<void> => {
+    if (busy) return;
+    busy = true;
+    button.setAttribute('aria-disabled', 'true');
+    status.textContent = during;
+    const done = await work();
+    button.removeAttribute('aria-disabled');
+    busy = false;
+    after(done);
+  };
+  keep.addEventListener('click', () => {
+    void run(keep, say.copyKeeping(), () => keepCopy(tools), (done) => show(done, done ? say.copyKept() : say.copyNotKept()));
+  });
+  remove.addEventListener('click', () => {
+    void run(remove, say.copyRemoving(), () => removeCopy(tools), (done) => show(!done, done ? say.copyRemoved() : say.copyNotRemoved()));
+  });
+
+  const kept = (await copy) !== undefined;
+  show(kept, kept ? say.copyKept() : say.copyNone());
+  place.append(keep, remove);
+  place.hidden = false;
 }

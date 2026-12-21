@@ -66,15 +66,20 @@
       <p>In a <a href="evidence.html#chatbot">small test</a>, a general chatbot pointed to more than StillSays did, including wrong words, which StillSays cannot see. The chatbot receives the text, and StillSays does not send it anywhere. StillSays is for texts that may not be sent to such a service, for offices where one is not allowed, and for a check that gives the same answer every time, with published error rates. If your text is not confidential, using both is better than using either.</p>
 
       <h2 id="privacy">Privacy, and how to test it</h2>
-      <p>Your documents stay on your computer. The site has no server that could receive them, no account, no cookies and no visitor statistics. It remembers two things in your browser, the light or dark theme and the last tab that you used, and it keeps a copy of its own files so that it works without a connection.</p>
+      <p>Your documents stay on your computer. The site has no server that could receive them, no account, no cookies and no visitor statistics, and it stores nothing in your browser until you ask. If you choose the light or dark theme, or switch between Translation and Rewrite, the browser remembers the choice until you close the window or tab. If you ask for a translation into English, the model for that language is kept so that it need not be downloaded again. A copy of the site itself is kept only if you ask for one, as described under <a href="#offline">Without a connection</a>.</p>
       <p>You need not take that on trust.</p>
       <ol class="steps-list">
         <li>Open the first page and wait a few seconds.</li>
         <li>Turn off the connection: disconnect the Wi-Fi, or unplug the cable.</li>
         <li>Compare two documents. Everything works as before, and with the connection off nothing can leave the computer.</li>
       </ol>
-      <p>The translation into English also works offline once its model has been downloaded. For a technical check, the page carries a security policy that allows connections to its own site only, and the network panel of the browser shows every request.</p>
+      <p>For a technical check, the page carries a security policy that allows connections to its own site only, and the network panel of the browser shows every request.</p>
       <p>The site is hosted by GitHub Pages. As with any website, GitHub sees the internet address of a computer that opens a page. It does not see what you type there.</p>
+
+      <h2 id="offline">Without a connection</h2>
+      <p>If you ask, the site keeps a copy of its own files in your browser, so that its pages open and work without a connection. The copy holds nothing of yours, and you can remove it here at any time. With the copy, the translation into English also works without a connection once the model for the language has been downloaded.</p>
+      <div class="offline-copy" hidden></div>
+      <p>The first version of the site, from 20 December 2026, kept this copy on every visit without asking. If you visited it then, the copy removes itself the next time that you open the site with a connection. On that visit, the pages may still be those of the first version, with a note that a newer version is ready. Once you choose ‘Reload now’ in the note, or close the pages of the site, the copy is gone and nothing new is stored in its place. Clearing the data of this site in the settings of your browser also removes the copy, together with any downloaded models.</p>
 
       <h2 id="licences">Sources and licences</h2>
       <ul>

@@ -5,7 +5,7 @@
  */
 
 import type { LangCode } from '../engine/types.ts';
-import { dropOldDownloads, getPinned, openCache, type DownloadTools, type Pinned } from './download.ts';
+import { dropOldDownloads, getPinned, MODEL_CACHE, openCache, type DownloadTools, type Pinned } from './download.ts';
 import type { ModelBytes } from './engine.ts';
 import { engineError, TranslateError } from './errors.ts';
 import {
@@ -204,8 +204,10 @@ class BrowserTranslator implements Translator {
 
   async isDownloaded(lang: LangCode): Promise<boolean> {
     const model = this.#pinnedFiles(lang).map(([, file]) => file);
+    // Opening the cache would make an empty one, and nothing is stored before somebody asks for a translation.
+    if (model.length === 0 || !(await this.#tools.caches?.has(MODEL_CACHE).catch(() => false))) return false;
     const cache = await openCache(this.#tools);
-    if (model.length === 0 || !cache) return false;
+    if (!cache) return false;
     const needed = [this.#pinnedEngine(), ...model];
     const found = await Promise.all(needed.map((file) => cache.match(file.url).catch(() => undefined)));
     return found.every(Boolean);

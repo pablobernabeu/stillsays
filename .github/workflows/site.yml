@@ -36,6 +36,8 @@ jobs:
 
       - run: npm ci
       - run: node scripts/fetch-models.ts es pl
+      # The browser tests build version 0.1.0 from its tag, which a shallow checkout leaves out.
+      - run: git fetch --depth=1 origin tag v0.1.0
       - run: npm run check
       - run: npm test
       - run: npx playwright install --with-deps chromium

@@ -5,9 +5,10 @@
 (() => {
   const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
+  // A choice lasts as long as the browser tab, as in src/app/settings.ts.
   const chosen = () => {
     try {
-      return localStorage.getItem('stillsays-theme');
+      return sessionStorage.getItem('stillsays-theme');
     } catch {
       return null;
     }

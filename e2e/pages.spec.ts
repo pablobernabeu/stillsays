@@ -82,7 +82,7 @@ test('a damaged results file is shown as far as it can be read', async ({ page, 
   await expect(page.getByRole('table').first()).toBeVisible();
 });
 
-test('the theme follows the system until the user chooses, and the choice is kept', async ({ page }) => {
+test('the theme follows the system until the user chooses, and the choice lasts as long as the tab', async ({ page, context }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('./about.html');
   const root = page.locator('html');
@@ -93,6 +93,43 @@ test('the theme follows the system until the user chooses, and the choice is kep
   await page.goto('./');
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('button', { name: 'Light theme' })).toBeVisible();
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }))).toEqual({
+    local: {}, session: { 'stillsays-theme': 'dark' },
+  });
+  const another = await context.newPage();
+  await another.goto('./');
+  await expect(another.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('settings that the first version kept after the visit are removed, and those of other sites stay', async ({ page }) => {
+  await page.goto('./about.html');
+  await page.evaluate(() => {
+    localStorage.setItem('stillsays-theme', 'dark');
+    localStorage.setItem('stillsays-tab', 'rewrite');
+    localStorage.setItem('other-site-theme', 'dark');
+  });
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByRole('tab', { name: 'Translation' })).toHaveAttribute('aria-selected', 'true');
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'other-site-theme': 'dark' });
+});
+
+test('an empty store for models that the first version made is removed, and one that holds a model stays', async ({ page }) => {
+  // Version 0.1.0 opened the store, and so made it, whenever the page offered a translation.
+  const stores = (): Promise<string[]> => page.evaluate(async () => (await caches.keys()).sort());
+  await page.goto('./about.html');
+  await page.evaluate(async () => {
+    await caches.open('stillsays-models-v1');
+    await caches.open('other-site-v2');
+  });
+  await page.goto('./');
+  await expect.poll(stores).toEqual(['other-site-v2']);
+  await page.evaluate(async () => (await caches.open('stillsays-models-v1')).put('models/x', new Response('kept')));
+  await page.goto('./evidence.html');
+  await page.waitForLoadState('networkidle');
+  expect(await stores()).toEqual(['other-site-v2', 'stillsays-models-v1']);
 });
 
 test('the thread draws itself once, and not at all for people who prefer less motion', async ({ page }) => {

@@ -54,8 +54,9 @@ export async function getPinned(
     const content = await checkedContent(packed, file);
     stopIfCancelled(signal);
     if (content) {
+      // The store is opened again here, because a page opened in another tab during the first download finds it empty and removes it.
       // A full disk must not stop the translation that is about to start.
-      await cache?.put(file.url, new Response(packed)).catch(() => undefined);
+      await (await openCache(tools))?.put(file.url, new Response(packed)).catch(() => undefined);
       return content;
     }
     report.received(-packed.length, false);
@@ -75,6 +76,23 @@ export async function dropOldDownloads(tools: DownloadTools, current: ReadonlySe
     }
   } catch {
     // Tidying up is worth no error message.
+  }
+}
+
+/**
+ * Deletes the store for models if it holds no file. Version 0.1.0 made an
+ * empty store whenever the page offered a translation, before anybody had
+ * asked for one. The storage is read here, because some browsers throw an
+ * error when a page reads it where storage is refused.
+ */
+export async function dropEmptyStore(storage: () => CacheStorage | undefined): Promise<void> {
+  try {
+    const caches = storage();
+    if (!caches || !(await caches.has(MODEL_CACHE))) return;
+    const files = await (await caches.open(MODEL_CACHE)).keys();
+    if (files.length === 0) await caches.delete(MODEL_CACHE);
+  } catch {
+    // Where storage is refused, nothing was stored either.
   }
 }
 

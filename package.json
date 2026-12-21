@@ -1,6 +1,6 @@
 {
   "name": "stillsays",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Compare a document with its translation or rewritten version and see where the meaning may have changed, without uploading anything",
   "type": "module",

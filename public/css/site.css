@@ -454,7 +454,8 @@ select {
   border-radius: 4px;
   background: var(--sheet);
 }
-.new-version .button {
+.new-version .button,
+.offline-copy .button {
   margin-top: 0.75rem;
 }
 

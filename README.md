@@ -28,7 +28,9 @@ For 21 of the 27 tested languages, the figures come from a second use of texts t
 
 ## Privacy
 
-Documents stay on the computer. The site has no server that could receive them, no account, no cookies and no visitor statistics. Every page carries a content security policy that allows connections to the site itself only, which anybody can confirm in the network panel of a browser. The optional translation into English runs in the browser with the engine of Firefox Translations, and the model for a language (15 to 38 MB) is downloaded once from the site itself. The site keeps a copy of its own files so that it works without a connection, and it remembers only the light or dark theme and the last tab used.
+Documents stay on the computer. The site has no server that could receive them, no account, no cookies and no visitor statistics. Every page carries a content security policy that allows connections to the site itself only, which anybody can confirm in the network panel of a browser. The optional translation into English runs in the browser with the engine of Firefox Translations. The model for a language (15 to 38 MB) is downloaded from the site itself the first time a translation is asked for, and kept for later.
+
+Nothing else is stored in the browser until the visitor asks for it. A chosen theme and the last tab used are remembered until the browser tab is closed. The site can keep a copy of its own files so that it works without a connection, but only if the visitor asks for one on the About page, where the copy can also be removed. Version 0.1.0 kept such a copy on every visit without asking. A copy kept that way stores nothing new during the next visit with a connection. It removes itself once the visitor closes the pages of the site, or reloads one of them from its note that a newer version is ready. Everything that the site now stores is strictly necessary for something the visitor requested.
 
 ## Comparison with a general chatbot
 
@@ -106,6 +108,6 @@ A new build does depend on that store, because it downloads the models from ther
 
 Please cite StillSays as given in [CITATION.cff](CITATION.cff), which GitHub turns into a 'Cite this repository' button:
 
-> Bernabeu, P. (2026). *StillSays* (Version 0.1.0) [Computer software]. <https://github.com/pablobernabeu/stillsays>
+> Bernabeu, P. (2026). *StillSays* (Version 0.1.1) [Computer software]. <https://github.com/pablobernabeu/stillsays>
 
 Missed errors, needless flags, faults and corrections to the word lists are welcome as [issues](https://github.com/pablobernabeu/stillsays/issues). Issues are public, so please use a made-up sentence of the same form and never a real letter. A security or privacy problem should be reported in private, as [SECURITY.md](.github/SECURITY.md) explains. The [contributing guide](.github/CONTRIBUTING.md) and the [Code of Conduct](.github/CODE_OF_CONDUCT.md) apply to every contribution, and [CHANGELOG.md](CHANGELOG.md) lists the changes of each version.
