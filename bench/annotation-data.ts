@@ -47,8 +47,6 @@ export interface AnnotatedItem {
   doc: string;
   domain: string;
   order: number;
-  /** The source segment, the same across systems. */
-  key: string;
   source: string;
   target: string;
   errors: MarkedError[];
@@ -56,10 +54,23 @@ export interface AnnotatedItem {
 
 export const MAJOR: ReadonlySet<Severity> = new Set(['major', 'critical']);
 
+const SEVERITIES: ReadonlySet<string> = new Set<Severity>(['minor', 'major', 'critical', 'neutral']);
+
+/**
+ * The severity that a release gives, in lower case. A value outside the four is
+ * refused, since it would otherwise count silently as an error that is neither
+ * major nor minor.
+ */
+export function severityOf(written: string, where: string): Severity {
+  const severity = written.toLowerCase();
+  if (!SEVERITIES.has(severity)) throw new Error(`${where}: unknown severity '${written}'`);
+  return severity as Severity;
+}
+
 /** Both releases let annotators mark a fault of the English itself, which says nothing against the translation. */
 export const sourceIssue = (error: MarkedError): boolean => /^source/i.test(error.category);
 
-// ---------- Fetching ----------
+// Fetching -----------------------------------------------------------------------------------
 
 const AGENT = { 'User-Agent': 'research-check' };
 
@@ -89,7 +100,7 @@ export async function bioMqmFiles(): Promise<{ pair: string; name: string; text:
   return all;
 }
 
-// ---------- WMT24 ----------
+// WMT24 --------------------------------------------------------------------------------------
 
 /** Categories of the WMT24 file that MQM 3.0 files under Accuracy. Terminology, locale conventions and fluency are kept apart. */
 const ACCURACY = new Set(['mistranslation', 'addition', 'omission', 'untranslated', 'do_not_translate', 'mt_hallucination', 'wrong_named_entity']);
@@ -150,7 +161,7 @@ export function wmtItems(tsv: string): WmtPreparation {
       const doc = get('doc');
       item = {
         dataset: 'WMT24 MQM en-es', lang: 'es', system: get('system'), human: get('system').startsWith('ref'),
-        doc, domain: /^test-en-([a-z]+)/.exec(doc)?.[1] ?? 'unknown', order: Number(get('docSegId')), key: get('globalSegId'),
+        doc, domain: /^test-en-([a-z]+)/.exec(doc)?.[1] ?? 'unknown', order: Number(get('docSegId')),
         source: source.plain, target: target.plain, errors: [],
       };
       items.set(id, item);
@@ -161,7 +172,7 @@ export function wmtItems(tsv: string): WmtPreparation {
     if (category === 'No-error') continue;
     const marked = [...source.spans.map((span) => ({ side: 'source' as const, ...span })), ...target.spans.map((span) => ({ side: 'target' as const, ...span }))];
     if (marked.length === 0) unmarked += 1;
-    const severity = get('severity').toLowerCase() as Severity;
+    const severity = severityOf(get('severity'), `WMT24 MQM ${id}`);
     for (const span of marked.length > 0 ? marked : [{ side: 'target' as const, start: null, end: null }]) {
       const words = span.start === null ? '' : (span.side === 'source' ? source.plain : target.plain).slice(span.start, span.end!);
       item.errors.push({
@@ -174,7 +185,7 @@ export function wmtItems(tsv: string): WmtPreparation {
   return { rows, items: sorted, errors: sorted.reduce((sum, item) => sum + item.errors.length, 0), unmarked };
 }
 
-// ---------- Bio-MQM ----------
+// Bio-MQM ------------------------------------------------------------------------------------
 
 interface RawError {
   term: string;
@@ -253,14 +264,13 @@ export function bioItems(files: readonly { pair: string; name: string; text: str
         row[side === 'source' ? 'source_errors' : 'target_errors'].map((raw): MarkedError => ({
           side, ...place(raw, row[side]), text: raw.term, category: `${raw.error_category}/${raw.error_subcategory}`.replace(/\/$/, ''),
           accuracy: raw.error_category === 'Accuracy', omission: raw.error_subcategory === 'Omission',
-          severity: raw.severity.toLowerCase() as Severity,
+          severity: severityOf(raw.severity, `Bio-MQM ${pair}/${name} ${row.DOC_ID}:${row.SEG_ID}`),
         })),
       );
       const system = name.replace(/\.json$/, '');
       items.push({
         dataset: 'Bio-MQM', lang, system, human: system === 'reference', doc: row.DOC_ID, domain: 'biomedical',
-        order: Number(row.SEG_ID), key: `${pair}:${row.DOC_ID}:${row.SEG_ID}:${row.source.length}`,
-        source: row.source, target: row.target, errors,
+        order: Number(row.SEG_ID), source: row.source, target: row.target, errors,
       });
     }
   }
@@ -269,7 +279,7 @@ export function bioItems(files: readonly { pair: string; name: string; text: str
   return { items, errors: items.reduce((sum, item) => sum + item.errors.length, 0), secondAnnotations, placed };
 }
 
-// ---------- Kinds of error ----------
+// Kinds of error -----------------------------------------------------------------------------
 
 const BOUNDARY_START = String.raw`(?<![\p{L}\p{M}\p{Nd}])`;
 const BOUNDARY_END = String.raw`(?![\p{L}\p{M}\p{Nd}])`;
@@ -288,7 +298,14 @@ const NUMBER_WORDS: Readonly<Record<string, string>> = {
   pt: 'dois duas três quatro cinco seis sete oito nove dez onze doze treze catorze quatorze quinze dezesseis dezasseis dezessete dezassete dezoito dezenove dezanove vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem cento centenas mil milhares milhão milhões bilhão bilhões bilião biliões dúzia dúzias metade dobro triplo',
 };
 
-/** Words that make a clause negative. 'Personne' is left out of French, since it is also 'person'. */
+/**
+ * Words that make a clause negative. 'Personne' is left out of French, since it
+ * is also 'person'. Each entry must stand apart from the words beside it, so
+ * the clitics n't and n' are found only where they are written apart, as in
+ * tokenised text, and not in 'don't' or 'n'a'. In the two releases read here,
+ * no major accuracy error turns on such a clitic alone, and the negation counts
+ * come out the same when they are caught.
+ */
 const NEGATION_WORDS: Readonly<Record<string, string>> = {
   en: "not n't no never none nobody nothing neither nor without cannot nowhere",
   es: 'no nunca jamás ni sin nadie nada ningún ninguna ninguno ningunos ningunas tampoco',
@@ -349,9 +366,14 @@ export function involvesNegation(marked: string, lang: string): boolean {
   return remembered(`negation ${lang}`, () => listed(NEGATION_WORDS, lang)).test(plain);
 }
 
-/** Figures written in digits, without their separators, so that '6.000', '6,000' and '6 000' agree. */
+/**
+ * Figures written in digits, without their separators, so that '6.000', '6,000'
+ * and '6 000' agree. Anything that is not a digit in some script is removed.
+ * '\D' would also remove digits outside ASCII, and every figure written in them
+ * would then agree with every other.
+ */
 export function figures(within: string): string[] {
-  return (withoutEntities(within).match(/\p{Nd}+(?:[.,\u00a0\u2009\u202f]\p{Nd}+| \p{Nd}{3}(?!\p{Nd}))*/gu) ?? []).map((figure) => figure.replace(/\D/gu, ''));
+  return (withoutEntities(within).match(/\p{Nd}+(?:[.,\u00a0\u2009\u202f]\p{Nd}+| \p{Nd}{3}(?!\p{Nd}))*/gu) ?? []).map((figure) => figure.replace(/\P{Nd}/gu, ''));
 }
 
 /** True when the marked words hold a figure in digits that the other side of the segment lacks. */

@@ -7,15 +7,21 @@
  */
 
 import type { CheckId, LangCode } from '../src/engine/types.ts';
+import type { AnnotationResults, Subset } from './annotations.ts';
 import { BLIND_VERDICTS, leafletBlindFile, type BlindVerdict, type ShownGroup } from './blind-judgements.ts';
 import { BENCH_LANGUAGES } from './languages.ts';
-import { annotationResults, countedIn, leafletEvidence, leafletResults } from './publish.ts';
+import { annotationResults, COUNTED_WITH_ENGLISH, countedIn, leafletEvidence, leafletResults } from './publish.ts';
 import type { Layer } from './results.ts';
 import { perLetter } from './statistics.ts';
 import { countShare, share, table } from './tables.ts';
 
 const LAYER_NAMES: Record<Layer, string> = { rules: 'Rules alone', 'back-translation': 'With English, negation and passages' };
+/** In the table of planted errors, a column names the check, so the reading is named alone. */
+const PLANTING_LAYER_NAMES: Record<Layer, string> = { rules: 'Rules alone', 'back-translation': 'With English' };
 const GROUP_NAMES: Record<ShownGroup, string> = { main: 'Main findings', hint: 'Hints', off: 'Left out' };
+const CHECK_NAMES: Readonly<Partial<Record<CheckId, string>>> = {
+  number: 'Numbers', date: 'Dates', time: 'Times', link: 'Links and emails', negation: 'Negation', passage: 'Passages',
+};
 const per40 = (count: number, sentences: number): string => perLetter(count, sentences).toFixed(2);
 const number = (value: number): string => value.toLocaleString('en-GB');
 const languageName = (lang: LangCode): string => BENCH_LANGUAGES.find((language) => language.lang === lang)?.name ?? lang;
@@ -60,7 +66,7 @@ function leafletLanguageTable(): string {
   const results = leafletResults().filter(({ part }) => part === 'untouched');
   if (!blind || results.length === 0) return 'No results yet.';
   const rows = results.map(({ lang, layer, pairs, intact, shown }) => {
-    const counts = (check: string): boolean => layer === 'rules' || ['negation', 'passage'].includes(check);
+    const counts = (check: string): boolean => layer === 'rules' || COUNTED_WITH_ENGLISH.includes(check as CheckId);
     const total = (group: ShownGroup): number => Object.entries(shown ?? {}).filter(([check]) => counts(check)).reduce((sum, [, count]) => sum + count[group], 0);
     const checks = Object.entries(intact!.checks).filter(([check]) => counts(check));
     const main = blind.judgements.filter((judged) => judged.lang === lang && countedIn(layer, judged) && judged.shownIn?.[layer] === 'main');
@@ -79,39 +85,43 @@ function leafletPlantedTable(): string {
   const evidence = leafletEvidence();
   if (!evidence) return 'No results yet.';
   const rows = evidence.planting.flatMap(({ layer, byKind }) => byKind.map(({ check, error, side, planted, caught, strong, languages, missedIn }) => [
-    LAYER_NAMES[layer].replace(', negation and passages', ''), CHECK_NAMES[check] ?? check, `${ERROR_NAMES[error] ?? error}, ${SIDE_NAMES[side] ?? side}`,
+    PLANTING_LAYER_NAMES[layer], CHECK_NAMES[check] ?? check, `${ERROR_NAMES[error] ?? error}, ${SIDE_NAMES[side] ?? side}`,
     String(languages.length), share(caught, planted), String(strong), missedIn.length === 0 ? '–' : missedIn.map(languageName).join(', '),
   ]));
   const totals = evidence.planting.map(({ layer, pairs, pairsCutAlike, languagesPlanted, planted, caught, caughtStrong }) =>
-    `${LAYER_NAMES[layer].replace(', negation and passages', '')}: ${pairsCutAlike} of ${pairs} pairs cut alike, errors planted in ${languagesPlanted.length} languages, ${number(caught)} of ${number(planted)} caught, ${number(caughtStrong)} by a strong finding.`);
+    `${PLANTING_LAYER_NAMES[layer]}: ${pairsCutAlike} of ${pairs} pairs cut alike, errors planted in ${languagesPlanted.length} languages, ${number(caught)} of ${number(planted)} caught, ${number(caughtStrong)} by a strong finding.`);
   return `${totals.join(' ')}\n\n${table(['Reading', 'Check', 'Error planted', 'Languages', 'Caught', 'By a strong finding', 'Languages in which none was caught'], rows)}`;
 }
 
-const CHECK_NAMES: Readonly<Partial<Record<CheckId, string>>> = {
-  number: 'Numbers', date: 'Dates', time: 'Times', link: 'Links and emails', negation: 'Negation', passage: 'Passages',
-};
+/** A subset of the annotated translations by its name, which bench/annotations.ts gives. */
+function subsetOf(results: AnnotationResults, name: string): Subset {
+  const found = results.subsets.find((subset) => subset.name === name);
+  if (!found) throw new Error(`bench/data/results-annotations.json has no subset '${name}'`);
+  return found;
+}
 
-/** Where the findings on the annotated translations fall. */
+/** Where the findings on the annotated translations fall, in each subset in the order of bench/annotations.ts. */
 function annotationFallTable(): string {
   const results = annotationResults();
   if (!results) return 'No results yet.';
-  const of = (name: string) => results.subsets.find((subset) => subset.name === name)!;
   const rows: string[][] = [];
-  for (const name of ['WMT24 MQM, English to Spanish', 'Bio-MQM, English to Spanish', 'Bio-MQM, English to French', 'Bio-MQM, English to Italian', 'Bio-MQM, English to Portuguese', 'Bio-MQM, all four languages']) {
-    const { a, segments } = of(name);
+  for (const { name, a } of results.subsets) {
     const line = (label: string, entry: (typeof a)['all']): string[] => [
       name, label, number(entry.findings), countShare(entry.onAccuracyError.successes, entry.onAccuracyError.total),
       countShare(entry.onMajorAccuracyError.successes, entry.onMajorAccuracyError.total), countShare(entry.noErrorInSegment.successes, entry.noErrorInSegment.total),
     ];
     if (a.all.findings === 0) continue;
-    rows.push([...line('All findings', a.all), countShare(a.all.baseRate.withAccuracyError.successes, segments)]);
+    rows.push([...line('All findings', a.all), countShare(a.all.baseRate.withAccuracyError.successes, a.all.baseRate.withAccuracyError.total)]);
     rows.push([...line('Main findings', a.shownAsMain), '']);
     for (const [check, entry] of Object.entries(a.shownAsMain.byCheck ?? {})) {
       rows.push([name, `Main findings, ${(CHECK_NAMES[check as CheckId] ?? check).toLowerCase()}`, number(entry.findings),
         countShare(entry.onAccuracyError.successes, entry.onAccuracyError.total), countShare(entry.onMajorAccuracyError.successes, entry.onMajorAccuracyError.total),
         countShare(entry.noErrorInSegment.successes, entry.noErrorInSegment.total), '']);
     }
-    if (a.humanTranslations.findings > 0) rows.push([...line('All findings, on human translations', a.humanTranslations), countShare(a.humanTranslations.baseRate.withAccuracyError.successes, a.humanTranslations.baseRate.segments)]);
+    if (a.humanTranslations.findings > 0) {
+      const { withAccuracyError } = a.humanTranslations.baseRate;
+      rows.push([...line('All findings, on human translations', a.humanTranslations), countShare(withAccuracyError.successes, withAccuracyError.total)]);
+    }
   }
   const { raisedDot } = results.breakdowns;
   const dot = `Of the ${raisedDot.mainFindings} main findings on Bio-MQM, ${countShare(raisedDot.withDot.successes, raisedDot.withDot.total)} stand in English sentences that write a decimal with a raised dot ('13·4'). ` +
@@ -125,7 +135,7 @@ function annotationErrorTable(): string {
   const results = annotationResults();
   if (!results) return 'No results yet.';
   const names = ['WMT24 MQM, English to Spanish', 'Bio-MQM, all four languages'];
-  const subsets = names.map((name) => results.subsets.find((subset) => subset.name === name)!);
+  const subsets = names.map((name) => subsetOf(results, name));
   const rows: [string, (b: (typeof subsets)[number]['b']) => { successes: number; total: number }][] = [
     ['A number, a date, a negation or an omission', (b) => b.eligible.strict],
     ['A number or a date', (b) => b.numberOrDate.strict],

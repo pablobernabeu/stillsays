@@ -8,6 +8,13 @@
  * The conversion is deliberately plain, so that both sides of a pair go through
  * exactly the same steps. It is the conversion of the pilot of 19 December 2026,
  * so that the pairs read there and the pairs read here were prepared alike.
+ *
+ * Its output is frozen as well. bench/data/leaflets.json keeps a checksum of
+ * the text made from every page, and bench/leaflets.ts refuses a text that
+ * comes out otherwise. A change here would make every kept text that it
+ * touches fail that check, and the published counts could no longer be made
+ * again. That holds even for a change that mends a fault, such as named
+ * entities with digits ('&frac12;'), which are left as they stand.
  */
 
 type Kind = 'heading' | 'paragraph' | 'item' | 'row';

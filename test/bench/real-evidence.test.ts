@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
-import { bioItems, figureDiffers, figures, involvesNegation, involvesNumberOrDate, overlaps, raisedDotPieces, wmtItems } from '../../bench/annotation-data.ts';
+import { bioItems, figureDiffers, figures, involvesNegation, involvesNumberOrDate, overlaps, raisedDotPieces, severityOf, wmtItems } from '../../bench/annotation-data.ts';
+import { rowOf } from '../../bench/annotations.ts';
 import { BLIND_VERDICTS, type BlindFile } from '../../bench/blind-judgements.ts';
+import type { WmtSegment } from '../../bench/corpora.ts';
 import { engineChecksum } from '../../bench/results.ts';
 import { root } from '../../scripts/models.ts';
 
@@ -12,11 +14,14 @@ const load = <T>(path: string): T => JSON.parse(readFileSync(resolve(root, path)
 type Pair = [number, number];
 
 describe('marked translations', () => {
+  // The WMT24 file names its categories in lower case, without the branch of MQM: 'mistranslation', 'punctuation'.
+  const header = 'system\tdomain\tdoc\tdocSegId\tglobalSegId\trater\tsource\ttarget\tcategory\tseverity';
+
   it('reads the WMT24 MQM file, with one item to each system and segment', () => {
     const tsv = [
-      'system\tdomain\tdoc\tdocSegId\tglobalSegId\trater\tsource\ttarget\tcategory\tseverity',
-      'sysA\tnews\ttest-en-news_1\t0\t7\tr1\tCall us on 0300 123.\tLlámenos al <v>0300 124</v>.\tAccuracy/Mistranslation\tMajor',
-      'sysA\tnews\ttest-en-news_1\t0\t7\tr1\tCall us on 0300 123.\tLlámenos al 0300 124.\tFluency/Punctuation\tMinor',
+      header,
+      'sysA\tnews\ttest-en-news_1\t0\t7\tr1\tCall us on 0300 123.\tLlámenos al <v>0300 124</v>.\tmistranslation\tMajor',
+      'sysA\tnews\ttest-en-news_1\t0\t7\tr1\tCall us on 0300 123.\tLlámenos al 0300 124.\tpunctuation\tMinor',
       'refA\tnews\ttest-en-news_1\t0\t7\tr2\tCall us on 0300 123.\tLlámenos al 0300 123.\tNo-error\tNo-error',
       'sysA\tcanary\tcanary\t0\t0\tr1\tx\ty\tNo-error\tNo-error',
     ].join('\n');
@@ -28,11 +33,18 @@ describe('marked translations', () => {
     const system = items.find(({ system }) => system === 'sysA');
     assert.equal(system?.target, 'Llámenos al 0300 124.');
     assert.equal(system?.domain, 'news');
-    const [major] = system?.errors ?? [];
+    const [major, minor] = system?.errors ?? [];
     assert.equal(major?.text, '0300 124');
     assert.equal(major?.side, 'target');
     assert.equal(major?.severity, 'major');
+    assert.deepEqual([major?.accuracy, minor?.accuracy], [true, false]);
     assert.equal(items.find(({ system }) => system === 'refA')?.human, true);
+  });
+
+  it('refuses a severity that neither release uses', () => {
+    const tsv = [header, 'sysA\tnews\ttest-en-news_1\t0\t7\tr1\tCall us.\tLlámenos.\tmistranslation\tSevere'].join('\n');
+    assert.throws(() => wmtItems(tsv), /unknown severity 'Severe'/);
+    assert.equal(severityOf('Critical', 'here'), 'critical');
   });
 
   it('places Bio-MQM errors by their indices, by a search, or not at all, and keeps one annotation of each segment', () => {
@@ -70,6 +82,8 @@ describe('marked translations', () => {
     assert.ok(involvesNegation('no se recomienda', 'es'));
     assert.ok(!involvesNegation('nota', 'es'));
     assert.deepEqual(figures('6.000, 6,000 y 6 000 casos en 2024'), ['6000', '6000', '6000', '2024']);
+    assert.deepEqual(figures('٣٥ and ١٢'), ['٣٥', '١٢'], 'digits outside ASCII are kept');
+    assert.ok(figureDiffers('٣', 'بعد ٤ أيام'));
     assert.ok(figureDiffers('0300 124', 'Call us on 0300 123.'));
     assert.ok(!figureDiffers('6.000', 'about 6,000 people'));
     assert.ok(overlaps({ start: 2, end: 5 }, { start: 4, end: 9 }));
@@ -78,6 +92,17 @@ describe('marked translations', () => {
     assert.ok(!overlaps({ start: 2, end: 5 }, { start: null, end: null }));
     assert.deepEqual([...raisedDotPieces('Mortality fell by 13·4 per cent, from 2·05 to 1·8.')], ['13', '4', '2', '05', '1', '8']);
     assert.equal(raisedDotPieces('Mortality fell by 13.4 per cent.').size, 0);
+  });
+
+  it('finds the WMT24++ row of a judged finding, and refuses one that two rows could hold', () => {
+    const row = (source: string, target: string): WmtSegment =>
+      ({ domain: 'news', document_id: 'd', segment_id: 1, is_bad_source: false, source, target, original_target: target });
+    const rows = [row('Call us on 0300 123.', 'Llámenos al 0300 123.'), row('Thank you.  Call us today.', 'Gracias.\nLlámenos hoy.')];
+    const seen = (original: string, other: string) => ({ original: { text: original }, other: { text: other } });
+    assert.equal(rowOf(seen('Call us today.', 'Gracias. Llámenos hoy.'), rows), rows[1], 'spaces are folded');
+    assert.equal(rowOf(seen('', 'Llámenos al 0300 123.'), rows), rows[0]);
+    assert.equal(rowOf(seen('Goodbye.', ''), rows), undefined);
+    assert.throws(() => rowOf(seen('Call us', ''), rows), /stands in 2 rows/);
   });
 });
 

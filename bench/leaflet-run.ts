@@ -38,7 +38,7 @@ import { withLetterAddresses } from './letter-run.ts';
 import { countIntact, judge, ranChecks, read, type IntactCount, type Reading, type Setting } from './measure.ts';
 import { plant, spareSentences, type Planted } from './plant.ts';
 import { engineChecksum, LAYERS, saveJson, tally, type ErrorCount, type Layer, type PlantedLog } from './results.ts';
-import { RELEASE_RULE, wilson } from './statistics.ts';
+import { perLetter, wilson } from './statistics.ts';
 import { kindsFor, MOST_PLANTED } from './translation-run.ts';
 import { modelChecksum, openTranslator } from './translations.ts';
 
@@ -107,6 +107,17 @@ export function shownGroups(comparison: Comparison, shownAs: (finding: Finding) 
   return comparison.findings.map((finding) => groups.get(placeKey(finding)) ?? 'off');
 }
 
+/**
+ * The checks that ran on any of the readings. By rules alone, the passage check
+ * runs only on a document with four blocks on each side, so the first reading
+ * cannot stand for the rest.
+ */
+export function ranInAny(readings: readonly Pick<Reading, 'comparison'>[]): CheckId[] {
+  const ran = new Set(readings.flatMap(({ comparison }) => ranChecks(comparison.checks)));
+  // Every comparison lists all the checks, run or not, in the same order.
+  return (readings[0]?.comparison.checks ?? []).map(({ check }) => check).filter((check) => ran.has(check));
+}
+
 /** The check that the evaluation counts a finding under: as bench/measure.ts counts, a finding of a check that did not run is counted under numbers. */
 export const countedCheck = (comparison: Comparison) => {
   const ran = new Set(ranChecks(comparison.checks));
@@ -147,7 +158,7 @@ export async function runLeaflets(lang: LangCode, layer: Layer, part: RunPart, m
     const otherSentences = (document: Pick<PairedDocument, 'other'>): string[] => segment(write(document.other, lang).input).map(({ text }) => text);
     if (translator) await translator.ensure(documents.flatMap(otherSentences));
     const readings = new Map<string, Reading>(documents.map((document) => [document.name, read(document, setting)]));
-    const ran = ranChecks([...readings.values()][0]!.comparison.checks);
+    const ran = ranInAny([...readings.values()]);
     const warnings: Record<string, number> = {};
     for (const { comparison } of readings.values()) for (const { kind } of comparison.warnings as Warning[]) warnings[kind] = (warnings[kind] ?? 0) + 1;
     const common = {
@@ -187,7 +198,7 @@ async function plantAndJudge(
   const shared = documents.filter(({ shared: alike }) => alike);
   const spare = spareSentences(documents, ({ name }) => name);
   const planted: Planted[] = [];
-  for (const kind of kindsFor(layer, ranChecks([...readings.values()][0]!.comparison.checks), lang).map(withLetterAddresses)) {
+  for (const kind of kindsFor(layer, ranInAny([...readings.values()]), lang).map(withLetterAddresses)) {
     // A sentence can be added only from another leaflet of the same language.
     const into = kind.passage === 'sentence-added' ? shared.filter((document) => spare(document).length > 0) : shared;
     for (const side of kind.sides) planted.push(...plant(kind, side, into, { lang, spare }, most, `leaflets/${lang}`));
@@ -230,7 +241,7 @@ const PLANTED_ALLOWANCE = 2 * MOST_PLANTED;
 // Report -------------------------------------------------------------------------------------
 
 const nameOf = (lang: LangCode): string => BENCH_LANGUAGES.find((language) => language.lang === lang)?.name ?? lang;
-const per40 = (count: number, sentences: number): string => ((RELEASE_RULE.sentences * count) / sentences).toFixed(2);
+const per40 = (count: number, sentences: number): string => perLetter(count, sentences).toFixed(2);
 const percent = (share: number): string => `${(100 * share).toFixed(0)}`;
 
 function savedResults(): LeafletResult[] {

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { after, describe, it } from 'node:test';
-import { pageDisplay, shownCount, type LeafletResult } from '../../bench/leaflet-run.ts';
+import { pageDisplay, ranInAny, shownCount, type LeafletResult } from '../../bench/leaflet-run.ts';
 import { decodeEntities, htmlToMarkdown } from '../../bench/leaflet-text.ts';
 import {
   cachedText, cachePath, divide, divisionChecksum, englishLeaflets, inScriptOf, laterChanges, LEAFLET_PARTS, leafletDocument, leafletFile,
@@ -11,7 +11,9 @@ import {
 } from '../../bench/leaflets.ts';
 import { BENCH_LANGUAGES } from '../../bench/languages.ts';
 import { APART } from '../../bench/letter-run.ts';
+import { ranChecks, type Reading } from '../../bench/measure.ts';
 import { compare } from '../../src/engine/index.ts';
+import type { CheckRun, Comparison } from '../../src/engine/types.ts';
 import { readText } from '../../src/readers/index.ts';
 import { root } from '../../scripts/models.ts';
 import { fixtureEvidence } from '../app/help.ts';
@@ -94,6 +96,13 @@ describe('the rule that makes a pair', () => {
     assert.ok(inScriptOf('zh', '这是筛查的说明。NHS FIT kit, www.nhs.uk/conditions/bowel-cancer-screening'));
     assert.ok(!inScriptOf('zh', '這是篩查的說明，請聯絡醫療服務。'));
     assert.ok(!inScriptOf('hi', ''));
+  });
+
+  it('counts only letters of the script, so its digits do not make up for letters of another', () => {
+    // Two Arabic letters beside six Cyrillic ones, with nine Arabic-Indic digits.
+    assert.ok(!inScriptOf('ar', 'من привет ١٢٣٤٥٦٧٨٩'));
+    // The vowel signs of Devanagari are marks, not letters, and are left out on both sides of the share.
+    assert.ok(inScriptOf('hi', 'हिन्दी में जानकारी NHS'));
   });
 });
 
@@ -222,6 +231,15 @@ describe('what the page would show', () => {
     assert.deepEqual(counts.date, { main: 1, hint: 0, off: 0 });
     assert.deepEqual(counts.number, { main: 0, hint: 0, off: 0 });
     assert.deepEqual(shownCount(comparison, () => 'hint').date, { main: 0, hint: 1, off: 0 });
+  });
+
+  it('lists the checks that ran on any document, in the order of the engine', () => {
+    const reading = (checks: Comparison['checks']): Pick<Reading, 'comparison'> => ({ comparison: { ...comparison, checks } });
+    // Two paragraphs on each side are too few for the passage check by rules alone.
+    assert.ok(!ranChecks(comparison.checks).includes('passage'));
+    const longer = comparison.checks.map((run): CheckRun => (run.check === 'passage' ? { check: 'passage', ran: true, basis: 'rules' } : run));
+    assert.deepEqual(ranInAny([reading(comparison.checks), reading(longer)]), ['number', 'date', 'time', 'link', 'negation', 'passage']);
+    assert.deepEqual(ranInAny([]), []);
   });
 
   it('follows the published file, and treats a language it lacks as untested', () => {

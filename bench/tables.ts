@@ -2,7 +2,7 @@
 
 import { ENOUGH_PLANTED, wilson } from './statistics.ts';
 
-/** A share that is not quite all or nothing must not look as if it were. */
+/** A share in whole per cent. One that is not quite all or nothing must not look as if it were. `cases` must not be 0. */
 export function percent(hits: number, cases: number): string {
   const rounded = Math.round((100 * hits) / cases);
   if (rounded === 100 && hits < cases) return 'over 99%';
@@ -28,6 +28,7 @@ export function countShare(hits: number, cases: number): string {
   return `${hits.toLocaleString('en-GB')} of ${cases.toLocaleString('en-GB')}, ${percent(hits, cases)} (${interval(hits, cases)})`;
 }
 
+/** A Markdown table. The cells are written as they are, so a cell must not hold a '|' or a line break. */
 export function table(head: string[], rows: string[][]): string {
   const line = (cells: string[]): string => `| ${cells.join(' | ')} |`;
   return [line(head), line(head.map(() => '---')), ...rows.map(line)].join('\n');

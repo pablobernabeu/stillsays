@@ -22,9 +22,11 @@ inappropriate in a professional setting.
 ## Enforcement
 
 Instances of unacceptable behaviour may be reported in private to the maintainer,
-through <https://github.com/pablobernabeu/stillsays/security/advisories/new>. All complaints will be reviewed and investigated promptly
-and fairly, and the maintainer is obligated to respect the privacy and security
-of the reporter of any incident.
+through <https://github.com/pablobernabeu/stillsays/security/advisories/new>.
+Anyone without a GitHub account can write to the maintainer through
+<https://pablobernabeu.github.io> instead. All complaints will be reviewed and
+investigated promptly and fairly, and the maintainer is obligated to respect the
+privacy and security of the reporter of any incident.
 
 ## Attribution
 

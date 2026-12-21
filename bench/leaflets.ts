@@ -2,11 +2,12 @@
  * Published translations of public-service leaflets on GOV.UK, as a source of
  * the evaluation: the patient leaflets of the NHS screening programmes in
  * England, published by the UK Health Security Agency (earlier Public Health
- * England) and NHS England, and the guides of the Homes for Ukraine scheme. Each
- * pair is an English page beside its published translation. Both are fetched
- * as HTML from the GOV.UK Content API and turned into the simple Markdown that
- * a paste would give (bench/leaflet-text.ts). GOV.UK content is under the Open
- * Government Licence v3.0.
+ * England) and NHS England, and the guides of the Homes for Ukraine scheme. The
+ * guidance on Afghan resettlement is searched by the same rule, but none of its
+ * pairs was kept. Each pair is an English page beside its published
+ * translation. Both are fetched as HTML from the GOV.UK Content API and turned
+ * into the simple Markdown that a paste would give (bench/leaflet-text.ts).
+ * GOV.UK content is under the Open Government Licence v3.0.
  *
  * bench/data/leaflets.json keeps the address, dates and checksums of every
  * pair and the frozen division into parts, but none of their text. The texts
@@ -131,11 +132,16 @@ export function laterChanges(history: GovukItem['details']['change_history'], si
     .map(({ public_timestamp: at, note }) => `${at.slice(0, 10)}: ${note.trim().replace(/\s+/g, ' ')}`);
 }
 
-/** The script that most letters of a translation must be written in. */
+/**
+ * The letters of the script that most letters of a translation must be written
+ * in. Only letters count, since digits and punctuation of the script, such as
+ * Arabic-Indic digits, could otherwise make up for letters in another one.
+ */
+const lettersOf = (script: string): RegExp => new RegExp(String.raw`(?=\p{L})\p{Script=${script}}`, 'gu');
 const SCRIPTS: Readonly<Record<string, RegExp>> = {
-  ar: /\p{Script=Arabic}/gu, ur: /\p{Script=Arabic}/gu, fa: /\p{Script=Arabic}/gu, ps: /\p{Script=Arabic}/gu, ckb: /\p{Script=Arabic}/gu,
-  hi: /\p{Script=Devanagari}/gu, bn: /\p{Script=Bengali}/gu, pa: /\p{Script=Gurmukhi}/gu, gu: /\p{Script=Gujarati}/gu, ta: /\p{Script=Tamil}/gu,
-  uk: /\p{Script=Cyrillic}/gu, ru: /\p{Script=Cyrillic}/gu, bg: /\p{Script=Cyrillic}/gu, zh: /\p{Script=Han}/gu, ti: /\p{Script=Ethiopic}/gu,
+  ar: lettersOf('Arabic'), ur: lettersOf('Arabic'), fa: lettersOf('Arabic'), ps: lettersOf('Arabic'), ckb: lettersOf('Arabic'),
+  hi: lettersOf('Devanagari'), bn: lettersOf('Bengali'), pa: lettersOf('Gurmukhi'), gu: lettersOf('Gujarati'), ta: lettersOf('Tamil'),
+  uk: lettersOf('Cyrillic'), ru: lettersOf('Cyrillic'), bg: lettersOf('Cyrillic'), zh: lettersOf('Han'), ti: lettersOf('Ethiopic'),
 };
 
 /** Characters common in leaflets that are written in one way in simplified Chinese and in another in traditional Chinese. */
@@ -210,7 +216,7 @@ export interface LeafletFile {
     seenAsked: string[];
     counts: Record<LeafletPart, number>;
     byLanguage: Record<string, Record<LeafletPart, number>>;
-    /** SHA-256 of the list of pairs, each written as 'id part bodySha256 bodySha256', one to a line. */
+    /** SHA-256 of the list of pairs, one to a line, each written as its id, its part and the bodySha256 of its English page and of its translation, separated by single spaces. */
     checksum: string;
   };
   pairs: LeafletPair[];
@@ -363,16 +369,17 @@ async function screeningCandidates(excluded: Map<string, number>): Promise<Candi
   for (const path of publications) {
     const publication = await item(path);
     if (publication.document_type === 'document_collection') continue;
-    if (isWithdrawn(publication)) {
-      count(excluded, 'withdrawn');
-      continue;
-    }
     const english = englishLeaflets(publication);
     const editions = [];
     for (const { locale, base_path: edition } of publication.links?.available_translations ?? []) {
       if (locale !== 'en') editions.push({ locale, item: await item(edition) });
     }
     const translated = translatedLeaflets(publication, editions);
+    // Every reason in the file counts pairs, so a withdrawn publication counts once for each of its translations.
+    if (isWithdrawn(publication)) {
+      if (translated.length > 0) count(excluded, 'withdrawn', translated.length);
+      continue;
+    }
     if (english.length !== 1) {
       if (translated.length > 0) count(excluded, english.length === 0 ? 'no English HTML leaflet' : 'several English parts', translated.length);
       continue;

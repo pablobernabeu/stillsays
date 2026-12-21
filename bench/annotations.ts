@@ -39,24 +39,12 @@ import {
   bioItems, bioMqmFiles, figureDiffers, involvesNegation, involvesNumberOrDate, LONGEST_TYPED_SPAN, MAJOR, overlaps,
   raisedDotPieces, sourceIssue, wmtItems, wmtMqmFile, type AnnotatedItem, type BioPreparation, type MarkedError, type WmtPreparation,
 } from './annotation-data.ts';
-import { blindFile } from './blind-judgements.ts';
-import { wmtSegments } from './corpora.ts';
-import { pageDisplay } from './leaflet-run.ts';
+import { BLIND_VERDICTS, blindFile, type ShownGroup } from './blind-judgements.ts';
+import { wmtSegments, type WmtSegment } from './corpora.ts';
+import { pageDisplay, shownGroups } from './leaflet-run.ts';
 import { engineChecksum, saveJson } from './results.ts';
 
 export const ANNOTATIONS_FILE = resolve(root, 'bench/data/results-annotations.json');
-
-type Group = 'main' | 'hint' | 'off';
-
-/** Where the page would put one finding: as places.ts groups it, a weak finding or one in an untested check is a hint. */
-function groupOf(lang: LangCode): (finding: Finding) => Group {
-  const shownAs = pageDisplay(lang);
-  return (finding) => {
-    const shown = shownAs(finding);
-    if (shown === 'off') return 'off';
-    return shown === 'hint' || shown === 'untested' || shown === 'unknown' || finding.strength === 'weak' ? 'hint' : 'main';
-  };
-}
 
 type Outcome =
   | 'accuracy-major' | 'accuracy-minor' | 'accuracy-neutral' | 'other-category'
@@ -74,7 +62,7 @@ interface FindingRecord {
   domain: string;
   check: CheckId;
   change: Finding['change'];
-  shownAs: Group;
+  shownAs: ShownGroup;
   originalValue?: string;
   otherValue?: string;
   outcome: Outcome;
@@ -149,7 +137,7 @@ export function measure(items: readonly AnnotatedItem[]): Measured {
   const findings: FindingRecord[] = [];
   const errors: ErrorRecord[] = [];
   const failures: string[] = [];
-  const groups = new Map<LangCode, (finding: Finding) => Group>();
+  const displays = new Map<LangCode, ReturnType<typeof pageDisplay>>();
   let documents = 0;
   let passageCheckRanIn = 0;
 
@@ -167,8 +155,9 @@ export function measure(items: readonly AnnotatedItem[]): Measured {
     documents += 1;
     const passageCheckRan = comparison.checks.some(({ check, ran }) => check === 'passage' && ran);
     if (passageCheckRan) passageCheckRanIn += 1;
-    if (!groups.has(first.lang)) groups.set(first.lang, groupOf(first.lang));
-    const shownAs = groups.get(first.lang)!;
+    if (!displays.has(first.lang)) displays.set(first.lang, pageDisplay(first.lang));
+    // Each finding is placed in a group by the code of the page, as for the leaflets, without an English version.
+    const groups = shownGroups(comparison, displays.get(first.lang)!);
 
     const originalAt = offsets(comparison.original, originalBlocks);
     const otherAt = offsets(comparison.other, otherBlocks);
@@ -177,10 +166,10 @@ export function measure(items: readonly AnnotatedItem[]): Measured {
       const at = (side === 'original' ? originalAt : otherAt)[span.segment]!;
       return { block: segment.block, start: at + span.start, end: at + span.end };
     };
-    const placed = comparison.findings.map((finding) => {
+    const placed = comparison.findings.map((finding, index) => {
       const target = finding.other.map((span) => placeOn('other', span));
       const source = finding.original.map((span) => placeOn('original', span));
-      return { finding, target, source, blocks: new Set([...target, ...source].map(({ block }) => block)), shown: shownAs(finding) };
+      return { finding, target, source, blocks: new Set([...target, ...source].map(({ block }) => block)), shown: groups[index]! };
     });
 
     // (a) Where each finding falls.
@@ -210,7 +199,9 @@ export function measure(items: readonly AnnotatedItem[]): Measured {
         ...(finding.otherValue !== undefined ? { otherValue: finding.otherValue } : {}),
         outcome,
         onlyBySegmentOmission: bySpan === 0 && hit.length > 0,
-        entityArtefact: values.some((value) => value !== undefined && /^\d+$/.test(value) && doc.some((item) => item.target.includes(`&#${value}`) || item.source.includes(`&#${value}`))),
+        // A value may list several figures, as in '39, 40', and each is tried, as in the breakdown of raised dots below.
+        entityArtefact: values.flatMap((value) => (value === undefined ? [] : value.split(', ')))
+          .some((value) => /^\d+$/.test(value) && doc.some((item) => item.target.includes(`&#${value}`) || item.source.includes(`&#${value}`))),
         originalSentence: [...new Set(finding.original.map((span) => comparison.original[span.segment]!.text))].join(' / '),
       });
     }
@@ -243,7 +234,7 @@ export function measure(items: readonly AnnotatedItem[]): Measured {
   return { documents, passageCheckRanIn, failures, findings, errors };
 }
 
-// ---------- Counts ----------
+// Counts -------------------------------------------------------------------------------------
 
 /** A count and what it is out of. */
 export interface Share {
@@ -442,11 +433,25 @@ function breakdowns({ findings }: Measured) {
   };
 }
 
-// ---------- The blind judge and the annotators ----------
+// The blind judge and the annotators ---------------------------------------------------------
 
 type HumanMark = 'accuracy error on the words raised' | 'accuracy error in the same sentence' | 'accuracy error elsewhere in the segment' | 'other error only' | 'no error marked';
 
 const HUMAN_MARKS: readonly HumanMark[] = ['accuracy error on the words raised', 'accuracy error in the same sentence', 'accuracy error elsewhere in the segment', 'other error only', 'no error marked'];
+
+const flat = (within: string): string => within.replace(/\s+/g, ' ').trim();
+
+/**
+ * The WMT24++ row that holds the sentences a judged finding was shown with, or
+ * undefined. A finding whose sentences stand in more than one row is refused,
+ * since the first of them in the file need not be the one that was judged.
+ */
+export function rowOf(seen: { original: { text: string }; other: { text: string } }, rows: readonly WmtSegment[]): WmtSegment | undefined {
+  const holds = (whole: string, part: string): boolean => part === '' || flat(whole).includes(flat(part));
+  const found = rows.filter((row) => holds(row.target, seen.other.text) && holds(row.source, seen.original.text));
+  if (found.length > 1) throw new Error(`A judged finding stands in ${found.length} rows of WMT24++: ${(seen.other.text || seen.original.text).slice(0, 60)}`);
+  return found[0];
+}
 
 /**
  * WMT24++ (Spanish of Mexico) keeps the original WMT24 reference as
@@ -456,7 +461,6 @@ const HUMAN_MARKS: readonly HumanMark[] = ['accuracy error on the words raised',
  * the judge and the annotators read the same words.
  */
 export async function judgeAndAnnotators(wmt: readonly AnnotatedItem[]) {
-  const flat = (within: string): string => within.replace(/\s+/g, ' ').trim();
   const judgements = (blindFile()?.judgements ?? []).filter(({ corpus, lang }) => corpus === 'WMT24++' && lang === 'es');
   const rows = await wmtSegments('es');
   const reference = new Map<string, AnnotatedItem>();
@@ -470,9 +474,8 @@ export async function judgeAndAnnotators(wmt: readonly AnnotatedItem[]) {
   const byVerdict: Record<string, { notInSample: number; postEdited: number }> = {};
   const both: { id: string; verdict: string; human: HumanMark }[] = [];
   for (const judgement of judgements) {
-    const { original, other } = judgement.seen;
-    const row = rows.find((candidate) =>
-      (other.text === '' || flat(candidate.target).includes(flat(other.text))) && (original.text === '' || flat(candidate.source).includes(flat(original.text))));
+    const { other } = judgement.seen;
+    const row = rowOf(judgement.seen, rows);
     if (!row) {
       unplaced += 1;
       continue;
@@ -489,8 +492,11 @@ export async function judgeAndAnnotators(wmt: readonly AnnotatedItem[]) {
       verdict.postEdited++;
       continue;
     }
-    // The MQM text and the WMT24++ text agree once spaces are folded, so places are found in the MQM text.
+    // The MQM text and the WMT24++ text agree once spaces are folded, and places are found in the MQM text. The sentence
+    // is looked for as the judge saw it, unfolded, so a difference in spacing stops the run. Without the stop, the finding
+    // would move silently to 'elsewhere in the segment'.
     const sentenceAt = other.text === '' ? -1 : item.target.indexOf(other.text);
+    if (other.text !== '' && sentenceAt < 0) throw new Error(`${judgement.id}: the judged sentence is not in the MQM text as the judge saw it`);
     const sentence = sentenceAt < 0 ? undefined : { start: sentenceAt, end: sentenceAt + other.text.length };
     const valueSpans = sentence === undefined ? [] : (judgement.otherValue ?? '').split(', ').filter((value) => value !== '').flatMap((value) => {
       const spans: { start: number; end: number }[] = [];
@@ -507,7 +513,7 @@ export async function judgeAndAnnotators(wmt: readonly AnnotatedItem[]) {
     else human = 'no error marked';
     both.push({ id: judgement.id, verdict: judgement.verdict, human });
   }
-  const table = Object.fromEntries(['real', 'harmless', 'false', 'unsure'].map((verdict) => [
+  const table = Object.fromEntries(BLIND_VERDICTS.map((verdict) => [
     verdict, Object.fromEntries(HUMAN_MARKS.map((human) => [human, both.filter((entry) => entry.verdict === verdict && entry.human === human).length])),
   ]));
   const falseOnes = both.filter(({ verdict }) => verdict === 'false');
@@ -526,7 +532,7 @@ export async function judgeAndAnnotators(wmt: readonly AnnotatedItem[]) {
   };
 }
 
-// ---------- The run ----------
+// The run ------------------------------------------------------------------------------------
 
 export interface AnnotationResults {
   about: string;

@@ -6,9 +6,28 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Added
+
+- A job in the workflow runs the type check and the unit tests on Node 22.18.0, the minimum that `package.json`, the README and the contributing guide state. It is the first release of Node 22 that strips types by default and has `import.meta.main`.
+- `docs/DESIGN.md` lists two more faults to mend in the next version of the checks. First, the release rule should only ever demote a check, since on the published leaflets Ukrainian, and Spanish with the English version, went over one main finding in 40 sentences. Second, the page lists names of months as not checked in six languages whose months the checks read from the browser.
+
 ### Changed
 
 - The README, `docs/EVIDENCE.md` and the evidence page say that the 5 findings on published leaflets that anybody can check by their digits were reported to GOV.UK on 20 December 2026.
+- The workflow uploads the site with `actions/upload-pages-artifact` 5.0.1, pinned by its commit.
+- The code of conduct gives a way to report a problem without a GitHub account, by writing to the maintainer through <https://pablobernabeu.github.io>.
+- The scripts of the tests on real translations no longer assume what they do not check. They stop with an error at a severity that neither annotation release uses, at a judged finding that two rows of WMT24++ could hold, at a judged sentence that does not stand in the annotated text as the judge saw it, and at a subset that the report does not know.
+- `bench/annotations.ts` decides with the code of the page whether each finding is a main finding, a hint or left out, as `bench/leaflet-run.ts` does.
+
+### Fixed
+
+All the fixes below are in the scripts of the tests on real translations, and none of them changes a published count. `bench/annotations.ts` gives the same `bench/data/results-annotations.json` as before, and `bench/real-report.ts` gives the same tables.
+
+- Figures written in digits outside ASCII no longer all agree with one another when the annotated translations are read (`bench/annotation-data.ts`).
+- Each figure in a list is tried when a finding on the annotated translations is checked for a character reference such as '&#39;' (`bench/annotations.ts`).
+- The share of a translation written in the script of its language counts letters only, so digits, combining marks and punctuation of that script no longer stand in for letters (`bench/leaflets.ts`).
+- Among the reasons for leaving a pair of leaflets out, a withdrawn publication counts once for each of its translations, as every other reason counts pairs (`bench/leaflets.ts`).
+- A run on the leaflets lists the checks that ran on any pair, and plants errors for each of them, where it used to look at the first pair alone (`bench/leaflet-run.ts`).
 
 ## [0.1.0] - 2026-12-20
 
