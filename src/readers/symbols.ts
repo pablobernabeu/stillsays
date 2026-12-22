@@ -45,7 +45,8 @@ export function symbolText(font: string, hexCode: string): string {
   if (!/^[0-9a-f]{1,4}$/i.test(hexCode)) return '';
   const code = Number.parseInt(hexCode, 16);
   const place = code >= 0xf000 && code <= 0xf0ff ? code - 0xf000 : code;
-  const table = FONTS[font.toLowerCase()];
+  // A font named after a property of every object, such as 'Constructor', must not find a table.
+  const table = Object.hasOwn(FONTS, font.toLowerCase()) ? FONTS[font.toLowerCase()] : undefined;
   if (table) return table[place] ?? (table === SYMBOL_FONT && isPlain(place) ? String.fromCharCode(place) : '');
   return code >= 0xe000 && code <= 0xf8ff ? '' : String.fromCharCode(code);
 }

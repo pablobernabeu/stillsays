@@ -44,6 +44,12 @@ describe('paragraphs and runs', () => {
     assert.deepEqual(await texts(body), ['≥5 μg ✓•']);
   });
 
+  it('reads a symbol in a font named after a property of every object as its own character', async () => {
+    const symbol = (font: string, code: string) => `<w:r><w:sym w:font="${font}" w:char="${code}"/></w:r>`;
+    const body = `<w:p>${symbol('Constructor', '0041')}${symbol('toString', '0042')}${symbol('__proto__', '0043')}</w:p>`;
+    assert.deepEqual(await texts(body), ['ABC']);
+  });
+
   it('reads tick boxes typed as letters in a symbol font', async () => {
     const boxes = `<w:p>${run('Yes ')}${run('o', '<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/>')}${run(' No ')}${run('o', '<w:rFonts w:ascii="Arial"/>')}</w:p>`;
     assert.deepEqual(await texts(boxes), ['Yes □ No o']);

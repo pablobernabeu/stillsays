@@ -6,6 +6,10 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Fixed
+
+- A symbol in a Word file whose font is named after a property that every object has, such as 'Constructor', is read as its own character instead of being dropped.
+
 ## [0.1.1] - 2026-12-21
 
 The site stores nothing in the browser until the visitor asks for something that needs it, and everything it then stores is strictly necessary for a service that the visitor requested. Under the UK's rules on storage in browsers, such storage needs no consent. The rules are in regulation 6 of the Privacy and Electronic Communications (EC Directive) Regulations 2003 and in their Schedule A1, in force since 5 February 2026. Version 0.1.0 kept a copy of the site on every visit without asking, and kept a chosen theme and tab after the visit had ended. It also made an empty store for models wherever it offered a translation. Copies of the site kept without asking now remove themselves, and a page removes the settings and the empty store when it opens. The checks are unchanged at version 0.2.0.
