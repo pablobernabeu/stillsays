@@ -822,7 +822,7 @@ Times, and many of the figures with the English version, were tested on fewer th
 
 ## Running the test again
 
-You need Node 22.18 or later, about 300 MB of disk space and several hours. The texts are downloaded when they are first needed.
+You need Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), about 300 MB of disk space and several hours. The texts are downloaded when they are first needed.
 
 ```
 npm install

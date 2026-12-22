@@ -6,9 +6,14 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Changed
+
+- StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), where it needed 22.18. Node 22.13.0 to 22.22.0, 24.0.0 to 24.13.0 and Node 25 before 25.4.0 decode text in the Windows-1252 code page as Latin-1 (https://github.com/nodejs/node/issues/60888). When the unit tests or the scripts of the tests on real translations run in those releases, the readers turn a curly apostrophe or a euro sign in a plain-text file into a control character. Browsers decode such text correctly, so the site was never affected. The job of the workflow on the oldest Node uses 22.22.1.
+
 ### Fixed
 
 - A symbol in a Word file whose font is named after a property that every object has, such as 'Constructor', is read as its own character instead of being dropped.
+- On Node 22.18.0 the tests of encodings failed while their suite was being built, and that release did not count the failure, so the job on the oldest Node passed without running them. Each case now makes its bytes inside its own test. A new test decodes Windows-1252 bytes written from the code page's table, without the decoder under test, and the job fails on any test or suite that its report marks as failed.
 
 ## [0.1.1] - 2026-12-21
 

@@ -53,10 +53,11 @@ jobs:
           if-no-files-found: ignore
 
   # The minimum version of Node that package.json, the README and the
-  # contributing guide state. 22.18.0 is the first release of Node 22 that
-  # strips types by default and knows import.meta.main. The site is built on
-  # Node 26 alone, so this job does not hold back a deployment. The browser
-  # tests need the models and run in the job above only.
+  # contributing guide state. 22.22.1 is the first release of Node 22 that
+  # strips types by default, knows import.meta.main and decodes Windows-1252
+  # as browsers do (https://github.com/nodejs/node/issues/60888). The site is
+  # built on Node 26 alone, so this job does not hold back a deployment. The
+  # browser tests need the models and run in the job above only.
   test-oldest-node:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -65,12 +66,20 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22.18.0
+          node-version: 22.22.1
           cache: npm
 
       - run: npm ci
       - run: npm run check
-      - run: npm test
+
+      # The tests of npm test, with a copy of their report. Node 22.18.0 let a
+      # suite that failed while it was being built pass without counting it, so
+      # the next step also fails on any test or suite that the report marks as
+      # failed.
+      - run: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=test-report.tap "test/**/*.test.ts"
+      - name: Fail on any test or suite that failed
+        run: |
+          if grep -n '^ *not ok' test-report.tap | grep -v '# TODO'; then exit 1; fi
 
   build:
     needs: test

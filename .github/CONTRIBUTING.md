@@ -14,7 +14,7 @@ They are in `src/engine/lexicon/`, one file for each language.
 
 ## Setting up
 
-StillSays needs Node 22.18 or later, which runs TypeScript directly.
+StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line). These releases run TypeScript directly and read text in the Windows-1252 code page correctly.
 
 ```bash
 npm ci

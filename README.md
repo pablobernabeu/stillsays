@@ -51,7 +51,7 @@ Every language in the first, second and fourth groups has a translation model, a
 
 ## Running it locally
 
-StillSays needs Node 22.18 or later, which runs TypeScript directly. It has no run-time dependencies.
+StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line). These releases run TypeScript directly and read text in the Windows-1252 code page correctly. It has no run-time dependencies.
 
 ```bash
 npm ci
