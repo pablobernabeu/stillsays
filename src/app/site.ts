@@ -26,6 +26,8 @@ export function startThemeSwitch(): void {
 /** Asks the waiting version to take over, and loads the page again once it has. */
 function offerNewVersion(waiting: ServiceWorker): void {
   const reload = (): void => {
+    // A version that made the removed copy again takes over without being asked, so the page has only to load again.
+    if (waiting.state !== 'installed') return location.reload();
     navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
     waiting.postMessage(TAKE_OVER);
   };
@@ -105,8 +107,9 @@ export async function startOfflineChoice(root: string, copy: Promise<ServiceWork
     status.textContent = text;
     if (focused) (kept ? remove : keep).focus();
   };
+  // One flag for both buttons, and only one of them shown, so that keeping and removing the copy never overlap.
   let busy = false;
-  const run = async (button: HTMLButtonElement, during: string, work: () => Promise<boolean>, after: (done: boolean) => void): Promise<void> => {
+  const run = async <T>(button: HTMLButtonElement, during: string, work: () => Promise<T>, after: (done: T) => void): Promise<void> => {
     if (busy) return;
     busy = true;
     button.setAttribute('aria-disabled', 'true');
@@ -117,7 +120,7 @@ export async function startOfflineChoice(root: string, copy: Promise<ServiceWork
     after(done);
   };
   keep.addEventListener('click', () => {
-    void run(keep, say.copyKeeping(), () => keepCopy(tools), (done) => show(done, done ? say.copyKept() : say.copyNotKept()));
+    void run(keep, say.copyKeeping(), () => keepCopy(tools), (outcome) => show(outcome === 'kept', say.keepOutcome(outcome)));
   });
   remove.addEventListener('click', () => {
     void run(remove, say.copyRemoving(), () => removeCopy(tools), (done) => show(!done, done ? say.copyRemoved() : say.copyNotRemoved()));

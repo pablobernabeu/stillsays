@@ -19,6 +19,15 @@ export const SITE_CACHE_PREFIX = 'stillsays-site-';
 export const WORKER_SCRIPT = 'service-worker.js';
 /** What a page sends to a waiting worker to let it take over. Pages of version 0.1.0 send the same. */
 export const TAKE_OVER = 'take-over';
+/** What a page sends to the worker, with a port for the answer, to have it make its copy again where the copy is missing. */
+export const KEEP_WHOLE = 'keep-whole';
+/**
+ * How long a page waits for that answer, in milliseconds. Making the copy
+ * again fetches the site's files, under 2 MB, once more. A worker of version
+ * 0.1.1 does not know the message and never answers. The newer script on the
+ * server replaces such a worker first, unless the page cannot reach it.
+ */
+export const KEEP_WHOLE_LIMIT = 120_000;
 
 /**
  * The caches of the two builds that version 0.1.0 deployed, on 20 and 21
@@ -43,13 +52,27 @@ export const isKeptScript = (scriptURL: string): boolean => new URL(scriptURL).s
 
 type Workers = Pick<ServiceWorkerContainer, 'getRegistration' | 'register'>;
 
+/** Resolves once the time has passed, unless the signal is aborted first. */
+export type Wait = (milliseconds: number, signal: AbortSignal) => Promise<void>;
+
+export const wait: Wait = (milliseconds, signal) =>
+  new Promise((resolve) => {
+    const timer = setTimeout(resolve, milliseconds);
+    signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+  });
+
 export interface OfflineTools {
   /** Absent where the browser cannot keep a copy, as in some private windows and on pages without HTTPS. */
   workers?: Workers | undefined;
   caches?: Pick<CacheStorage, 'keys' | 'delete'> | undefined;
   /** The folder of the site, which is also the scope of its worker. */
   root: string;
+  /** How the page waits for the worker before giving up. It is the browser's clock unless a test gives another. */
+  wait?: Wait | undefined;
 }
+
+/** What became of a request to keep the copy. With 'timed out', the worker did not answer in time and the copy was removed. */
+export type KeepOutcome = 'kept' | 'failed' | 'timed out';
 
 export const canKeepCopy = ({ workers, caches }: OfflineTools): boolean => Boolean(workers && caches);
 
@@ -109,21 +132,35 @@ export async function settleCopy(tools: OfflineTools): Promise<ServiceWorkerRegi
 
 /**
  * Registers the worker and waits until its copy is complete. A copy that fails
- * half-way is removed, since it would only take up space.
+ * half-way, or whose worker does not answer in time, is removed, since it
+ * would only take up space.
+ *
+ * After 'Remove the copy', a page that the worker still serves keeps the
+ * worker alive. Registering again, from that page or another, then takes
+ * back the same worker without installing it, so nothing would make its
+ * deleted copy again. Nor does the browser look for a newer script, although
+ * the server may hold a newer version by then, whose files the old worker
+ * cannot copy. The page therefore looks for a newer version itself, and then
+ * asks the newest worker to make its copy again if it is missing.
  */
-export async function keepCopy(tools: OfflineTools): Promise<boolean> {
+export async function keepCopy(tools: OfflineTools): Promise<KeepOutcome> {
+  let outcome: KeepOutcome = 'failed';
   try {
     const registration = await tools.workers?.register(keptScript(tools.root));
-    if (registration && (await settled(registration))) return true;
+    // Where the server cannot be reached, the worker that the browser took back is asked all the same.
+    if (registration && !registration.installing) await registration.update().catch(() => undefined);
+    const worker = registration ? await settled(registration) : null;
+    if (worker) outcome = await keptWhole(worker, tools.wait ?? wait);
+    if (outcome === 'kept') return outcome;
   } catch {
     // Handled below, as a copy that was not kept.
   }
   await removeCopy(tools);
-  return false;
+  return outcome;
 }
 
 /**
- * True once the new worker has its copy and has taken over, false if it gave
+ * The new worker, once it has its copy and has taken over, or null if it gave
  * up. A worker that waits behind an older copy kept on request also has its
  * copy already. One that waits behind a worker at the bare address is asked
  * to take over at once, since that worker is removing a copy kept without
@@ -131,20 +168,52 @@ export async function keepCopy(tools: OfflineTools): Promise<boolean> {
  * the same registration while the old one still serves this page, and the new
  * worker would otherwise wait until the page is closed.
  */
-function settled(registration: ServiceWorkerRegistration): Promise<boolean> {
+function settled(registration: ServiceWorkerRegistration): Promise<ServiceWorker | null> {
   const worker = registration.installing ?? registration.waiting ?? registration.active;
   return new Promise((resolve) => {
     const look = (): void => {
       const older = registration.active;
-      if (!worker || worker.state === 'redundant') resolve(false);
-      else if (worker.state === 'activated') resolve(true);
+      if (!worker || worker.state === 'redundant') resolve(null);
+      else if (worker.state === 'activated') resolve(worker);
       else if (worker.state === 'installed' && older) {
-        if (isKeptScript(older.scriptURL)) resolve(true);
+        if (isKeptScript(older.scriptURL)) resolve(worker);
         else worker.postMessage(TAKE_OVER);
       }
     };
     worker?.addEventListener('statechange', look);
     look();
+  });
+}
+
+/**
+ * Asks the worker to make its copy again if the copy is missing, and waits for
+ * its answer, but no longer than KEEP_WHOLE_LIMIT. A worker that never
+ * answers, such as one that the browser stopped, would otherwise leave both
+ * buttons waiting until the page is closed.
+ */
+function keptWhole(worker: ServiceWorker, waitFor: Wait): Promise<KeepOutcome> {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const clock = new AbortController();
+    let ended = false;
+    const end = (outcome: KeepOutcome): void => {
+      if (ended) return;
+      ended = true;
+      clock.abort();
+      // A late answer then goes nowhere.
+      channel.port1.close();
+      resolve(outcome);
+    };
+    channel.port1.onmessage = ({ data }) => end(data === true ? 'kept' : 'failed');
+    waitFor(KEEP_WHOLE_LIMIT, clock.signal).then(
+      () => end('timed out'),
+      () => end('timed out'),
+    );
+    try {
+      worker.postMessage(KEEP_WHOLE, [channel.port2]);
+    } catch {
+      end('failed');
+    }
   });
 }
 

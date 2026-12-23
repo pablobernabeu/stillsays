@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../scripts/serve.ts';
+import { KEEP_WHOLE } from '../src/app/offline-copy.ts';
 import { buildFirstVersion, type FirstVersion } from './first-version.ts';
 import { compare, expect, hasModel, LETTER, NOT_FOUND, places, results, test } from './site.ts';
 
@@ -123,6 +124,186 @@ test('removing the copy unregisters the worker and deletes its files, and leaves
   await page.reload();
   await expect(status(page)).toHaveText(NONE);
   expect(await stored(page)).toMatchObject({ workers: [], caches: ['stillsays-models-v1'] });
+});
+
+test('a copy kept again in the same tab after it was removed holds every file, and every page then works without a connection', async ({ page, context }) => {
+  await page.goto('./about.html');
+  await keepCopy(page);
+  await page.getByRole('button', { name: REMOVE }).click();
+  await expect(status(page)).toHaveText(REMOVED);
+  expect(await stored(page)).toMatchObject({ workers: [], caches: [] });
+  // The worker still serves this page, so the browser takes its registration back without installing the worker again.
+  await page.getByRole('button', { name: KEEP }).click();
+  await expect(status(page)).toHaveText(KEPT);
+  await expect(page.getByRole('button', { name: REMOVE })).toBeFocused();
+  expect(await stored(page)).toMatchObject({
+    workers: [new URL('./', page.url()).href],
+    caches: [expect.stringMatching(/^stillsays-site-[0-9a-f]{12}$/)],
+  });
+  expect(await workerScripts(page)).toEqual([new URL('service-worker.js?kept=1', page.url()).href]);
+  // Every file of the build except the worker itself, which the browser keeps.
+  const { files } = (await (await page.request.get('build.json')).json()) as { files: string[] };
+  expect(await page.evaluate(async () => (await (await caches.open((await caches.keys())[0]!)).keys()).length)).toBe(files.filter((file) => file !== 'service-worker.js').length);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(status(page)).toHaveText(KEPT);
+  await page.goto('./');
+  await compare(page, LETTER);
+  await expect(places(page)).toHaveCount(1);
+  await page.goto('./evidence.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+});
+
+test('a copy kept again in another tab, while a tab that the worker serves stays open, holds every file and works without a connection', async ({ page, context }) => {
+  await page.goto('./about.html');
+  await keepCopy(page);
+  await page.getByRole('button', { name: REMOVE }).click();
+  await expect(status(page)).toHaveText(REMOVED);
+  const other = await context.newPage();
+  await other.goto('./about.html');
+  await keepCopy(other);
+  expect(await stored(other)).toMatchObject({
+    workers: [new URL('./', other.url()).href],
+    caches: [expect.stringMatching(/^stillsays-site-[0-9a-f]{12}$/)],
+  });
+  const { files } = (await (await other.request.get('build.json')).json()) as { files: string[] };
+  expect(await other.evaluate(async () => (await (await caches.open((await caches.keys())[0]!)).keys()).length)).toBe(files.filter((file) => file !== 'service-worker.js').length);
+  await context.setOffline(true);
+  for (const tab of [other, page]) {
+    await tab.reload();
+    await expect(status(tab)).toHaveText(KEPT);
+  }
+});
+
+/** A copy of the build at an address of its own, to which a test deploys a newer version. */
+interface OwnSite {
+  /** The visitor's browser. The shared watch knows the usual address only. */
+  context: BrowserContext;
+  url: string;
+  folder: string;
+  /** Deploys a newer version, with a mark in the heading of the About page, and returns its version code. */
+  deploy(): string;
+}
+
+async function withOwnSite(browser: Browser, run: (site: OwnSite) => Promise<void>): Promise<void> {
+  const folder = mkdtempSync(join(tmpdir(), 'stillsays-'));
+  cpSync(dist, folder, { recursive: true, filter: (path) => !path.startsWith(join(dist, 'models')) });
+  const server = await startServer({ folder });
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  const faults: string[] = [];
+  context.on('weberror', (error) => faults.push(error.error().message));
+  const { version } = JSON.parse(readFileSync(join(dist, 'build.json'), 'utf8')) as { version: string };
+  const deploy = (): string => {
+    const next = `${version}-next`;
+    for (const file of ['service-worker.js', 'build.json']) {
+      writeFileSync(join(folder, file), readFileSync(join(dist, file), 'utf8').replaceAll(version, next));
+    }
+    writeFileSync(join(folder, 'about.html'), readFileSync(join(dist, 'about.html'), 'utf8').replace('<h1>', '<h1>New: '));
+    return next;
+  };
+  try {
+    await run({ context, url: server.url, folder, deploy });
+    expect(faults, 'faults on the pages').toEqual([]);
+  } finally {
+    await context.close();
+    await server.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+/** Opens the About page in a new tab, which the worker serves while the browser is offline. */
+async function openOffline({ context, url }: OwnSite): Promise<Page> {
+  await context.setOffline(true);
+  const page = await context.newPage();
+  await page.goto(`${url}about.html`);
+  return page;
+}
+
+test('a copy kept again while a newer version waits is that version, which takes over at once, and the note still loads it', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    const visitor = await site.context.newPage();
+    await visitor.goto(`${site.url}about.html`);
+    await keepCopy(visitor);
+    const next = site.deploy();
+    await visitor.reload();
+    await expect(visitor.getByText(NEWER)).toBeVisible();
+    await visitor.getByRole('button', { name: REMOVE }).click();
+    await expect(status(visitor)).toHaveText(REMOVED);
+    await visitor.getByRole('button', { name: KEEP }).click();
+    await expect(status(visitor)).toHaveText(KEPT);
+    // The older version has no copy left and fetches every file from the server, which holds the newer one.
+    await expect.poll(() => workerScripts(visitor)).toEqual([`${site.url}service-worker.js?kept=1`]);
+    expect(await visitor.evaluate(() => caches.keys())).toEqual([`stillsays-site-${next}`]);
+    const other = await openOffline(site);
+    await expect(other.getByRole('heading', { level: 1 })).toContainText('New: ');
+    await expect(status(other)).toHaveText(KEPT);
+    // The page of the older version still offers the newer one, and its button loads it.
+    await Promise.all([visitor.waitForEvent('load'), visitor.getByRole('button', { name: 'Reload now' }).click()]);
+    await expect(visitor.getByRole('heading', { level: 1 })).toContainText('New: ');
+  });
+});
+
+test('the note in a second tab still loads the newer version once the first tab has taken it', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    const first = await site.context.newPage();
+    await first.goto(`${site.url}about.html`);
+    await keepCopy(first);
+    site.deploy();
+    await first.reload();
+    const second = await site.context.newPage();
+    await second.goto(`${site.url}about.html`);
+    for (const tab of [first, second]) {
+      await expect(tab.getByText(NEWER)).toBeVisible();
+      await Promise.all([tab.waitForEvent('load'), tab.getByRole('button', { name: 'Reload now' }).click()]);
+      await expect(tab.getByRole('heading', { level: 1 })).toContainText('New: ');
+    }
+  });
+});
+
+test('a copy kept again after a newer version was deployed, while a page of the older one stays open, is the newer version', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    const visitor = await site.context.newPage();
+    await visitor.goto(`${site.url}about.html`);
+    await keepCopy(visitor);
+    // The browser has not looked for the newer version yet, and the older worker cannot copy files that the server no longer holds.
+    const next = site.deploy();
+    await visitor.getByRole('button', { name: REMOVE }).click();
+    await expect(status(visitor)).toHaveText(REMOVED);
+    await visitor.getByRole('button', { name: KEEP }).click();
+    await expect(status(visitor)).toHaveText(KEPT);
+    await expect.poll(() => workerScripts(visitor)).toEqual([`${site.url}service-worker.js?kept=1`]);
+    expect(await visitor.evaluate(() => caches.keys())).toEqual([`stillsays-site-${next}`]);
+    const other = await openOffline(site);
+    await expect(other.getByRole('heading', { level: 1 })).toContainText('New: ');
+    await expect(status(other)).toHaveText(KEPT);
+  });
+});
+
+test('a copy kept again behind a worker that does not know the request, as one of version 0.1.1, is made by the newer version without waiting', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    // Such a worker keeps and serves its copy as the current one does, but never answers the request to make it again.
+    const script = join(site.folder, 'service-worker.js');
+    writeFileSync(script, readFileSync(script, 'utf8').replace(`"${KEEP_WHOLE}"`, `"${KEEP_WHOLE}-unknown"`));
+    const visitor = await site.context.newPage();
+    await visitor.goto(`${site.url}about.html`);
+    // The page of version 0.1.1 sent no request once its worker had taken over.
+    await visitor.evaluate(async () => {
+      await navigator.serviceWorker.register('service-worker.js?kept=1');
+      await navigator.serviceWorker.ready;
+    });
+    await visitor.reload();
+    await expect(status(visitor)).toHaveText(KEPT);
+    await visitor.getByRole('button', { name: REMOVE }).click();
+    await expect(status(visitor)).toHaveText(REMOVED);
+    const next = site.deploy();
+    await visitor.getByRole('button', { name: KEEP }).click();
+    await expect(status(visitor)).toHaveText(KEPT);
+    await expect.poll(() => workerScripts(visitor)).toEqual([`${site.url}service-worker.js?kept=1`]);
+    expect(await visitor.evaluate(() => caches.keys())).toEqual([`stillsays-site-${next}`]);
+    const other = await openOffline(site);
+    await expect(other.getByRole('heading', { level: 1 })).toContainText('New: ');
+    await expect(status(other)).toHaveText(KEPT);
+  });
 });
 
 test('a new version waits until the user asks for it, and leaves the models alone', async ({ context }) => {

@@ -5,12 +5,16 @@ import {
   findCopy,
   FIRST_VERSION_CACHES,
   isKeptScript,
+  KEEP_WHOLE,
+  KEEP_WHOLE_LIMIT,
   keepCopy,
   keptScript,
   removeCopy,
   settleCopy,
   TAKE_OVER,
+  wait,
   type OfflineTools,
+  type Wait,
 } from '../../src/app/offline-copy.ts';
 import { watchOfflineCopy } from '../../src/app/site.ts';
 
@@ -26,10 +30,20 @@ class FakeWorker extends EventTarget {
   readonly scriptURL: string;
   /** What a waiting worker does when a page asks it to take over. */
   takeOver?: () => void;
+  /** The cache of the worker's copy, which the worker makes again when a page asks and the copy is missing. */
+  readonly cacheName: string;
+  caches: FakeCaches | null = null;
+  /** False where the worker cannot make its copy again, as without a connection. */
+  refills = true;
+  /** False for a worker that never answers, such as one of version 0.1.1. */
+  answers = true;
+  /** How often a page asked the worker to make its copy again. */
+  asked = 0;
 
-  constructor(scriptURL: string) {
+  constructor(scriptURL: string, cacheName = 'stillsays-site-new') {
     super();
     this.scriptURL = scriptURL;
+    this.cacheName = cacheName;
   }
 
   become(state: ServiceWorkerState): void {
@@ -37,8 +51,13 @@ class FakeWorker extends EventTarget {
     this.dispatchEvent(new Event('statechange'));
   }
 
-  postMessage(data: unknown): void {
+  postMessage(data: unknown, transfer: Transferable[] = []): void {
     if (data === TAKE_OVER) this.takeOver?.();
+    if (data !== KEEP_WHOLE) return;
+    this.asked += 1;
+    const { caches, cacheName } = this;
+    if (caches !== null && !caches.names.has(cacheName) && this.refills) caches.names.add(cacheName);
+    if (this.answers) (transfer[0] as MessagePort).postMessage(caches === null || caches.names.has(cacheName));
   }
 }
 
@@ -49,6 +68,8 @@ class FakeRegistration extends EventTarget {
   unregistered = false;
   /** How often the page asked the browser to look for a new version. */
   updates = 0;
+  /** What the browser does when it looks, such as installing a newer script that the server holds. */
+  onUpdate?: () => void;
   /** The events that the page listens for. */
   readonly listened: string[] = [];
   readonly scope: string;
@@ -70,6 +91,7 @@ class FakeRegistration extends EventTarget {
 
   async update(): Promise<void> {
     this.updates += 1;
+    this.onUpdate?.();
   }
 }
 
@@ -84,6 +106,12 @@ class FakeWorkers {
   readonly outcome: 'activated' | 'redundant' | 'refused';
   /** The worker that serves the page, which the page reads before it offers a new version. */
   readonly controller = null;
+  /**
+   * True where the server holds the script that the newest worker runs, so
+   * that registering again starts no new worker and returns the registration
+   * as it is, as browsers do.
+   */
+  unchanged = false;
 
   constructor(caches: FakeCaches, outcome: FakeWorkers['outcome'] = 'activated') {
     this.caches = caches;
@@ -102,10 +130,18 @@ class FakeWorkers {
     // Chrome takes back a registration that is being removed while a page that its worker serves is open.
     const kept = this.registrations.find((registration) => registration.scope === scope);
     if (kept) kept.unregistered = false;
+    if (kept && this.unchanged && (kept.waiting ?? kept.active)?.scriptURL === String(script)) return kept;
     const registration = kept ?? new FakeRegistration(scope);
-    const worker = new FakeWorker(String(script));
-    registration.installing = worker;
     if (!kept) this.registrations.push(registration);
+    this.install(registration, String(script));
+    return registration;
+  }
+
+  /** Starts a new worker in the registration, as the browser does for a script at another address or a newer one. */
+  install(registration: FakeRegistration, script: string): void {
+    const worker = new FakeWorker(script);
+    worker.caches = this.caches;
+    registration.installing = worker;
     const activate = (): void => {
       registration.waiting = null;
       registration.active = worker;
@@ -128,17 +164,18 @@ class FakeWorkers {
       worker.become('installed');
       activate();
     }, 5);
-    return registration;
   }
 
   /** A registration that already exists, with an active worker and perhaps a newer one that waits. */
   add(scope: string, script = KEPT, waiting?: string): FakeRegistration {
     const registration = new FakeRegistration(scope);
-    registration.active = new FakeWorker(script);
+    registration.active = new FakeWorker(script, 'stillsays-site-a1b2c3');
     registration.active.state = 'activated';
+    registration.active.caches = this.caches;
     if (waiting) {
       registration.waiting = new FakeWorker(waiting);
       registration.waiting.state = 'installed';
+      registration.waiting.caches = this.caches;
     }
     this.registrations.push(registration);
     return registration;
@@ -194,9 +231,11 @@ describe('the copy for use without a connection', () => {
 
   test('is kept once the worker has its files and has taken over, at the marked address', async () => {
     const { tools, workers, caches } = browser();
-    assert.equal(await keepCopy(tools), true);
+    assert.equal(await keepCopy(tools), 'kept');
     assert.deepEqual(workers.scripts, [KEPT]);
     assert.equal((await findCopy(tools))?.active?.state, 'activated');
+    // The worker was installed from the server's script just now.
+    assert.equal(workers.registrations[0]?.updates, 0);
     assert.deepEqual([...caches.names], ['stillsays-site-new']);
   });
 
@@ -205,7 +244,7 @@ describe('the copy for use without a connection', () => {
     const old = workers.add(ROOT, BARE);
     await settleCopy(tools);
     assert.equal(old.unregistered, true);
-    assert.equal(await keepCopy(tools), true);
+    assert.equal(await keepCopy(tools), 'kept');
     assert.equal(old.unregistered, false);
     assert.equal(old.active?.scriptURL, KEPT);
     assert.equal(old.active?.state, 'activated');
@@ -216,7 +255,7 @@ describe('the copy for use without a connection', () => {
   test('waits behind an older copy kept on request, since its pages must not mix two versions', async () => {
     const { tools, workers } = browser();
     const ours = workers.add(ROOT, KEPT);
-    assert.equal(await keepCopy(tools), true);
+    assert.equal(await keepCopy(tools), 'kept');
     assert.equal(ours.waiting?.state, 'installed');
     assert.equal(ours.active?.scriptURL, KEPT);
     assert.notEqual(ours.active, ours.waiting);
@@ -225,16 +264,114 @@ describe('the copy for use without a connection', () => {
   test('that fails half-way leaves nothing behind, and the models stay', async () => {
     const { tools, workers, caches } = browser('redundant');
     caches.names.add('stillsays-models-v1');
-    assert.equal(await keepCopy(tools), false);
+    assert.equal(await keepCopy(tools), 'failed');
     assert.equal(await findCopy(tools), undefined);
     assert.equal(workers.registrations.length, 0);
     assert.deepEqual([...caches.names], ['stillsays-models-v1']);
   });
 
+  test('is made again when the visitor asks for it after removing it, from a page that the worker still serves', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    // The open page keeps the worker alive, and the server holds the same script, so registering again installs nothing.
+    workers.unchanged = true;
+    assert.equal(await removeCopy(tools), true);
+    assert.deepEqual([...caches.names], []);
+    assert.equal(await keepCopy(tools), 'kept');
+    assert.equal(await findCopy(tools), ours);
+    assert.equal(ours.updates, 1);
+    assert.equal(ours.active?.asked, 1);
+    assert.equal(ours.installing, null);
+    assert.deepEqual([...caches.names], ['stillsays-site-a1b2c3']);
+  });
+
+  test('is made by the newer version where the server holds one, since a worker that the browser takes back keeps its old script', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    workers.unchanged = true;
+    assert.equal(await removeCopy(tools), true);
+    // The old worker cannot copy files that the server no longer holds, and one of version 0.1.1 does not answer at all.
+    const old = ours.active!;
+    old.answers = false;
+    ours.onUpdate = () => workers.install(ours, KEPT);
+    assert.equal(await keepCopy({ ...tools, wait: (_milliseconds, signal) => wait(1_000, signal) }), 'kept');
+    assert.equal(ours.updates, 1);
+    assert.equal(old.asked, 0);
+    assert.equal(ours.waiting?.asked, 1);
+    assert.deepEqual([...caches.names], ['stillsays-site-new']);
+  });
+
+  test('is not said to be kept where the worker cannot make its removed copy again', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    ours.active!.refills = false;
+    workers.unchanged = true;
+    assert.equal(await removeCopy(tools), true);
+    assert.equal(await keepCopy(tools), 'failed');
+    assert.equal(await findCopy(tools), undefined);
+    assert.deepEqual([...caches.names], []);
+  });
+
+  test('is removed where its worker does not answer in time, as one of version 0.1.1 never does', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    ours.active!.answers = false;
+    workers.unchanged = true;
+    caches.names.add('stillsays-models-v1');
+    const waited: number[] = [];
+    const expired: Wait = async (milliseconds) => {
+      waited.push(milliseconds);
+    };
+    assert.equal(await keepCopy({ ...tools, wait: expired }), 'timed out');
+    assert.deepEqual(waited, [KEEP_WHOLE_LIMIT]);
+    assert.equal(ours.unregistered, true);
+    assert.deepEqual([...caches.names], ['stillsays-models-v1']);
+  });
+
+  test('stops the clock once the worker answers, and ignores an answer that comes too late', async () => {
+    const { tools, workers } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    workers.unchanged = true;
+    let clock: AbortSignal | undefined;
+    const watched: Wait = (_milliseconds, signal) => {
+      clock = signal;
+      return new Promise(() => undefined);
+    };
+    assert.equal(await keepCopy({ ...tools, wait: watched }), 'kept');
+    assert.equal(clock?.aborted, true);
+    // The answer arrives after the time has run out.
+    let answer: (() => void) | undefined;
+    const late = ours.active!;
+    late.postMessage = (_data, transfer = []) => {
+      answer = () => (transfer[0] as MessagePort).postMessage(true);
+    };
+    assert.equal(await keepCopy({ ...tools, wait: async () => undefined }), 'timed out');
+    answer?.();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.equal(ours.unregistered, true);
+  });
+
+  test('waits for the time given unless the clock is stopped', async () => {
+    const started = Date.now();
+    await wait(20, new AbortController().signal);
+    assert.ok(Date.now() - started >= 15);
+    const stopped = new AbortController();
+    let ended = false;
+    void wait(20, stopped.signal).then(() => {
+      ended = true;
+    });
+    stopped.abort();
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    assert.equal(ended, false);
+  });
+
   test('is not kept where the browser refuses the worker', async () => {
     const { tools } = browser('refused');
-    assert.equal(await keepCopy(tools), false);
-    assert.equal(await keepCopy({ ...tools, workers: undefined }), false);
+    assert.equal(await keepCopy(tools), 'failed');
+    assert.equal(await keepCopy({ ...tools, workers: undefined }), 'failed');
   });
 
   test('is removed with every earlier copy, and the models and other sites are left alone', async () => {

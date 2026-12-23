@@ -295,3 +295,11 @@ describe('what an example says about itself', () => {
     );
   });
 });
+
+describe('the copy for use without a connection', () => {
+  test('says what became of a request to keep it, and what to do next', () => {
+    assert.equal(say.keepOutcome('kept'), say.copyKept());
+    assert.match(say.keepOutcome('failed'), /could not be kept\. Check the internet connection and try again\.$/);
+    assert.equal(say.keepOutcome('timed out'), 'The browser took too long to keep the copy, so it was not kept. Close any other tabs of this site, then reload this page and try again.');
+  });
+});

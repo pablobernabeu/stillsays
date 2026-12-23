@@ -12,6 +12,7 @@ import type { TranslateErrorCode } from '../translate/errors.ts';
 import type { Trouble } from './background-protocol.ts';
 import { plainShare, SMALL_TEST, wholeInterval, type Interval, type Judge, type Use, type Verdicts } from './evidence-data.ts';
 import { OTHER_LANGUAGE, type LanguageProblem, type LanguageSupport, type SupportLevel } from './languages.ts';
+import type { KeepOutcome } from './offline-copy.ts';
 import type { Tally, Verdict } from './places.ts';
 
 export type Side = 'original' | 'other';
@@ -979,6 +980,14 @@ export const copyNone = (): string => 'No copy of the site is kept in this brows
 export const copyKeeping = (): string => 'Keeping a copy…';
 export const copyKept = (): string => 'A copy of the site is kept in this browser, so its pages open without a connection.';
 export const copyNotKept = (): string => 'The copy could not be kept. Check the internet connection and try again.';
+export const copyTooSlow = (): string => 'The browser took too long to keep the copy, so it was not kept. Close any other tabs of this site, then reload this page and try again.';
+
+/** What the About page says once the visitor's request to keep the copy has ended. */
+export function keepOutcome(outcome: KeepOutcome): string {
+  const said: Record<KeepOutcome, () => string> = { kept: copyKept, failed: copyNotKept, 'timed out': copyTooSlow };
+  return said[outcome]();
+}
+
 export const copyRemoving = (): string => 'Removing the copy…';
 export const copyRemoved = (): string => 'The copy was removed, so the pages need a connection again.';
 export const copyNotRemoved = (): string =>

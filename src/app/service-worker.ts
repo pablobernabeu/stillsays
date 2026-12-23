@@ -3,7 +3,8 @@
  * registers this worker only when the visitor asks for the copy, at an
  * address marked as src/app/offline-copy.ts explains. Each build has its own
  * cache, and a new version waits until every open page is closed or the
- * visitor asks for it, so that a page never mixes two versions.
+ * visitor asks for it, so that a page never mixes two versions. It waits
+ * only while the older version still has its copy, as keepWhole explains.
  *
  * Version 0.1.0 registered the worker at the bare address on every visit,
  * without asking. When the browser updates such a worker, this script finds
@@ -20,7 +21,7 @@
  * in caches with another prefix, and checks them before use.
  */
 
-import { dropFirstVersionCaches, isKeptScript, SITE_CACHE_PREFIX as PREFIX, TAKE_OVER, WORKER_SCRIPT } from './offline-copy.ts';
+import { dropFirstVersionCaches, FIRST_VERSION_CACHES, isKeptScript, KEEP_WHOLE, SITE_CACHE_PREFIX as PREFIX, TAKE_OVER, WORKER_SCRIPT } from './offline-copy.ts';
 
 const VERSION = '__BUILD_VERSION__';
 const CACHE = PREFIX + VERSION;
@@ -39,6 +40,40 @@ async function keepCopy(): Promise<void> {
   const files = build.files.filter((file) => file !== WORKER_SCRIPT);
   const cache = await caches.open(CACHE);
   await cache.addAll(files.map((file) => new Request(new URL(file, root), { cache: 'reload' })));
+}
+
+/**
+ * Makes the copy again where it is missing, and says whether the copy is
+ * whole. It is missing when the visitor removed the copy while a page that
+ * this worker serves stayed open, and then asked for it again, since the
+ * browser takes this worker back without installing it. A copy that cannot
+ * be made again leaves no empty cache behind.
+ *
+ * A worker that waits behind an older version takes over once its own copy
+ * is whole, if the older version has no copy left. The older worker then
+ * fetches every file from the server, which already holds this version, so
+ * the open pages get the same files as before, and they open without a
+ * connection again. Otherwise they would need one until all of them were
+ * closed. Asking to take over changes nothing for a worker that is active.
+ */
+async function keepWhole(): Promise<boolean> {
+  if (!(await caches.has(CACHE))) {
+    try {
+      await keepCopy();
+    } catch {
+      await caches.delete(CACHE).catch(() => false);
+      return false;
+    }
+  }
+  // Where the storage cannot be listed, the older copy may still be there.
+  if (!(await olderCopyKept().catch(() => true))) await worker.skipWaiting();
+  return true;
+}
+
+/** True while the copy of another build is kept. The caches of version 0.1.0 do not count, since a worker that keeps a copy on request never reads them. */
+async function olderCopyKept(): Promise<boolean> {
+  const names = await caches.keys();
+  return names.some((name) => name.startsWith(PREFIX) && name !== CACHE && !FIRST_VERSION_CACHES.includes(name));
 }
 
 async function dropOldCopies(): Promise<void> {
@@ -78,8 +113,11 @@ function isOurs(request: Request): boolean {
   return !/^models\/|\.wasm(?:\?|$)|^build\.json/.test(path);
 }
 
-worker.addEventListener('message', ({ data }) => {
-  if (data === TAKE_OVER) void worker.skipWaiting();
+worker.addEventListener('message', (event) => {
+  const [port] = event.ports;
+  if (event.data === TAKE_OVER) void worker.skipWaiting();
+  // The page waits for the answer, so the worker answers even where the browser's storage fails. A request without a port for the answer is ignored, and a worker at the bare address keeps no copy.
+  else if (event.data === KEEP_WHOLE && port) event.waitUntil((kept ? keepWhole() : Promise.resolve(false)).catch(() => false).then((whole) => port.postMessage(whole)));
 });
 // Browsers decide which events a worker handles when its script first runs, so the choice is made here.
 if (kept) {
