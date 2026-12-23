@@ -133,7 +133,9 @@ export async function settleCopy(tools: OfflineTools): Promise<ServiceWorkerRegi
 /**
  * Registers the worker and waits until its copy is complete. A copy that fails
  * half-way, or whose worker does not answer in time, is removed, since it
- * would only take up space.
+ * would only take up space, and no page should take it for a copy that works.
+ * A worker still making its copy finds it removed, as the worker in
+ * src/app/service-worker.ts explains.
  *
  * After 'Remove the copy', a page that the worker still serves keeps the
  * worker alive. Registering again, from that page or another, then takes
@@ -141,7 +143,10 @@ export async function settleCopy(tools: OfflineTools): Promise<ServiceWorkerRegi
  * deleted copy again. Nor does the browser look for a newer script, although
  * the server may hold a newer version by then, whose files the old worker
  * cannot copy. The page therefore looks for a newer version itself, and then
- * asks the newest worker to make its copy again if it is missing.
+ * asks the newest worker to make its copy again if it is missing. A worker
+ * cannot see its registration being removed, as by 'Remove the copy' in
+ * another tab just after this page registered it again, so the page checks
+ * the registration once the worker has answered.
  */
 export async function keepCopy(tools: OfflineTools): Promise<KeepOutcome> {
   let outcome: KeepOutcome = 'failed';
@@ -151,6 +156,7 @@ export async function keepCopy(tools: OfflineTools): Promise<KeepOutcome> {
     if (registration && !registration.installing) await registration.update().catch(() => undefined);
     const worker = registration ? await settled(registration) : null;
     if (worker) outcome = await keptWhole(worker, tools.wait ?? wait);
+    if (outcome === 'kept' && !(await findCopy(tools))) outcome = 'failed';
     if (outcome === 'kept') return outcome;
   } catch {
     // Handled below, as a copy that was not kept.

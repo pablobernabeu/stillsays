@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../scripts/serve.ts';
-import { KEEP_WHOLE } from '../src/app/offline-copy.ts';
+import { KEEP_WHOLE, KEEP_WHOLE_LIMIT, SITE_CACHE_PREFIX } from '../src/app/offline-copy.ts';
 import { buildFirstVersion, type FirstVersion } from './first-version.ts';
 import { compare, expect, hasModel, LETTER, NOT_FOUND, places, results, test } from './site.ts';
 
@@ -21,6 +21,8 @@ const REMOVE = 'Remove the copy';
 const NONE = 'No copy of the site is kept in this browser.';
 const KEPT = 'A copy of the site is kept in this browser, so its pages open without a connection.';
 const REMOVED = 'The copy was removed, so the pages need a connection again.';
+const NOT_KEPT = 'The copy could not be kept. Check the internet connection and try again.';
+const TOO_SLOW = 'The browser took too long to keep the copy, so it was not kept. Close any other tabs of this site, then reload this page and try again.';
 const NEWER = 'A newer version of this page is ready.';
 
 const status = (page: Page): Locator => page.locator('.offline-copy [role="status"]');
@@ -47,6 +49,22 @@ function workerScripts(page: Page): Promise<string[]> {
 
 /** The address of the worker that serves the page, or null for a page that came from the network. */
 const controller = (page: Page): Promise<string | null> => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL ?? null);
+
+/** How many files the copy of the site holds, or -1 where there is no copy. */
+function copiedFiles(page: Page): Promise<number> {
+  return page.evaluate(async (prefix) => {
+    const name = (await caches.keys()).find((key) => key.startsWith(prefix));
+    return name === undefined ? -1 : (await (await caches.open(name)).keys()).length;
+  }, SITE_CACHE_PREFIX);
+}
+
+/** Makes the page's wait for the worker's answer pass in half a second, from now on. */
+async function shortenWait(page: Page): Promise<void> {
+  await page.evaluate((limit) => {
+    const wait = globalThis.setTimeout;
+    globalThis.setTimeout = ((handler: TimerHandler, milliseconds?: number, ...rest: unknown[]) => wait(handler, milliseconds === limit ? 500 : milliseconds, ...rest)) as typeof setTimeout;
+  }, KEEP_WHOLE_LIMIT);
+}
 
 async function keepCopy(page: Page): Promise<void> {
   await expect(status(page)).toHaveText(NONE);
@@ -175,6 +193,23 @@ test('a copy kept again in another tab, while a tab that the worker serves stays
   }
 });
 
+test('a copy kept again after one that the browser left empty holds every file', async ({ page, context }) => {
+  await page.goto('./about.html');
+  await keepCopy(page);
+  await page.getByRole('button', { name: REMOVE }).click();
+  await expect(status(page)).toHaveText(REMOVED);
+  // What a copy leaves when the browser stops the worker after it made the cache and before it stored the files.
+  const { version, files } = (await (await page.request.get('build.json')).json()) as { version: string; files: string[] };
+  await page.evaluate(async (name) => void (await caches.open(name)), `${SITE_CACHE_PREFIX}${version}`);
+  expect(await copiedFiles(page)).toBe(0);
+  await page.getByRole('button', { name: KEEP }).click();
+  await expect(status(page)).toHaveText(KEPT);
+  expect(await copiedFiles(page)).toBe(files.filter((file) => file !== 'service-worker.js').length);
+  await context.setOffline(true);
+  await page.goto('./evidence.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+});
+
 /** A copy of the build at an address of its own, to which a test deploys a newer version. */
 interface OwnSite {
   /** The visitor's browser. The shared watch knows the usual address only. */
@@ -218,6 +253,111 @@ async function openOffline({ context, url }: OwnSite): Promise<Page> {
   await page.goto(`${url}about.html`);
   return page;
 }
+
+/**
+ * Code put in front of the worker's script in a test's own copy of the site.
+ * A test can hold the worker while it makes its copy again, just before it
+ * makes its cache ('open') or before it fetches the list of files ('list').
+ * The worker tells the pages when it reaches its cache and when it has stored
+ * the files.
+ */
+const HOLDS = `{
+  const held = {};
+  const at = (point) => held[point]?.until ?? Promise.resolve();
+  const tell = (data) => self.clients.matchAll({ includeUncontrolled: true }).then((pages) => pages.forEach((page) => page.postMessage(data)));
+  self.addEventListener('message', (event) => {
+    const [verb, point] = String(event.data).split(' ');
+    if (verb === 'test-hold') {
+      let open;
+      held[point] = { until: new Promise((resolve) => (open = resolve)), open };
+      event.ports[0].postMessage('held');
+    } else if (verb === 'test-release') held[point]?.open();
+  });
+  const openCache = CacheStorage.prototype.open;
+  CacheStorage.prototype.open = function (name) {
+    tell('test-opening');
+    return at('open').then(() => openCache.call(this, name));
+  };
+  const send = self.fetch.bind(self);
+  self.fetch = (input, init) => (String(input instanceof Request ? input.url : input).endsWith('build.json') ? at('list').then(() => send(input, init)) : send(input, init));
+  const addAll = Cache.prototype.addAll;
+  Cache.prototype.addAll = function (requests) {
+    return addAll.call(this, requests).finally(() => tell('test-stored'));
+  };
+}
+`;
+
+function addHolds({ folder }: OwnSite): void {
+  const script = join(folder, 'service-worker.js');
+  writeFileSync(script, HOLDS + readFileSync(script, 'utf8'));
+}
+
+/** Waits until the worker tells the page the given news. Call it before the step that leads to the news. */
+function news(page: Page, data: string): Promise<void> {
+  return page.evaluate((expected) => new Promise<void>((done) => navigator.serviceWorker.addEventListener('message', (event) => event.data === expected && done())), data);
+}
+
+/** Holds the worker that serves the page at the given point of its copy. */
+async function hold(page: Page, point: 'open' | 'list'): Promise<void> {
+  await page.evaluate(
+    (message) =>
+      new Promise<void>((done) => {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = () => done();
+        navigator.serviceWorker.controller?.postMessage(message, [channel.port2]);
+      }),
+    `test-hold ${point}`,
+  );
+}
+
+/** Lets the held worker go on, and waits until it has stored the files of its copy. */
+async function release(page: Page, point: 'open' | 'list'): Promise<void> {
+  const filled = news(page, 'test-stored');
+  await page.evaluate((message) => navigator.serviceWorker.controller?.postMessage(message), `test-release ${point}`);
+  await filled;
+}
+
+test('a copy that the worker finishes after the page has stopped waiting and removed it leaves nothing behind', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    addHolds(site);
+    const visitor = await site.context.newPage();
+    await visitor.goto(`${site.url}about.html`);
+    await keepCopy(visitor);
+    await visitor.getByRole('button', { name: REMOVE }).click();
+    await expect(status(visitor)).toHaveText(REMOVED);
+    // The worker waits for the list of files, as on a slow connection, until the page has given up.
+    await hold(visitor, 'list');
+    await shortenWait(visitor);
+    await visitor.getByRole('button', { name: KEEP }).click();
+    await expect(status(visitor)).toHaveText(TOO_SLOW);
+    expect(await stored(visitor)).toMatchObject({ workers: [], caches: [] });
+    await release(visitor, 'list');
+    expect(await stored(visitor)).toMatchObject({ workers: [], caches: [] });
+  });
+});
+
+test('a copy that another tab removes before the worker has made it again is not said to be kept, and leaves nothing behind', async ({ browser }) => {
+  await withOwnSite(browser, async (site) => {
+    addHolds(site);
+    const visitor = await site.context.newPage();
+    await visitor.goto(`${site.url}about.html`);
+    await keepCopy(visitor);
+    await visitor.getByRole('button', { name: REMOVE }).click();
+    await expect(status(visitor)).toHaveText(REMOVED);
+    await hold(visitor, 'open');
+    const opening = news(visitor, 'test-opening');
+    await visitor.getByRole('button', { name: KEEP }).click();
+    await opening;
+    // The page has registered the worker again and asked it, and another tab removes the copy before the worker makes its cache.
+    const other = await site.context.newPage();
+    await other.goto(`${site.url}about.html`);
+    await other.getByRole('button', { name: REMOVE }).click();
+    await expect(status(other)).toHaveText(REMOVED);
+    await release(visitor, 'open');
+    await expect(status(visitor)).toHaveText(NOT_KEPT);
+    expect(await stored(visitor)).toMatchObject({ workers: [], caches: [] });
+  });
+});
 
 test('a copy kept again while a newer version waits is that version, which takes over at once, and the note still loads it', async ({ browser }) => {
   await withOwnSite(browser, async (site) => {

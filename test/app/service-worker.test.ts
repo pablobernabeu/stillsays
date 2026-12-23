@@ -10,10 +10,16 @@ const VERSION = 'a1b2c3d4e5f6';
 const CACHE = `${SITE_CACHE_PREFIX}${VERSION}`;
 const FILES = ['index.html', 'about.html', 'main.js', 'css/site.css', 'service-worker.js'];
 
+type Stores = Map<string, Map<string, string>>;
+
 interface Server {
   version: string;
   /** Makes every file but the list fail, as a lost connection does half-way. */
   failing?: boolean;
+  /** What happens to the caches while the worker fetches the list of files, as when a page removes the copy. */
+  duringList?: (stores: Stores) => void;
+  /** What happens to the caches just before the worker stores the files. */
+  duringFiles?: (stores: Stores) => void;
 }
 
 /** The worker bundled into one script, as the build bundles it, with the version that the build stamps into it. */
@@ -43,6 +49,7 @@ function runWorker(address: 'kept' | 'bare', server: Server = { version: VERSION
   ]);
   const calls = { claimed: 0, skipped: 0, unregistered: 0, listed: 0, fetched: [] as string[] };
   const storage = {
+    // A deleted cache keeps taking files, as in the browser, but no name leads to it any more.
     open: async (name: string) => {
       const store = stores.get(name) ?? new Map<string, string>();
       stores.set(name, store);
@@ -50,6 +57,7 @@ function runWorker(address: 'kept' | 'bare', server: Server = { version: VERSION
         addAll: async (requests: Request[]) => {
           calls.fetched.push(...requests.map(({ url }) => url));
           if (server.failing) throw new TypeError('Failed to fetch');
+          server.duringFiles?.(stores);
           requests.forEach(({ url }) => store.set(url, `kept: ${url}`));
         },
       };
@@ -77,6 +85,7 @@ function runWorker(address: 'kept' | 'bare', server: Server = { version: VERSION
     fetch: async (input: Request | URL | string) => {
       const url = input instanceof Request ? input.url : String(input);
       calls.fetched.push(url);
+      if (url.endsWith('build.json')) server.duringList?.(stores);
       return new Response(url.endsWith('build.json') ? JSON.stringify({ version: server.version, files: FILES }) : `network: ${url}`);
     },
     caches: storage,
@@ -99,6 +108,11 @@ function runWorker(address: 'kept' | 'bare', server: Server = { version: VERSION
 
 /** Every file of the build but the worker itself, which the browser keeps. */
 const copied = (): string[] => FILES.filter((file) => file !== 'service-worker.js').map((file) => new URL(file, ROOT).href);
+
+/** Deletes every copy of the site, as 'Remove the copy' does. */
+const removeCopies = (stores: Stores): void => {
+  for (const name of [...stores.keys()]) if (name.startsWith(SITE_CACHE_PREFIX)) stores.delete(name);
+};
 
 describe('the service worker at the marked address', () => {
   test('keeps every file of the build but itself, in a cache named after its build', async () => {
@@ -129,9 +143,31 @@ describe('the service worker at the marked address', () => {
     }
   });
 
+  test('makes its copy again where the browser left it empty or without its first page, as when it stopped the worker during a copy', async () => {
+    for (const left of [[], [`${ROOT}about.html`]]) {
+      const worker = runWorker('kept');
+      worker.stores.set(CACHE, new Map(left.map((url) => [url, `kept: ${url}`])));
+      assert.deepEqual(await worker.ask(), [true], `${left.length} files left`);
+      assert.deepEqual([...(worker.stores.get(CACHE)?.keys() ?? [])].sort(), copied().sort(), `${left.length} files left`);
+    }
+  });
+
+  test('keeps no copy where the page removes it while the worker fetches the list or stores the files, and answers that it has none', async () => {
+    // The page removes the copy once it stops waiting for the answer, and a page in another tab may remove it at any time.
+    for (const server of [{ version: VERSION, duringList: removeCopies }, { version: VERSION, duringFiles: removeCopies }]) {
+      const worker = runWorker('kept', server);
+      const moment = 'duringList' in server ? 'list' : 'files';
+      assert.deepEqual(await worker.ask(), [false], moment);
+      assert.equal(worker.stores.has(CACHE), false, moment);
+      assert.equal(worker.calls.skipped, 0, moment);
+    }
+  });
+
   test("answers even where the browser's storage fails, so that the page does not wait in vain", async () => {
     const worker = runWorker('kept');
-    worker.storage.has = () => Promise.reject(new DOMException('refused', 'UnknownError'));
+    const refuse = (): Promise<never> => Promise.reject(new DOMException('refused', 'UnknownError'));
+    worker.storage.has = refuse;
+    worker.storage.match = refuse;
     assert.deepEqual(await worker.ask(), [false]);
   });
 

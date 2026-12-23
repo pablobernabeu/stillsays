@@ -303,6 +303,24 @@ describe('the copy for use without a connection', () => {
     assert.deepEqual([...caches.names], ['stillsays-site-new']);
   });
 
+  test('is not said to be kept where another tab removes it before the worker has made it again, and leaves nothing behind', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    workers.unchanged = true;
+    assert.equal(await removeCopy(tools), true);
+    // The other tab removes the copy after this page has registered the worker again. The worker cannot see that, so it makes its copy and answers.
+    const worker = ours.active!;
+    const post = worker.postMessage.bind(worker);
+    worker.postMessage = (data, transfer) => {
+      if (data === KEEP_WHOLE) ours.unregistered = true;
+      post(data, transfer);
+    };
+    assert.equal(await keepCopy(tools), 'failed');
+    assert.equal(await findCopy(tools), undefined);
+    assert.deepEqual([...caches.names], []);
+  });
+
   test('is not said to be kept where the worker cannot make its removed copy again', async () => {
     const { tools, workers, caches } = browser();
     const ours = workers.add(ROOT, KEPT);
