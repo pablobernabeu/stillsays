@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { before, describe, test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
-import { FIRST_VERSION_CACHES, KEEP_WHOLE, SITE_CACHE_PREFIX, TAKE_OVER } from '../../src/app/offline-copy.ts';
+import { copyIsWhole, FIRST_VERSION_CACHES, KEEP_WHOLE, SITE_CACHE_PREFIX, TAKE_OVER, type OfflineTools } from '../../src/app/offline-copy.ts';
 
 const ROOT = 'https://example.test/stillsays/';
 const VERSION = 'a1b2c3d4e5f6';
@@ -141,6 +141,20 @@ describe('the service worker at the marked address', () => {
       assert.equal(worker.stores.has(CACHE), false);
       assert.deepEqual([...worker.stores.keys()], [FIRST_VERSION_CACHES[0], 'stillsays-models-v1', 'other-site-v2']);
     }
+  });
+
+  test('keeps its first page where a page looks for it, so that a page counts the copy as kept only while it is there', async () => {
+    const worker = runWorker('kept');
+    await worker.send('install');
+    const page = { caches: worker.storage as unknown as OfflineTools['caches'], root: ROOT };
+    assert.equal(await copyIsWhole(page), true);
+    // What the browser leaves when it stops the worker during a copy: the cache, empty.
+    worker.stores.set(CACHE, new Map());
+    assert.equal(await copyIsWhole(page), false);
+    worker.stores.delete(CACHE);
+    assert.equal(await copyIsWhole(page), false);
+    // Looking makes no cache.
+    assert.equal(worker.stores.has(CACHE), false);
   });
 
   test('makes its copy again where the browser left it empty or without its first page, as when it stopped the worker during a copy', async () => {

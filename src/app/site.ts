@@ -2,7 +2,7 @@
 
 import { el, need } from './dom.ts';
 import * as say from './messages.ts';
-import { canKeepCopy, keepCopy, removeCopy, settleCopy, TAKE_OVER, type OfflineTools } from './offline-copy.ts';
+import { canKeepCopy, copyIsWhole, keepCopy, removeCopy, settleCopy, TAKE_OVER, type OfflineTools } from './offline-copy.ts';
 import { writeSetting } from './settings.ts';
 
 export function startThemeSwitch(): void {
@@ -85,6 +85,13 @@ export async function watchOfflineCopy(root: string): Promise<ServiceWorkerRegis
  * one that was pressed to the other. The copy is the one that
  * watchOfflineCopy returns, so that a copy kept without asking is removed
  * before the visitor can ask for one.
+ *
+ * The page reports the copy as kept, and offers to remove it, only while the
+ * copy holds the site's first page. The browser may have stopped the worker
+ * while it made its copy, and the page that asked may have been closed before
+ * its limit. Such a worker is left to the next press of the button that keeps
+ * the copy, which makes the copy whole or removes it, because the page cannot
+ * tell it from a worker that is making the copy for another tab.
  */
 export async function startOfflineChoice(root: string, copy: Promise<ServiceWorkerRegistration | undefined>): Promise<void> {
   const place = document.querySelector<HTMLElement>('.offline-copy');
@@ -126,7 +133,8 @@ export async function startOfflineChoice(root: string, copy: Promise<ServiceWork
     void run(remove, say.copyRemoving(), () => removeCopy(tools), (done) => show(!done, done ? say.copyRemoved() : say.copyNotRemoved()));
   });
 
-  const kept = (await copy) !== undefined;
+  // Without a registration, the page lists no caches.
+  const kept = (await copy) !== undefined && (await copyIsWhole(tools));
   show(kept, kept ? say.copyKept() : say.copyNone());
   place.append(keep, remove);
   place.hidden = false;

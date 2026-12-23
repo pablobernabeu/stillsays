@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { afterEach, describe, test } from 'node:test';
 import {
   canKeepCopy,
+  copyIsWhole,
   findCopy,
   FIRST_VERSION_CACHES,
   isKeptScript,
@@ -56,8 +57,8 @@ class FakeWorker extends EventTarget {
     if (data !== KEEP_WHOLE) return;
     this.asked += 1;
     const { caches, cacheName } = this;
-    if (caches !== null && !caches.names.has(cacheName) && this.refills) caches.names.add(cacheName);
-    if (this.answers) (transfer[0] as MessagePort).postMessage(caches === null || caches.names.has(cacheName));
+    if (caches !== null && !caches.holdsCopy(cacheName) && this.refills) caches.fill(cacheName);
+    if (this.answers) (transfer[0] as MessagePort).postMessage(caches === null || caches.holdsCopy(cacheName));
   }
 }
 
@@ -66,6 +67,10 @@ class FakeRegistration extends EventTarget {
   waiting: FakeWorker | null = null;
   active: FakeWorker | null = null;
   unregistered = false;
+  /** Makes unregister() fail, as a browser may when its storage is in trouble. */
+  refusing = false;
+  /** The end of an install under way. Browsers finish it before they unregister the worker. */
+  installed: Promise<void> = Promise.resolve();
   /** How often the page asked the browser to look for a new version. */
   updates = 0;
   /** What the browser does when it looks, such as installing a newer script that the server holds. */
@@ -85,6 +90,8 @@ class FakeRegistration extends EventTarget {
   }
 
   async unregister(): Promise<boolean> {
+    if (this.refusing) throw new DOMException('refused', 'UnknownError');
+    await this.installed;
     this.unregistered = true;
     return true;
   }
@@ -112,6 +119,10 @@ class FakeWorkers {
    * as it is, as browsers do.
    */
   unchanged = false;
+  /** True where a new worker does not finish installing until the test calls finish(), as on a connection that stops half-way. */
+  stalls = false;
+  /** Ends the install that stalled. */
+  finish: () => void = () => undefined;
 
   constructor(caches: FakeCaches, outcome: FakeWorkers['outcome'] = 'activated') {
     this.caches = caches;
@@ -148,8 +159,8 @@ class FakeWorkers {
       worker.become('activating');
       worker.become('activated');
     };
-    setTimeout(() => {
-      this.caches.names.add('stillsays-site-new');
+    const install = (): void => {
+      this.caches.fill('stillsays-site-new');
       registration.installing = null;
       if (this.outcome === 'redundant') {
         this.registrations.splice(this.registrations.indexOf(registration), 1);
@@ -163,7 +174,17 @@ class FakeWorkers {
       }
       worker.become('installed');
       activate();
-    }, 5);
+    };
+    if (this.stalls) {
+      let ended!: () => void;
+      registration.installed = new Promise((resolve) => (ended = resolve));
+      this.finish = () => {
+        install();
+        ended();
+      };
+      return;
+    }
+    setTimeout(install, 5);
   }
 
   /** A registration that already exists, with an active worker and perhaps a newer one that waits. */
@@ -184,17 +205,56 @@ class FakeWorkers {
 
 class FakeCaches {
   readonly names = new Set<string>();
+  /** The caches that exist but hold no file, as a copy leaves when the browser stops its worker before the files are stored. */
+  readonly empty = new Set<string>();
+  /** What was looked up, by address and the name of the cache. Looking never makes a cache. */
+  readonly looked: [string, string | undefined][] = [];
   /** How often the storage was listed, which reads the names of other sites' caches too. */
   listed = 0;
+  /** Makes keys() fail, as a browser may when its storage is in trouble. */
+  unlisted = false;
 
   async keys(): Promise<string[]> {
+    if (this.unlisted) throw new DOMException('refused', 'UnknownError');
     this.listed += 1;
     return [...this.names];
   }
 
   async delete(name: string): Promise<boolean> {
+    this.empty.delete(name);
     return this.names.delete(name);
   }
+
+  /** A cache of the site holds every file of its build, the first page included, unless it is empty. */
+  async match(request: RequestInfo | URL, options: MultiCacheQueryOptions = {}): Promise<Response | undefined> {
+    this.looked.push([String(request), options.cacheName]);
+    const { cacheName } = options;
+    return cacheName !== undefined && this.holdsCopy(cacheName) && String(request) === `${ROOT}index.html` ? new Response('kept') : undefined;
+  }
+
+  holdsCopy(name: string): boolean {
+    return this.names.has(name) && !this.empty.has(name);
+  }
+
+  /** Stores every file of a build in the cache of that name, as a worker does. */
+  fill(name: string): void {
+    this.names.add(name);
+    this.empty.delete(name);
+  }
+}
+
+/** Lets the work that the page leaves to finish on its own, such as a removal after the limit, come to an end. */
+const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 20));
+
+/** Resolves once the page has asked the worker to make its copy again. */
+function askedOf(worker: FakeWorker): Promise<void> {
+  return new Promise((resolve) => {
+    const post = worker.postMessage.bind(worker);
+    worker.postMessage = (data, transfer) => {
+      post(data, transfer);
+      if (data === KEEP_WHOLE) resolve();
+    };
+  });
 }
 
 function browser(outcome?: FakeWorkers['outcome']): { tools: OfflineTools; workers: FakeWorkers; caches: FakeCaches } {
@@ -303,7 +363,7 @@ describe('the copy for use without a connection', () => {
     assert.deepEqual([...caches.names], ['stillsays-site-new']);
   });
 
-  test('is not said to be kept where another tab removes it before the worker has made it again, and leaves nothing behind', async () => {
+  test('is said to have been removed where another tab removes it just before the worker answers that it is whole, and leaves nothing behind', async () => {
     const { tools, workers, caches } = browser();
     const ours = workers.add(ROOT, KEPT);
     caches.names.add('stillsays-site-a1b2c3');
@@ -316,7 +376,29 @@ describe('the copy for use without a connection', () => {
       if (data === KEEP_WHOLE) ours.unregistered = true;
       post(data, transfer);
     };
-    assert.equal(await keepCopy(tools), 'failed');
+    // Not a failure of the connection, which the page would otherwise ask the visitor to check.
+    assert.equal(await keepCopy(tools), 'removed');
+    assert.equal(await findCopy(tools), undefined);
+    assert.deepEqual([...caches.names], []);
+  });
+
+  test('is said to have been removed where another tab removes it while the worker makes it again, so that the worker answers that it has none', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    workers.unchanged = true;
+    assert.equal(await removeCopy(tools), true);
+    // The files that the worker stores after the removal go into a cache that no name leads to, so it finds its copy missing.
+    const worker = ours.active!;
+    const post = worker.postMessage.bind(worker);
+    worker.postMessage = (data, transfer) => {
+      if (data === KEEP_WHOLE) {
+        ours.unregistered = true;
+        worker.refills = false;
+      }
+      post(data, transfer);
+    };
+    assert.equal(await keepCopy(tools), 'removed');
     assert.equal(await findCopy(tools), undefined);
     assert.deepEqual([...caches.names], []);
   });
@@ -340,8 +422,11 @@ describe('the copy for use without a connection', () => {
     workers.unchanged = true;
     caches.names.add('stillsays-models-v1');
     const waited: number[] = [];
+    // The time runs out, with no real time, once the worker has been asked.
+    const reached = askedOf(ours.active!);
     const expired: Wait = async (milliseconds) => {
       waited.push(milliseconds);
+      await reached;
     };
     assert.equal(await keepCopy({ ...tools, wait: expired }), 'timed out');
     assert.deepEqual(waited, [KEEP_WHOLE_LIMIT]);
@@ -360,16 +445,104 @@ describe('the copy for use without a connection', () => {
     };
     assert.equal(await keepCopy({ ...tools, wait: watched }), 'kept');
     assert.equal(clock?.aborted, true);
-    // The answer arrives after the time has run out.
+    // The answer arrives after the time has run out, which happens once the worker has been asked.
     let answer: (() => void) | undefined;
+    let asked!: () => void;
+    const reached = new Promise<void>((resolve) => (asked = resolve));
     const late = ours.active!;
     late.postMessage = (_data, transfer = []) => {
       answer = () => (transfer[0] as MessagePort).postMessage(true);
+      asked();
     };
-    assert.equal(await keepCopy({ ...tools, wait: async () => undefined }), 'timed out');
+    assert.equal(await keepCopy({ ...tools, wait: () => reached }), 'timed out');
+    assert.notEqual(answer, undefined);
     answer?.();
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.equal(ours.unregistered, true);
+  });
+
+  test('ends at the limit while the browser still installs the first copy, and then removes the worker', { timeout: 5_000 }, async () => {
+    const { tools, workers, caches } = browser();
+    // The connection stops half-way, so the worker never finishes installing. Its cache is made, but holds nothing yet.
+    workers.stalls = true;
+    caches.names.add('stillsays-site-new');
+    caches.empty.add('stillsays-site-new');
+    caches.names.add('stillsays-models-v1');
+    const waited: number[] = [];
+    const soon: Wait = (milliseconds) => {
+      waited.push(milliseconds);
+      return new Promise((resolve) => setTimeout(resolve, 20));
+    };
+    assert.equal(await keepCopy({ ...tools, wait: soon }), 'timed out');
+    assert.deepEqual(waited, [KEEP_WHOLE_LIMIT]);
+    assert.equal(workers.registrations[0]?.installing?.state, 'installing');
+    // The browser unregisters the worker once its install has ended, and the page removes the copy's files after that, without waiting.
+    await settle();
+    assert.equal(workers.registrations[0]?.unregistered, false);
+    workers.finish();
+    await settle();
+    assert.equal(workers.registrations[0]?.unregistered, true);
+    assert.equal(await findCopy(tools), undefined);
+    assert.deepEqual([...caches.names], ['stillsays-models-v1']);
+  });
+
+  test('asked again before the worker that ran out of time is removed, waits for the removal, so that it cannot take the new copy', { timeout: 5_000 }, async () => {
+    const { tools, workers, caches } = browser();
+    workers.stalls = true;
+    const soon: Wait = () => new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(await keepCopy({ ...tools, wait: soon }), 'timed out');
+    // The connection comes back, and the visitor asks again while the browser still holds the removal of the first worker.
+    workers.stalls = false;
+    const again = keepCopy({ ...tools, wait: () => new Promise(() => undefined) });
+    await settle();
+    workers.finish();
+    assert.equal(await again, 'kept');
+    await settle();
+    assert.notEqual(await findCopy(tools), undefined);
+    assert.equal(await copyIsWhole(tools), true);
+    assert.deepEqual([...caches.names], ['stillsays-site-new']);
+  });
+
+  test('ends at the limit while a newer version that the browser finds still installs, and then removes the copy', { timeout: 5_000 }, async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    caches.names.add('stillsays-site-a1b2c3');
+    caches.empty.add('stillsays-site-a1b2c3');
+    workers.unchanged = true;
+    // The server holds a newer version, which the browser finds when the page asks, and whose install never ends.
+    let found!: () => void;
+    const installing = new Promise<void>((resolve) => (found = resolve));
+    workers.stalls = true;
+    ours.onUpdate = () => {
+      workers.install(ours, KEPT);
+      found();
+    };
+    const waited: number[] = [];
+    const expired: Wait = async (milliseconds) => {
+      waited.push(milliseconds);
+      await installing;
+    };
+    assert.equal(await keepCopy({ ...tools, wait: expired }), 'timed out');
+    assert.equal(ours.updates, 1);
+    assert.deepEqual(waited, [KEEP_WHOLE_LIMIT]);
+    workers.finish();
+    await settle();
+    assert.equal(ours.unregistered, true);
+    assert.deepEqual([...caches.names], []);
+  });
+
+  test('ends as at the limit where the clock fails, and then removes the copy', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    ours.active!.answers = false;
+    workers.unchanged = true;
+    caches.names.add('stillsays-site-a1b2c3');
+    const broken: Wait = () => Promise.reject(new Error('no clock'));
+    // Without a clock, the page cannot wait within the limit, so it stops waiting at once.
+    assert.equal(await keepCopy({ ...tools, wait: broken }), 'timed out');
+    await settle();
+    assert.equal(ours.unregistered, true);
+    assert.deepEqual([...caches.names], []);
   });
 
   test('waits for the time given unless the clock is stopped', async () => {
@@ -410,6 +583,17 @@ describe('the copy for use without a connection', () => {
     assert.equal(await removeCopy(tools), true);
     assert.equal(old.unregistered, true);
     assert.deepEqual([...caches.names], []);
+  });
+
+  test('loses its files on removal even where the browser refuses to unregister its worker, and the visitor is told that it was not removed', async () => {
+    const { tools, workers, caches } = browser();
+    const ours = workers.add(ROOT, KEPT);
+    for (const name of ['stillsays-site-a1b2c3', 'stillsays-models-v1']) caches.names.add(name);
+    ours.refusing = true;
+    assert.equal(await removeCopy(tools), false);
+    assert.equal(ours.unregistered, false);
+    // Without its files, the worker fetches every page from the network, and the next request to remove it tries again.
+    assert.deepEqual([...caches.names], ['stillsays-models-v1']);
   });
 
   test('can be removed where no worker is left, as after a copy that failed', async () => {
@@ -490,6 +674,46 @@ describe('a page that finds a copy', () => {
     const silent = { ...tools, workers: { getRegistration: () => Promise.reject(new DOMException('refused', 'SecurityError')) } as unknown as OfflineTools['workers'] };
     assert.equal(await settleCopy(silent), undefined);
     assert.deepEqual([...caches.names], [OLD_CACHE]);
+  });
+});
+
+describe('a copy that a page finds when it opens', () => {
+  test('counts as kept only where a copy of the site holds its first page, as the worker counts its own', async () => {
+    const { tools, workers, caches } = browser();
+    workers.add(ROOT, KEPT);
+    for (const name of ['stillsays-models-v1', 'other-site-v2']) caches.names.add(name);
+    // The registration stands, but the browser stopped the worker before it stored the files: the cache is missing, or empty.
+    assert.equal(await copyIsWhole(tools), false);
+    caches.names.add('stillsays-site-a1b2c3');
+    caches.empty.add('stillsays-site-a1b2c3');
+    assert.equal(await copyIsWhole(tools), false);
+    caches.fill('stillsays-site-a1b2c3');
+    assert.equal(await copyIsWhole(tools), true);
+    // It looks for the first page in the copies of the site alone, and opens no cache, which would make one.
+    assert.deepEqual([...new Set(caches.looked.map(([url, name]) => `${url} in ${name}`))], [`${ROOT}index.html in stillsays-site-a1b2c3`]);
+    assert.deepEqual([...caches.names].sort(), ['other-site-v2', 'stillsays-models-v1', 'stillsays-site-a1b2c3']);
+  });
+
+  test('does not count a cache of version 0.1.0, which a copy kept on request never reads', async () => {
+    const { tools, caches } = browser();
+    caches.fill(OLD_CACHE);
+    assert.equal(await copyIsWhole(tools), false);
+  });
+
+  test('counts as kept where a newer version waits with its whole copy behind one that lost its own', async () => {
+    const { tools, caches } = browser();
+    caches.names.add('stillsays-site-a1b2c3');
+    caches.empty.add('stillsays-site-a1b2c3');
+    caches.fill('stillsays-site-new');
+    assert.equal(await copyIsWhole(tools), true);
+  });
+
+  test('does not count as kept where the browser cannot list its caches', async () => {
+    const { tools, caches } = browser();
+    caches.fill('stillsays-site-a1b2c3');
+    caches.unlisted = true;
+    assert.equal(await copyIsWhole(tools), false);
+    assert.equal(await copyIsWhole({ ...tools, caches: undefined }), false);
   });
 });
 

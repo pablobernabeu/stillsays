@@ -301,5 +301,7 @@ describe('the copy for use without a connection', () => {
     assert.equal(say.keepOutcome('kept'), say.copyKept());
     assert.match(say.keepOutcome('failed'), /could not be kept\. Check the internet connection and try again\.$/);
     assert.equal(say.keepOutcome('timed out'), 'The browser took too long to keep the copy, so it was not kept. Close any other tabs of this site, then reload this page and try again.');
+    // Removed in another tab while it was being made, which no connection could have prevented.
+    assert.equal(say.keepOutcome('removed'), 'The copy was removed while it was being made, probably in another tab of this site, so it was not kept. Try again if you still want one.');
   });
 });

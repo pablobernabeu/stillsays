@@ -21,7 +21,7 @@
  * in caches with another prefix, and checks them before use.
  */
 
-import { dropFirstVersionCaches, FIRST_VERSION_CACHES, isKeptScript, KEEP_WHOLE, SITE_CACHE_PREFIX as PREFIX, TAKE_OVER, WORKER_SCRIPT } from './offline-copy.ts';
+import { dropFirstVersionCaches, FIRST_VERSION_CACHES, isKeptScript, KEEP_WHOLE, keptAddress, SITE_CACHE_PREFIX as PREFIX, TAKE_OVER, WORKER_SCRIPT } from './offline-copy.ts';
 
 const VERSION = '__BUILD_VERSION__';
 const CACHE = PREFIX + VERSION;
@@ -48,7 +48,8 @@ async function keepCopy(opened?: Cache): Promise<void> {
  * `cache.addAll` stores every file or none. An empty cache is what a copy
  * leaves when the browser stops the worker before its files are stored,
  * since the cache is made first. The worker looks without opening the cache,
- * so that looking never makes it.
+ * so that looking never makes it. A page counts a copy as kept in the same
+ * way (copyIsWhole in src/app/offline-copy.ts).
  */
 async function copyKept(): Promise<boolean> {
   return (await caches.match(keptAddress(root.href), { cacheName: CACHE })) !== undefined;
@@ -68,7 +69,11 @@ async function copyKept(): Promise<boolean> {
  * stored after that go into a cache that no name leads to, which the browser
  * discards, and the worker then finds its copy missing. The page checks for
  * itself that the worker's registration still stands, since a worker cannot
- * see that.
+ * see that. A request that reaches the worker only after the page has stopped
+ * waiting and removed the copy, more than two minutes late, still makes a
+ * whole copy, which no worker serves. The next request to keep the copy makes
+ * it the copy again or deletes it, and 'Remove the copy', in a tab that still
+ * offers it, deletes it.
  *
  * A worker that waits behind an older version takes over once its own copy is
  * whole, if the older version has no copy left. Having no copy, the older
@@ -109,15 +114,6 @@ async function dropOldCopies(): Promise<void> {
 async function removeCopy(): Promise<void> {
   await dropFirstVersionCaches(caches);
   await worker.registration.unregister();
-}
-
-/** The address under which a request is kept. Folders stand for their index page. */
-function keptAddress(address: string): string {
-  const url = new URL(address);
-  url.search = '';
-  url.hash = '';
-  if (url.pathname.endsWith('/')) url.pathname += 'index.html';
-  return url.href;
 }
 
 /**

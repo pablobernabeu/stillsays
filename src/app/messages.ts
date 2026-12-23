@@ -981,10 +981,12 @@ export const copyKeeping = (): string => 'Keeping a copy…';
 export const copyKept = (): string => 'A copy of the site is kept in this browser, so its pages open without a connection.';
 export const copyNotKept = (): string => 'The copy could not be kept. Check the internet connection and try again.';
 export const copyTooSlow = (): string => 'The browser took too long to keep the copy, so it was not kept. Close any other tabs of this site, then reload this page and try again.';
+export const copyRemovedMeanwhile = (): string =>
+  'The copy was removed while it was being made, probably in another tab of this site, so it was not kept. Try again if you still want one.';
 
 /** What the About page says once the visitor's request to keep the copy has ended. */
 export function keepOutcome(outcome: KeepOutcome): string {
-  const said: Record<KeepOutcome, () => string> = { kept: copyKept, failed: copyNotKept, 'timed out': copyTooSlow };
+  const said: Record<KeepOutcome, () => string> = { kept: copyKept, failed: copyNotKept, 'timed out': copyTooSlow, removed: copyRemovedMeanwhile };
   return said[outcome]();
 }
 
