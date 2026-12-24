@@ -112,6 +112,8 @@ export interface CompiledLexicon {
   scaleOf: (word: string) => number | undefined;
   /** True for a short form such as 'm' or 'mill', which may also be a unit or the start of a name. */
   isShortScale: (word: string) => boolean;
+  /** Matches the start of a word for a half, also where another word is joined to it, as in Ukrainian 'півтаблетки'. */
+  half?: RegExp;
   /** Words for a group of so many, directly after a number. */
   groupAfter?: Beside<number>;
   months?: WordFinder<{ month: number; short: boolean }>;
@@ -142,6 +144,14 @@ function compileNumbers(lexicon: Lexicon): WordFinder<NumberWord> | undefined {
   for (const [value, list] of Object.entries(lexicon.looseNumbers ?? {})) add(list, Number(value), false);
   if (words.size === 0) return undefined;
   return new WordFinder([...words], lexicon.lang, lexicon.joinedPrefix);
+}
+
+/** The lists keep the words for a half under 50, beside words such as 'fiftieth', which begin as 'fifty' does. */
+function compileHalf({ lang, numbers, looseNumbers, joinedPrefix = '' }: Lexicon): RegExp | undefined {
+  const words = looseNumbers?.[50]?.split('|') ?? [];
+  const fifty = (numbers?.[50] ?? words[0] ?? '').slice(0, 3);
+  const halves = words.filter((word) => !word.startsWith(fifty)).join('|');
+  return halves === '' ? undefined : new RegExp(`${WORD_START}(?:${joinedPrefix})(?:${wordPattern(halves, lang)})`, 'iu');
 }
 
 /** Units by word, since 'pounds' is both money and weight. */
@@ -237,6 +247,8 @@ function compile(lexicon: Lexicon): CompiledLexicon {
   };
   const numbers = compileNumbers(lexicon);
   if (numbers) compiled.numbers = numbers;
+  const half = compileHalf(lexicon);
+  if (half) compiled.half = half;
   if (lexicon.scales || lexicon.scaleSymbols) {
     const finder = new WordFinder(
       scales.map(([value, list]): [string, number] => [list, Number(value)]),

@@ -30,6 +30,8 @@ export interface Reading {
   instructions: Instructions;
   /** True when a phrase such as 'below zero' may stand for a minus sign. */
   belowZero: boolean;
+  /** False when no word begins like one for a half. Undefined when the language has no list of them. */
+  mayHoldHalf?: boolean;
   /** True when the language has a list of multipliers such as 'million'. */
   scalesKnown: boolean;
 }
@@ -62,6 +64,7 @@ function read(text: string, lang: LangCode, monthFirst: boolean): Reading {
     duties: readDuties(x),
     instructions: countInstructions(x),
     belowZero: x.lexicon?.belowZero?.test(x.text) === true,
+    ...(x.lexicon?.half ? { mayHoldHalf: x.lexicon.half.test(x.text) } : {}),
     scalesKnown: x.lexicon?.scaleAfter !== undefined,
   };
 }

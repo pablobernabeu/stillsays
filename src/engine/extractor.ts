@@ -32,6 +32,8 @@ export interface Atom {
   firm: boolean;
   /** False for words with another common meaning, such as 'second' or 'May'. */
   known: boolean;
+  /** A word for a half, such as 'half an hour' or Spanish 'medio'. */
+  half?: true;
   /** For times: the half of the day is known. */
   exact: boolean;
 }

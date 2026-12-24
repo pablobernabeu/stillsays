@@ -374,32 +374,113 @@ function replacedWithin(items: Items, context: FactContext, known: FactFindings)
 const firstWords = (text: string, count: number): string[] =>
   (text.toLowerCase().match(/[\p{L}\p{M}']+/gu) ?? []).slice(0, count).map((word) => word.slice(0, 5));
 
+/** 'Half-term', 'half price' and 'Half Moon Lane' measure nothing. 'HALF A TABLET' does. */
+const HALF_NAME = /^[\s-](?:term|time|price|board|way|day closing|brother|sister|marathon)\b/i;
+const HALF_PLACE = /^\s\p{Lu}\p{Ll}/u;
+const HALF_OF_PERIOD = /\b(?:first|second|other|last|latter)\s$/i;
+/** 'Cut it in half', 'córtelo en dos'. */
+const INTO_PARTS = /(?<!\p{L})(?:in|into|en|em|na|în|на)\s$/iu;
+/** What stands between the numbers of 'one patient in two', 'una de cada dos' and 'une sur deux'. */
+const OUT_OF = /^(?:\s\p{L}+)?\s(?:(?:in|out of|en|em|în|na|sur|su|de|din|із|з|من)(?:\s(?:every|each|cada|كل))?|of\s(?:every|each))\s$/iu;
+/** 'Un medio de pago' is a means and 'la espera media es' an average, where 'medio comprimido' is a half. */
+const MEANS_OR_MEAN = /^(?:medi[oa]s?|mei[oa]s?|mezz[oa])$/iu;
+const AFTER_ARTICLE = /(?<!\p{L})(?:el|la|l[oa]s|una?|il|[oa]s?|uma?|por|per|in|en|em)\s$/iu;
+const BEFORE_NOUN = /^\s(?!(?:d[eio]l?|d[ao]s?|al?|alla|es?|[yéè])(?!\p{L}))\p{L}/iu;
+const OF_A_THING = /^\s(?:an?|of|the|your|this|each)(?=\s)/i;
+
+/** 'Do you need one by May?' */
+const PRONOUN = /^(?:\s*(?:\p{P}|$)|\s(?:and|at|by|for|from|if|in|is|on|or|that|to|when|who|with)\b)/u;
+
+/** 'A' and 'first' count nothing. */
+const isCounted = ({ mention }: Item): boolean => !/^(?:an?|first\p{L}*|once|single)$/iu.test(mention.plain);
+
 /**
- * 'One tablet' and 'two tablets'. An article and a 'both' come and go in
- * translation, so there the difference is only a hint.
+ * 'One tablet' and 'two tablets', and either of them for 'half a tablet'. An
+ * article and a 'both' come and go in translation, so there the difference is
+ * only a hint.
  */
-function smallNumbers(index: number, { items: all, pairs, segments, rewrite, dates }: FactContext, known: FactFindings): Draft[] {
+function smallNumbers(index: number, context: FactContext, known: FactFindings): Draft[] {
+  const { items: all, pairs, segments, readings, rewrite, dates } = context;
+  const textBeside = (side: SideName, { segment, mention }: Item): [before: string, after: string] => {
+    const { text } = segments[side][segment]!;
+    return [text.slice(0, mention.start), text.slice(mention.end)];
+  };
+  const measuresHalf = (side: SideName, item: Item): boolean => {
+    if (!item.atom.half || /^halv/i.test(item.mention.plain)) return false;
+    const [before, after] = textBeside(side, item);
+    if (MEANS_OR_MEAN.test(item.mention.plain)) return !AFTER_ARTICLE.test(before) && BEFORE_NOUN.test(after);
+    if (!/^half$/i.test(item.mention.plain)) return true;
+    return !HALF_NAME.test(after) && !HALF_PLACE.test(after) && !HALF_OF_PERIOD.test(before) && (!INTO_PARTS.test(before) || OF_A_THING.test(after));
+  };
   const counts = (side: SideName, value: 0.5 | 1 | 2): Item[] =>
-    all[index]![side].filter(({ atom, state, mention }) => {
+    all[index]![side].filter((item) => {
+      const { atom, state } = item;
       if (atom.digits || atom.type !== 'figure' || state === 'matched') return false;
-      if (value === 0.5) return /^half(?: an hour)?$/i.test(mention.plain);
+      if (value === 0.5) return measuresHalf(side, item);
       if (value === 2) return atom.known && atom.values[0] === 2;
-      return atom.values[0] === 1 && atom.values.length === 1 && !/^(?:an?|first\p{L}*|once|single)$/iu.test(mention.plain);
+      return atom.values[0] === 1 && atom.values.length === 1 && isCounted(item);
     });
   const hasNear = (side: SideName, value: number): boolean =>
     neighboursOf(index, pairs).some((near) => all[near]![side].some(({ atom }) => atom.type === 'figure' && atom.values.includes(value)));
+  // 'One in two' is a half, and what is cut in two is cut in half. 'Half an hour' is neither.
+  const isShare = (side: SideName, two: Item, half: Item): boolean => {
+    if (half.atom.values[0] !== 50) return false;
+    const [before, after] = textBeside(side, two);
+    const isBefore = ({ segment, mention }: Item): boolean =>
+      segment === two.segment && mention.end <= two.mention.start && OUT_OF.test(before.slice(mention.end));
+    return (INTO_PARTS.test(before) && /^\s*(?:\p{P}|$|and\b)/u.test(after)) || onesIn(side).some(isBefore);
+  };
+  // A translation may turn 'a' into 'one', so articles count there too.
+  const onesIn = (side: SideName): Item[] =>
+    all[index]![side].filter((item) => {
+      const { atom, mention } = item;
+      return atom.type === 'figure' && atom.code === undefined && mention.kind === 'number' && !mention.label &&
+        atom.values.length === 1 && atom.values[0] === 1 && (!rewrite || isCounted(item));
+    });
+  const nounAfter = (side: SideName, item: Item): string | undefined => {
+    if (/hour$/i.test(item.mention.plain)) return 'hour';
+    return firstWords(textBeside(side, item)[1].replace(OF_A_THING, '').replace(OF_A_THING, ''), 1)[0];
+  };
+  // A half can also stand as '½' or '50%', or in a form that the lists lack.
+  const holdsHalf = (side: SideName, at: number): boolean =>
+    (!rewrite && pairs[at]![side].some((id) => readings[side][id]!.mayHoldHalf !== false)) ||
+    all[at]![side].some(({ atom, state }) => atom.type === 'figure' && state !== 'matched' && (atom.values.includes(0.5) || atom.values.includes(50)));
+  // A sentence beside this one that holds a half on both sides answers itself.
+  const mayHoldHalf = (side: SideName): boolean =>
+    holdsHalf(side, index) || neighboursOf(index, pairs).some((near) => holdsHalf(side, near) && !holdsHalf(opposite(side), near));
+  const isShort = (a: Item, b: Item): boolean =>
+    segments.original[a.segment]!.text.length < SHORT && segments.other[b.segment]!.text.length < SHORT;
   const findings = new FactFindings(index, dates);
   for (const [first, second] of [[1, 2], [2, 1], [0.5, 2], [2, 0.5]] as const) {
+    if ((first === 0.5 && mayHoldHalf('other')) || (second === 0.5 && mayHoldHalf('original'))) continue;
     for (const a of counts('original', first)) {
       for (const b of counts('other', second)) {
         if ([a, b].some((item) => known.has(item) || findings.has(item)) || hasNear('other', first)) continue;
+        if ((first === 0.5 && isShare('other', b, a)) || (second === 0.5 && isShare('original', a, b))) continue;
         const [noun, otherNoun] = [a, b].map((item, at) => firstWords(segments[at === 0 ? 'original' : 'other'][item.segment]!.text.slice(item.mention.end), 1)[0]);
         const sameNoun = (noun !== undefined && noun.slice(0, 4) === otherNoun?.slice(0, 4)) || first === 0.5 || second === 0.5;
-        if (rewrite ? sameNoun : segments.original[a.segment]!.text.length < SHORT && segments.other[b.segment]!.text.length < SHORT) {
+        if (rewrite ? sameNoun : isShort(a, b)) {
           findings.changed(a, b, { strength: rewrite ? 'strong' : 'weak' });
         }
       }
     }
+  }
+  for (const side of ['original', 'other'] as const) {
+    const away = opposite(side);
+    const half = counts(side, 0.5).find((item) => !known.has(item) && !findings.has(item));
+    // '6 months' or 'one in two' may be another way to write the half.
+    const isElsewhere = all[index]![away].some(({ atom, state }) => atom.type === 'figure' && state !== 'matched' && atom.values[0] !== 1);
+    if (!half || isElsewhere || mayHoldHalf(away)) continue;
+    const ones = onesIn(away);
+    // The 'one' of 'cut the tablet in half and take one piece' has its own partner, and that of 'one half' belongs to the half.
+    const own = onesIn(side).filter(({ segment, mention }) =>
+      segment !== half.segment || Math.max(mention.from, half.mention.from) - Math.min(mention.to, half.mention.to) > 4);
+    if (ones.length <= own.length) continue;
+    const one = ones.find((item) => isCounted(item) && !known.has(item) && !findings.has(item) &&
+      (rewrite ? nounAfter(away, item) === nounAfter(side, half) : !/^one$/i.test(item.mention.plain) || !PRONOUN.test(textBeside(away, item)[1])));
+    if (!one) continue;
+    const [a, b] = side === 'original' ? [half, one] : [one, half];
+    if (rewrite || isShort(a, b)) findings.changed(a, b, { strength: rewrite ? 'strong' : 'weak' });
   }
   return findings.drafts;
 }

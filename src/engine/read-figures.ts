@@ -393,6 +393,7 @@ export function readNumberWords(x: Extractor): void {
     const unit = percent ? undefined : unitAt(x, end);
     const units: Unit[] = percent ? ['percent'] : (unit?.units ?? []);
     const part = atom('figure', [...values], { digits: false, firm: sure, known, units, minus: hasMinus(x, start, units) });
+    if (!known && (first === 50 || first === 30) && x.lexicon?.half?.test(x.text.slice(start, end))) part.half = true;
     const group = groupAfter?.pattern.exec(x.after(end));
     const size = group ? groupAfter?.finder.meaning(plain(group[1] ?? '')) : undefined;
     if (size !== undefined) part.values.push(first * size);
