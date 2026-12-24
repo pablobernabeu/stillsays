@@ -4,7 +4,7 @@ import { describe, test } from 'node:test';
 import { lexiconFor, lexiconLanguages } from '../../src/engine/lexicon/index.ts';
 import { guessLanguage, textDirection } from '../../src/engine/index.ts';
 import type { Evidence, LanguageStatus } from '../../src/engine/types.ts';
-import { languageProblem, listedLanguages, readsLimits, supportFor, supportLevel, WITH_MODEL, WORD_LISTS } from '../../src/app/languages.ts';
+import { languageProblem, listedLanguages, readsLimits, readsMultipliers, supportFor, supportLevel, WITH_MODEL, WORD_LISTS } from '../../src/app/languages.ts';
 import { languageName } from '../../src/app/messages.ts';
 import { modelLanguages } from '../../src/translate/models.ts';
 import { fixtureEvidence } from './help.ts';
@@ -26,6 +26,12 @@ describe('the brief list of what the engine knows', () => {
     for (const { lang } of listedLanguages()) {
       const lexicon = lexiconFor(lang);
       assert.equal(readsLimits(lang), lexicon?.weekdays !== undefined && lexicon.limits !== undefined, lang);
+    }
+  });
+
+  test('knows where words such as ‘thousand’ are read', () => {
+    for (const lang of ['en', 'und', ...listedLanguages().map((support) => support.lang)]) {
+      assert.equal(readsMultipliers(lang), lexiconFor(lang)?.scaleAfter !== undefined, lang);
     }
   });
 
