@@ -146,6 +146,9 @@ textarea:lang(bn) {
 .opening-text {
   font-size: clamp(1rem, 0.42rem + 2vw, 1.875rem);
   line-height: 1.5;
+}
+/* Each sentence fits on one line until a reader sets a larger spacing. It then breaks between the marked words. */
+.opening-example .fact {
   white-space: nowrap;
 }
 .opening-example .fact-joined {
