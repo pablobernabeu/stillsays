@@ -204,6 +204,15 @@ test('a short original keeps English, unless the other side is English', async (
   await expect(page.getByText('Choose the language of the original.')).toBeVisible();
 });
 
+test('a short Spanish notice is not taken for Romanian', async ({ page }) => {
+  await compare(page, {
+    original: 'The meeting for parents of the third year is on Thursday 4 March at 5pm in the music room of the school. You do not have to book. The door in Mayor Street opens at 4.45pm.',
+    other: 'La reunión de padres de la clase de tercero es el jueves 4 de marzo a las 17:00 en la sala de música de la escuela. No hace falta reservar. La puerta de la calle Mayor abre a las 16:45.',
+  });
+  await expect(page.getByLabel('Language of the translation')).toHaveValue('es');
+  await expect(heading(page)).toHaveText('Nothing found by these checks. This does not mean that the translation is right.');
+});
+
 test('a language that the user chose is not undone by a guess', async ({ page }) => {
   await pane(page, 'translation').fill(LETTER.other);
   const language = page.getByLabel('Language of the translation');

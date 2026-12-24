@@ -1,10 +1,10 @@
 /** One side of the tool: a text that is typed, pasted or read from a file, and its language. */
 
-import { guessLanguage } from '../engine/language.ts';
 import type { Evidence, LangCode, Mode } from '../engine/types.ts';
 import { readInBackground, troubleOf } from './background-client.ts';
 import type { FileRead, Source } from './background-protocol.ts';
 import { el, unsaved } from './dom.ts';
+import { likelyLanguage } from './guess.ts';
 import { listedLanguages, OTHER_LANGUAGE, supportFor, supportLevel, type SupportLevel } from './languages.ts';
 import * as say from './messages.ts';
 import { languageProps } from './passage-view.ts';
@@ -207,7 +207,7 @@ export class Pane {
   #guessNow(): void {
     clearTimeout(this.#timer);
     const text = this.#file ? this.#file.input.blocks.map((block) => block.text).join(' ') : this.#text.value;
-    this.#guess = this.#file ? this.#file.guess : guessLanguage(text.slice(0, GUESS_FROM));
+    this.#guess = this.#file ? this.#file.guess : likelyLanguage(text.slice(0, GUESS_FROM));
     if (this.#language && !this.#chosen) {
       const listed = [...this.#language.options].some(({ value }) => value === this.#guess);
       const start = this.#options.side === 'original' && text.length < SHORT ? 'en' : '';

@@ -211,6 +211,11 @@ describe('languages', () => {
     assert.deepEqual(unknown.the, { original: 'the original', other: 'the translation' });
     assert.equal(unknown.heading.other, 'Translation');
   });
+
+  test('that cannot be guessed are asked for, and nothing is said of the length of the text', () => {
+    const asked = say.languageProblem({ kind: 'unknown', side: 'other' }, 'translation');
+    assert.equal(asked, 'Choose the language of the translation. The page cannot tell it from this text.');
+  });
 });
 
 /** The wording ties 'about 1 in 4' together with spaces that do not break. */

@@ -7,6 +7,7 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { guessLanguage } from '../../src/engine/index.ts';
 import { brief, pairOf, rewrite } from './help.ts';
 
 /** What the checks report of an English sentence beside a version of it. Two English texts are a rewrite. */
@@ -14,6 +15,11 @@ const found = (english: string, lang: string, other: string): string[] =>
   brief((lang === 'en' ? rewrite(english, other) : pairOf(english, lang, other)).findings);
 
 describe('faults of version 0.2.0, kept for the next version of the checks', () => {
+  // Its list of frequent words has 'de' and 'la' under Romanian and not under Spanish. The page makes up for it in src/app/guess.ts.
+  it('takes a short letter in Spanish for Romanian', () => {
+    assert.equal(guessLanguage('La reunión de padres de la clase de tercero es el jueves 4 de marzo a las 17:00 en la sala de música de la escuela.'), 'ro');
+  });
+
   // Medical journals in the house style of The Lancet write decimals with a raised dot. In Bio-MQM, read on
   // 19 December 2026, 146 of the 267 main findings stood in English sentences that write decimals this way.
   it("reads a decimal written with a raised dot ('13·4') as two figures", () => {
