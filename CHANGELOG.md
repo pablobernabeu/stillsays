@@ -9,6 +9,7 @@ StillSays carries two version numbers. The version of the site, used in the head
 ### Changed
 
 - StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), where it needed 22.18. Node 22.13.0 to 22.22.0, 24.0.0 to 24.13.0 and Node 25 before 25.4.0 decode text in the Windows-1252 code page as Latin-1 (https://github.com/nodejs/node/issues/60888). When the unit tests or the scripts of the tests on real translations run in those releases, the readers turn a curly apostrophe or a euro sign in a plain-text file into a control character. Browsers decode such text correctly, so the site was never affected. The job of the workflow on the oldest Node uses 22.22.1.
+- In the next version of the checks, a figure, a date or a time that was replaced by another one of the same sentence gives a hint even where both also stand elsewhere in it, as in '4 tablets 4 times a day for 2 weeks' for '2 tablets 4 times a day for 2 weeks'.
 
 ### Fixed
 

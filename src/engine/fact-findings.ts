@@ -6,7 +6,7 @@ import { CHECK_OF, oneSided, span } from './drafts.ts';
 import type { Draft } from './drafts.ts';
 import type { Mention, Reading } from './facts.ts';
 import { sameValue } from './figures.ts';
-import { editDistance, isTrivial, neighboursOf, opposite } from './matching.ts';
+import { editDistance, isTrivial, neighboursOf, opposite, surplusOf } from './matching.ts';
 import type { Item, Items, SideName } from './matching.ts';
 import { compareCodes } from './read-addresses.ts';
 import { addDuration, isDose, isTemperature, isTime, sameDuration, sameKind, unitsFit } from './units.ts';
@@ -300,7 +300,11 @@ export function factFindings(index: number, context: FactContext): Draft[] {
   }
 
   const [missing, added] = [items.original.filter(isWanted), items.other.filter(isWanted)];
-  if (missing.length === 0 && added.length === 0) return [...findings.drafts, ...smallNumbers(index, context, findings)];
+  if (missing.length === 0 && added.length === 0) {
+    const replaced = replacedWithin(items, context, findings);
+    if (replaced) findings.changed(...replaced, { strength: 'weak' });
+    return [...findings.drafts, ...smallNumbers(index, context, findings)];
+  }
   // An open item without an open partner may have replaced one of several
   // equal values, or a value that a tolerance let pass.
   const candidates = (side: SideName, openItems: Item[]): Item[] => [
@@ -344,6 +348,25 @@ export function factFindings(index: number, context: FactContext): Draft[] {
     }
   }
   return [...findings.drafts, ...smallNumbers(index, context, findings)];
+}
+
+/**
+ * '4 tablets 4 times a day for 2 weeks' for '2 tablets 4 times a day for 2
+ * weeks'. Every figure has an equal one on the other side, and only their
+ * number shows that one took the place of another. The likeliest two are named.
+ */
+function replacedWithin(items: Items, context: FactContext, known: FactFindings): [Item, Item] | undefined {
+  let best: { pair: [Item, Item]; score: number } | undefined;
+  const added = surplusOf(items, 'other');
+  for (const a of surplusOf(items, 'original')) {
+    for (const b of added) {
+      // Whoever mistypes a figure keeps what it counts, so '10 miles (16 km)' on one side only is no such slip.
+      if (known.has(a) || known.has(b) || a.mention.kind !== b.mention.kind || !unitsFit(a.atom.units, b.atom.units, context.rewrite) || isConverted(a, b, context)) continue;
+      const score = likeness(a, b, context.segments);
+      if (score >= 0 && (!best || score > best.score)) best = { pair: [a, b], score };
+    }
+  }
+  return best?.pair;
 }
 
 // Half, one and two in words ---------------------------------------------------------

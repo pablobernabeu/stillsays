@@ -73,6 +73,24 @@ findsIn('two values that have changed places', [
   ['none', 'Take 2 white tablets and 4 red tablets.', 'en', 'Take 4 red tablets and 2 white tablets.'],
 ]);
 
+findsIn('a figure replaced by another of the same sentence', [
+  ['hint', 'Take 2 tablets 4 times a day for 2 weeks.', 'es', 'Tome 4 comprimidos 4 veces al día durante 2 semanas.'],
+  ['hint', 'Take 2 tablets 4 times a day for 2 weeks.', 'en', 'Take 4 tablets 4 times a day for 2 weeks.'],
+  ['hint', 'Take 1 tablet 2 times a day for 1 week.', 'ru', 'Принимайте 2 таблетки 2 раза в день в течение 1 недели.'],
+  ['hint', 'It costs £10 for adults, £5 for children and £5 for carers.', 'es', 'Cuesta 10 £ para adultos, 10 £ para niños y 5 £ para cuidadores.'],
+  ['hint', 'We meet on 3 March, 10 March and 3 April.', 'fr', 'Nous nous réunissons le 3 mars, le 10 mars et le 10 avril.'],
+  ['hint', 'Open from 9am to 1pm on Monday and from 9am to 5pm on Friday.', 'es', 'Abierto de 9:00 a 13:00 el lunes y de 13:00 a 17:00 el viernes.'],
+  ['none', 'Take 2 tablets 4 times a day for 2 weeks.', 'ru', 'Принимайте по 2 таблетки 4 раза в день в течение 2 недель, все 4 раза после еды.'],
+  ['none', 'Take 2 tablets 4 times a day for 2 weeks.', 'es', 'Tome dos comprimidos 4 veces al día durante 2 semanas, 4 veces cada día.'],
+  ['none', 'At 2pm, 2 nurses and 4 doctors will meet you, and at 4pm you can go.', 'ro', 'La orele 14, 2 asistente și 4 medici vă vor întâmpina, iar la orele 16 puteți pleca.'],
+  ['none', 'It is 10 miles (16 km) to Ayr and 10 miles to Troon.', 'es', 'Hay 16 km (10 millas) hasta Ayr y 16 km hasta Troon.'],
+  ['none', 'Reply within 28 days (4 weeks), and pay within 28 days.', 'es', 'Responda en 4 semanas (28 días) y pague en 4 semanas.'],
+  [
+    'none', 'Take 2 tablets and 4 capsules within 2 hours of a meal. Do this for 4 days in total, please.', 'es',
+    'Durante 4 días, tome 2 comprimidos y 4 cápsulas. Hágalo en las 2 horas siguientes a una comida, por favor.',
+  ],
+]);
+
 findsIn('one, two and a half', [
   ['main', 'Take one tablet a day.', 'en', 'Take two tablets a day.'],
   ['hint', 'Take one tablet a day.', 'es', 'Tome dos comprimidos al día.'],

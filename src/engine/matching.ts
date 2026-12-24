@@ -279,6 +279,23 @@ function exchangeOf(item: Item, beside: Item[], away: Item[], rewrite: boolean):
   return undefined;
 }
 
+/**
+ * Figures, dates and times in digits that one side of a pair holds more often
+ * than the other side can answer, in digits or in words. The 2 of '2 nurses'
+ * may answer '2pm' as well, so all the values that agree are counted together.
+ */
+export function surplusOf(items: Items, side: SideName): Item[] {
+  const isLeft = ({ spare, atom, mention }: Item): boolean => spare && atom.digits && atom.firm && !mention.label;
+  return items[side].filter((item) => {
+    if (!isLeft(item)) return false;
+    const alike = items[side].filter((other) => isLeft(other) && other.partner === item.partner);
+    const answers = items[opposite(side)].filter(
+      ({ atom, partner }) => partner === item.partner!.partner || (atom.type === item.atom.type && atom.values.some((value) => item.atom.values.includes(value))),
+    );
+    return alike.length > answers.length;
+  });
+}
+
 export function editDistance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i += 1) {
