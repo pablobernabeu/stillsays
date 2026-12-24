@@ -76,20 +76,19 @@ test.describe('with a copy of the site kept', () => {
 /** The narrowest window that WCAG asks for, which is also 1280 pixels at 400%. */
 test('no page scrolls sideways at 320 pixels', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  const overflow = (): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   await openNotFoundPage(page);
-  expect(await overflow(), '404.html').toBeLessThanOrEqual(0);
+  expect(await sideways(page), '404.html').toBeLessThanOrEqual(0);
   for (const address of ['./evidence.html', './about.html', './']) {
     await page.goto(address);
     await page.waitForLoadState('networkidle');
-    expect(await overflow(), address).toBeLessThanOrEqual(0);
+    expect(await sideways(page), address).toBeLessThanOrEqual(0);
   }
   await openExample(page, /Holiday club/);
-  expect(await overflow(), 'results').toBeLessThanOrEqual(0);
+  expect(await sideways(page), 'results').toBeLessThanOrEqual(0);
   await page.getByRole('tab', { name: 'Whole document' }).click();
-  expect(await overflow(), 'whole document').toBeLessThanOrEqual(0);
+  expect(await sideways(page), 'whole document').toBeLessThanOrEqual(0);
   await page.getByRole('button', { name: 'Questions for your translator' }).click();
-  expect(await overflow(), 'questions').toBeLessThanOrEqual(0);
+  expect(await sideways(page), 'questions').toBeLessThanOrEqual(0);
 });
 
 test('controls are large enough to press', async ({ page }) => {
@@ -104,20 +103,60 @@ test('controls are large enough to press', async ({ page }) => {
   expect(small).toEqual([]);
 });
 
+/** Text spacing as WCAG 1.4.12 describes it. */
+const SPACING = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
+
+const addStyle = (page: Page, css: string): Promise<void> =>
+  page.evaluate((text) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    document.adoptedStyleSheets.push(sheet);
+  }, css);
+
+/** Texts that run out of their own box, and texts that a box around them cuts off. */
+const notWhole = (page: Page): Promise<string[]> =>
+  page.locator('main :is(h1, h2, h3, p, li, button):visible:not(.visually-hidden)').evaluateAll((nodes) =>
+    nodes.flatMap((node) => {
+      const text = node.textContent?.trim().slice(0, 40);
+      const { right, bottom, left, top } = node.getBoundingClientRect();
+      // Where lines stand close, as in headings, the tails of letters reach a little below the last line, but by less than a third of the size of the letters.
+      const tails = parseFloat(getComputedStyle(node).fontSize) / 3;
+      const faults = node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + tails ? [`runs out: ${text}`] : [];
+      for (let box = node.parentElement; box && box !== document.body; box = box.parentElement) {
+        const around = box.getBoundingClientRect();
+        const outside = right > around.right + 1 || bottom > around.bottom + 1 || left < around.left - 1 || top < around.top - 1;
+        if (outside && getComputedStyle(box).overflow !== 'visible') faults.push(`cut off by ${box.className || box.tagName}: ${text}`);
+      }
+      return faults;
+    }),
+  );
+
+const sideways = (page: Page): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+
 test('texts with larger spacing stay whole', async ({ page }) => {
-  // Text spacing as WCAG 1.4.12 describes it, set from outside the page.
   await page.goto('./');
   await openExample(page, /Appointment letter/);
-  await page.evaluate(() => {
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync('* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }');
-    document.adoptedStyleSheets.push(sheet);
-  });
-  const cut = await page.locator('button:visible, h3:visible, .place p:visible').evaluateAll((nodes) =>
-    nodes.filter((node) => getComputedStyle(node).overflow !== 'visible' && node.scrollWidth > node.clientWidth + 1).map(({ textContent }) => textContent),
-  );
-  expect(cut).toEqual([]);
+  await addStyle(page, SPACING);
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await notWhole(page), `at ${width} pixels`).toEqual([]);
+    expect(await sideways(page), `the page is no wider than ${width} pixels`).toBeLessThanOrEqual(0);
+  }
 });
+
+for (const [fault, css, expected] of [
+  ['run out of their box', '.place p { white-space: nowrap; max-width: 40px; }', /^runs out: /],
+  ['are cut off by their own box', '.place p { height: 1rem; overflow: hidden; }', /^runs out: /],
+  ['are cut off by a box around them', '.place article { max-height: 60px; overflow: hidden; }', /^cut off by /],
+] as const) {
+  test(`words that ${fault} are noticed`, async ({ page }) => {
+    await page.goto('./');
+    await openExample(page, /Appointment letter/);
+    expect(await notWhole(page)).toEqual([]);
+    await addStyle(page, css.replaceAll(';', ' !important;'));
+    expect(await notWhole(page)).toContainEqual(expect.stringMatching(expected));
+  });
+}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`with a ${colorScheme} contrast theme, the marked words can be read and stand out`, async ({ page }) => {

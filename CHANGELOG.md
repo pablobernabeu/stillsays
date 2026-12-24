@@ -27,6 +27,7 @@ StillSays carries two version numbers. The version of the site, used in the head
 - Where the browser refused to unregister the site's worker, 'Remove the copy' kept the copy's files too. It now deletes them all the same, so that the pages come from the server, and still says that the copy could not be removed.
 - When two tabs showed the note that a newer version is ready, pressing its button in one tab made that version take over, and the button in the other tab then did nothing. The button now reloads the page at once whenever the newer version has already taken over. That version also takes over by itself when the copy is kept again behind a worker that has lost its own.
 - On Node 22.18.0 the tests of encodings failed while their suite was being built, and that release did not count the failure, so the job on the oldest Node passed without running them. Each case now makes its bytes inside its own test. A new test decodes Windows-1252 bytes written from the code page's table, without the decoder under test, and the job fails on any test or suite that its report marks as failed.
+- With the larger spacing between letters and words that some readers set, the example at the top of the first page breaks into two lines. It ran past the edge of the window, by 32 pixels in a window of 390, and the page scrolled sideways. The browser test of such spacing now notices words that are cut off or run out of their box, and a page that scrolls sideways.
 
 ## [0.1.1] - 2026-12-21
 
