@@ -269,6 +269,13 @@ const placesToLook = (places: number): string => count(places, 'place to look at
 
 export const nothingFound = (mode: Mode): string =>
   `Nothing found by these checks. This does not mean that the ${version(mode)} is right.`;
+/** In place of `nothingFound` where the release rule kept something out, because the checks did find it. */
+export const nothingCertain = (mode: Mode): string =>
+  `These checks found nothing certain enough to show. This does not mean that the ${version(mode)} is right.`;
+
+/** Without a count or a list, which would bring back the hints that the release rule keeps out. */
+export const leftOutHere = (mode: Mode): string =>
+  `Findings of a less certain kind were left out, because in tests they were false too often in ${mode === 'translation' ? 'this language' : 'rewrites'}.`;
 
 /**
  * How much the checks leave unseen, said wherever a short list could reassure. The share comes from
@@ -283,9 +290,10 @@ export function howMuchMissed(mode: Mode): string {
   return 'The checks look only at figures, dates, links, negatives and missing passages, so a wrong word or name goes unseen. Professional annotators had marked the errors in a set of test translations, most of them made by machine. Of the serious errors there that involved a figure, a date, a negative or something left out, the checks pointed to only about 1 in 4.';
 }
 
-export function summary({ main, hints }: Tally, mode: Mode): string {
+export function summary({ main, hints, leftOut }: Tally, mode: Mode): string {
   if (main > 0) return placesToLook(main);
-  return hints > 0 ? count(hints, 'weaker hint to look at', 'weaker hints to look at') : nothingFound(mode);
+  if (hints > 0) return count(hints, 'weaker hint to look at', 'weaker hints to look at');
+  return leftOut ? nothingCertain(mode) : nothingFound(mode);
 }
 
 const lostNot = (): string => 'a possible lost or added ‘not’';
@@ -297,15 +305,16 @@ function aboutNegatives(negatives: number, hints: number): string {
   return hints === 1 ? `, about ${lostNot()}` : `, all about ${lostNot()}`;
 }
 
-export function summaryDetail({ main, hints, negatives }: Tally, mode: Mode): string {
-  if (main === 0 && hints === 0) return howMuchMissed(mode);
+export function summaryDetail({ main, hints, negatives, leftOut }: Tally, mode: Mode): string {
+  const without = leftOut ? `${leftOutHere(mode)} ` : '';
+  if (main === 0 && hints === 0) return `${without}${howMuchMissed(mode)}`;
   if (main === 0) {
     const begin = negatives === 0 ? '' : ` Begin with the ${negatives === 1 ? 'hint' : count(negatives, 'hint', 'hints')} about ${lostNot()}.`;
-    return `This does not mean that the ${version(mode)} is right.${begin} ${howMuchMissed(mode)}`;
+    return `This does not mean that the ${version(mode)} is right.${begin} ${without}${howMuchMissed(mode)}`;
   }
   // The hints come first, so that 'them' still refers to the places counted in the heading.
   const more = hints === 0 ? '' : `${count(hints, 'weaker hint follows', 'weaker hints follow')} them${aboutNegatives(negatives, hints)}. `;
-  return `${more}A passage that is not listed may still be wrong. ${howMuchMissed(mode)}`;
+  return `${more}${without}A passage that is not listed may still be wrong. ${howMuchMissed(mode)}`;
 }
 
 export const outdated = (): string =>
@@ -676,6 +685,15 @@ export function notRun({ check, reason }: CheckRun, lang: LangCode, hasModel: bo
 
 export const checkSwitchedOff = (check: CheckId, lang: LangCode): string =>
   `${capital(CHECKS_OFFERED[check])}. In tests, this check raised too many false flags in ${languageName(lang)}, so its results are left out.`;
+
+/** Checks that set one fact against another, and are less sure of one that stands alone. */
+const FACT_FOR_FACT: readonly CheckId[] = ['number', 'date', 'time', 'link'];
+
+/** For a check that is shown without the hints that it gives. */
+export function hintsSwitchedOff(check: CheckId, lang: LangCode, mode: Mode): string {
+  const which = FACT_FOR_FACT.includes(check) ? 'that are missing or added, with no other in their place' : 'that the check is less sure of';
+  return `${capital(CHECKS_OFFERED[check])} ${which}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
+}
 
 export const onlyWholeParagraphs = (): string =>
   'Sentences that were left out or added. Without the translation into English, only a missing paragraph can be noticed.';

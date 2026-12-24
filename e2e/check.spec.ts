@@ -1,4 +1,5 @@
-import { COMPARE, compare, expect, FAITHFUL, fill, heading, hints, LETTER, openExample, pane, places, POLISH, results, test } from './site.ts';
+import { readFileSync } from 'node:fs';
+import { COMPARE, compare, expect, FAITHFUL, fill, FIXTURE, heading, hints, LETTER, openExample, pane, places, POLISH, results, test } from './site.ts';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
@@ -46,6 +47,32 @@ test('a pair without findings gets the agreed sentence and still the limits', as
   await expect(results(page)).toContainText('checked by a qualified translator who did not make it');
   await expect(results(page)).toContainText('Headers and footers of Word files');
   await expect(results(page)).toContainText('Decimals written with a raised dot');
+});
+
+test('hints that the tests rule out in a language are left out, and the results say so', async ({ page, context }) => {
+  const leftOut = 'Findings of a less certain kind were left out, because in tests they were false too often in this language.';
+  const line = 'Numbers that are missing or added, with no other in their place. In tests, such hints were false too often in Spanish, so they are left out.';
+  const lost = { ...FAITHFUL, other: FAITHFUL.other.replace('al 01632 960 147 ', '') };
+  await compare(page, lost);
+  await expect(heading(page)).toHaveText('1 weaker hint to look at');
+  await expect(results(page)).not.toContainText(leftOut);
+  await expect(results(page)).not.toContainText(line);
+
+  const evidence = JSON.parse(readFileSync(FIXTURE, 'utf8'));
+  evidence.languages.find(({ lang }: { lang: string }) => lang === 'es').weakDisplay.number.rules = 'off';
+  await context.route('**/evidence.json', (route) => route.fulfill({ json: evidence }));
+  await page.reload();
+  await compare(page, lost);
+  await expect(heading(page)).toHaveText('These checks found nothing certain enough to show. This does not mean that the translation is right.');
+  await expect(places(page)).toHaveCount(0);
+  await expect(results(page).locator('.results-detail')).toContainText(leftOut);
+  await expect(results(page).locator('.limits')).toContainText(line);
+
+  // Where nothing was left out, only the list of what is not checked names the hints.
+  await compare(page, FAITHFUL);
+  await expect(heading(page)).toHaveText('Nothing found by these checks. This does not mean that the translation is right.');
+  await expect(results(page)).not.toContainText(leftOut);
+  await expect(results(page).locator('.limits')).toContainText(line);
 });
 
 test('a possible lost ‘not’ is announced and in view, also where it is only a hint', async ({ page }) => {
