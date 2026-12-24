@@ -35,10 +35,12 @@ so a clone without tags needs `git fetch origin tag v0.1.0` first.
 - The checks in `src/engine/` import nothing from outside that folder, and they
   run in a browser and in Node.
 - There are no run-time dependencies, and no text of a document may leave the
-  browser or be stored.
+  browser or be stored by the site.
 - Nothing else is stored in the browser until the visitor asks for something
   that needs it, and a choice such as the theme lasts only until the tab is
   closed. `docs/DESIGN.md` gives the reason.
+- A field for the user's words goes through `unsaved` in `src/app/dom.ts`,
+  because Microsoft Edge may otherwise keep them in its own files.
 - A copy of the site kept on request registers its service worker at
   `service-worker.js?kept=1`. The bare address is the one that version 0.1.0
   used without asking, and a worker there removes its copy, so the mark must
