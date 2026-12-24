@@ -85,3 +85,20 @@ findsIn('more than, at most and before', [
   ['main', 'Call at least 48 hours before.', 'es', 'Llame como máximo 48 horas antes.'],
   ['main', 'Pay before 1 September.', 'en', 'Pay after 1 September.'],
 ]);
+
+findsIn('the signs for more and less', [
+  ['main', 'Call us if the temperature is >38°C.', 'es', 'Llámenos si la temperatura es <38 °C.'],
+  ['main', 'Call us if the temperature is above 38°C.', 'es', 'Llámenos si la temperatura es <38 °C.'],
+  ['main', 'Children aged ≥ 5 years pay £3.', 'en', 'Children aged ≤ 5 years pay £3.'],
+  ['main', 'Keep it at <=-18°C.', 'fr', 'Conservez-le à >=-18 °C.'],
+  ['main', 'It is for people aged ≥65 years.', 'ar', 'هذا مخصص لمن أعمارهم أقل من 65 عامًا.'],
+  ['hint', 'It is for people aged ≥65 years.', 'ur', 'یہ ≤65 سال کے لوگوں کے لیے ہے۔'],
+  ['hint', 'The level must be >15 mmol/L.', 'ru', 'Уровень должен быть <15 ммоль/л.'],
+  ['none', 'It is for people aged ≥65 years.', 'ur', 'یہ ≥65 سال کے لوگوں کے لیے ہے۔'],
+  ['none', 'Children aged ≥5 years pay £3.', 'es', 'Los niños de 5 años o más pagan 3 £.'],
+  ['none', 'Take ≤8 tablets a day.', 'es', 'No tome más de 8 comprimidos al día.'],
+  ['none', 'Keep it at <25°C.', 'en', 'Do not store it above 25°C.'],
+  ['none', 'Children <5 years and adults >65 years pay nothing.', 'es', 'Los adultos >65 años y los niños <5 años no pagan.'],
+  ['none', 'Press Menu -> 3 to pay up to 3 bills.', 'es', 'Pulse Menú -> 3 para pagar hasta 3 facturas.'],
+  ['none', 'Open 9am > 5pm', 'fr', "Ouvert de 9 h jusqu'à 17 h"],
+]);

@@ -193,6 +193,16 @@ describe('Markdown', () => {
   it('takes out quotation marks of e-mails', () => {
     assert.deepEqual(texts('> > Please reply.\n> Thank you.'), ['Please reply.', 'Thank you.']);
   });
+
+  it("keeps the '>' of a limit that opens a line", () => {
+    assert.deepEqual(texts('>18 years: 2 tablets\n\n<18 years: 1 tablet'), ['>18 years: 2 tablets', '<18 years: 1 tablet']);
+    assert.deepEqual(texts('>£30: pay by card'), ['>£30: pay by card']);
+    assert.deepEqual(texts('> >65 years: 1 tablet\n> 3 May suits me.'), ['>65 years: 1 tablet', '3 May suits me.']);
+  });
+
+  it('takes out the marks of an e-mail that sets no space after them', () => {
+    assert.deepEqual(texts('>Thank you.\n>3 May suits me.\n>>5 May too.'), ['Thank you.', '3 May suits me.', '5 May too.']);
+  });
 });
 
 describe('speed', () => {

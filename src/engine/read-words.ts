@@ -4,6 +4,7 @@ import type { Extractor } from './extractor.ts';
 import { conditionWords, dutyWords, instructionPattern, plain } from './lexicon/index.ts';
 import type { Beside, Hit, LimitSide, WordFinder } from './lexicon/index.ts';
 import type { Duty, ObligationValue } from './lexicon/types.ts';
+import { textDirection } from './text.ts';
 
 // Limits ---------------------------------------------------------------------
 
@@ -11,6 +12,9 @@ const CLAUSE_END = /[.,;:!?،؛।۔]/u;
 
 /** '4 tablets or more than that' sets no limit of its own. */
 const RUNS_ON = /^\s*(?:than\b|\d)/iu;
+
+/** '>38', '≤ 5' and '<=5' right before a figure. '->' and '>>' are arrows and quotation marks. */
+const SIGN = /(?<![-=<>])([<>≤≥])=?\s?-?$/u;
 
 type Stretch = Pick<Hit, 'start' | 'end'>;
 
@@ -37,11 +41,20 @@ function endsNegation(x: Extractor, start: number): boolean {
  */
 export function readLimits(x: Extractor): Stretch[] {
   const limits = x.lexicon?.limits;
-  if (!limits) return [];
+  const mirrored = textDirection(x.lang) === 'rtl';
   const phrases: Stretch[] = [];
   for (const mention of x.mentions) {
     if (mention.atoms.length === 0 || mention.kind === 'phone' || mention.label) continue;
-    const { before, after } = mention.kind === 'date' || mention.kind === 'time' ? limits.moment : limits.figure;
+    const isMoment = mention.kind === 'date' || mention.kind === 'time';
+    // The signs need no word list, so they are read in every language. In '9am > 5pm' the sign is an arrow.
+    const sign = isMoment ? null : SIGN.exec(x.before(mention.from, 6));
+    if (sign) {
+      const limit = /[<≤]/.test(sign[1]!) ? 'most' : 'least';
+      Object.assign(mention, { limit, limited: x.quote(mention.from - sign[0].length, mention.to), ...(mirrored ? { mirrored } : {}) });
+      continue;
+    }
+    if (!limits) continue;
+    const { before, after } = isMoment ? limits.moment : limits.figure;
     const lead = x.before(mention.from, 40);
     const ahead = limitBeside(lead, before);
     if (ahead) {

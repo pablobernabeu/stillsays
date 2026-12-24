@@ -18,16 +18,21 @@ import { continues, joint, wrapWidth } from './text-wrap.ts';
 
 const LINE_END = /\r\n|[\n\r\u0085\u2028\u2029]/;
 const QUOTE_MARK = /^\s{0,3}(?:>\s?)+/;
+/** The same marks, but without the '>' of '>18 years: 2 tablets', which belongs to the figure. */
+const SPACED_MARK = /^\s{0,3}(?:>\s|>(?!\p{Sc}?\p{Nd}))+/u;
+/** An email that sets no space after its marks, where '>3 May' may open a quoted line. */
+const TIGHT_QUOTE = /^\s{0,3}>+\p{L}/mu;
 const FENCE = /^\s*(?:```|~~~)/;
 /** Two spaces at the end of a line ask for a line break in Markdown. */
 const MEANT_BREAK = /\S {2,}$/;
 
 export function readText(text: string, lang: LangCode): DocumentInput {
   if (text.length > MAX_CHARACTERS) throw new ReadError('too-large', 'more text than any comparison could use');
+  const mark = TIGHT_QUOTE.test(text) ? QUOTE_MARK : SPACED_MARK;
   const lines = text
     .replace(/\f/g, '\n\n')
     .split(LINE_END)
-    .map((line) => line.replace(/^\ufeff/, '').replace(QUOTE_MARK, ''))
+    .map((line) => line.replace(/^\ufeff/, '').replace(mark, ''))
     .filter((line) => !FENCE.test(line));
   const raw = new BlockBuilder(lines, lang).build();
   const blocks = raw

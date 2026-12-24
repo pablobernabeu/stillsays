@@ -50,9 +50,11 @@ export interface Mention extends Fact {
   measured?: Pick<Fact, 'text' | 'start' | 'end'>;
   /** The number of a clause or a step, which may change without any loss. */
   label?: true;
-  /** Whether the words beside it make it an upper or a lower limit. */
+  /** Whether the words or the sign beside it make it an upper or a lower limit. */
   limit?: LimitSide;
-  /** The figure with those words: 'no more than 4'. */
+  /** The limit is a sign in a right-to-left text, which shows '<' as '>', so the writer may have typed either. */
+  mirrored?: true;
+  /** The figure with those words or that sign: 'no more than 4', '>38'. */
   limited?: Pick<Fact, 'text' | 'start' | 'end'>;
 }
 

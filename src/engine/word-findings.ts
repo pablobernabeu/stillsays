@@ -181,8 +181,9 @@ export function limitFindings(items: Items[], denials: (Sides<Denial> | undefine
       const check = a.mention.kind === 'date' ? dates : CHECK_OF[a.mention.kind];
       // One 'not' may govern two limits: 'not more than 20 or 40 minutes'.
       const shared = (denial?.original.words.count ?? 0) > 0 && limited(original).length > 1;
+      const mirrored = a.mention.mirrored ?? b.mention.mirrored;
       drafts.push({
-        check, change: 'changed', strength: denial && gap === 0 && !shared ? 'strong' : 'weak', basis: 'rules', pair: index, note: 'limit-differs',
+        check, change: 'changed', strength: denial && gap === 0 && !shared && !mirrored ? 'strong' : 'weak', basis: 'rules', pair: index, note: 'limit-differs',
         original: [span(a.segment, from)], other: [span(b.segment, to)], originalValue: from.text, otherValue: to.text,
       });
     }
