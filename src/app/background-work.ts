@@ -42,9 +42,8 @@ function refuseTooMuch({ blocks }: DocumentInput): void {
 export async function read({ file, lang }: Omit<ReadTask, 'type'>): Promise<FileRead> {
   const input = await readFile(file, lang ?? FIRST_GUESS);
   refuseTooMuch(input);
-  if (lang !== undefined) return { input, guess: undefined };
   const guess = likelyLanguage(input.blocks.map(({ text }) => text).join('\n'));
-  if (guess === undefined || guess === FIRST_GUESS) return { input, guess };
+  if (lang !== undefined || guess === undefined || guess === FIRST_GUESS) return { input, guess };
   // Only old text files are read differently in another language.
   const isWord = /\.docx$/i.test(file.name);
   return { input: isWord ? { ...input, lang: guess } : await readFile(file, guess), guess };

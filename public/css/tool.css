@@ -300,6 +300,16 @@ textarea:lang(bn) {
   border-left: 4px solid var(--amber);
   font-weight: 500;
 }
+.pane-mismatch:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.6rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--amber);
+  font-weight: 500;
+}
 .pane-support {
   min-height: 1.4em;
   margin-top: 0.45rem;

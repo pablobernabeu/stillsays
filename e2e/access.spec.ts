@@ -36,6 +36,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await pane(page, 'original').fill('01632 960 147');
       await page.getByRole('button', { name: COMPARE }).click();
       await expectNoViolations(page, 'an empty side');
+      await pane(page, 'translation').fill(POLISH.other);
+      await page.getByLabel('Language of the translation').selectOption('uk');
+      await expect(page.getByRole('button', { name: 'Change to Polish' })).toBeVisible();
+      await expectNoViolations(page, 'a text in another language than the one chosen');
+      await page.getByRole('button', { name: 'Change to Polish' }).click();
       await compare(page, POLISH);
       await expect(hints(page)).toHaveAttribute('open');
       await places(page).first().getByRole('button', { name: 'Needs a change' }).click();

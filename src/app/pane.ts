@@ -5,7 +5,7 @@ import { readInBackground, troubleOf } from './background-client.ts';
 import type { FileRead, Source } from './background-protocol.ts';
 import { el, unsaved } from './dom.ts';
 import { likelyLanguage } from './guess.ts';
-import { listedLanguages, OTHER_LANGUAGE, supportFor, supportLevel, type SupportLevel } from './languages.ts';
+import { listedLanguages, mayQuestion, OTHER_LANGUAGE, supportFor, supportLevel, type SupportLevel } from './languages.ts';
 import * as say from './messages.ts';
 import { languageProps } from './passage-view.ts';
 
@@ -38,7 +38,7 @@ const GUESS_AFTER = 250;
 /** Enough to tell a language. Text without spaces, such as a list of codes, takes long to read. */
 const GUESS_FROM = 5000;
 
-/** A longer text in English shows its language, so only a shorter one is taken for English without a sign. */
+/** A longer text shows its language, so only a shorter one is taken for English, or for the language chosen, without a sign. */
 const SHORT = 300;
 
 /** More paragraphs than this would make the page slow, and nobody reads them in a small frame. */
@@ -50,6 +50,7 @@ export class Pane {
   readonly #text: HTMLTextAreaElement;
   readonly #form: HTMLFormElement;
   readonly #language: HTMLSelectElement | undefined;
+  readonly #mismatch: HTMLElement;
   readonly #support: HTMLElement;
   readonly #sheet: HTMLElement;
   readonly #picker: HTMLInputElement;
@@ -84,6 +85,7 @@ export class Pane {
       'aria-label': say.chooseFileFor(mode, side),
       on: { change: () => this.#picked() },
     });
+    this.#mismatch = el('div', { class: 'pane-mismatch', role: 'alert' });
     this.#support = el('p', { class: 'pane-support', id: `${id}-support` });
     this.#error = el('p', { class: 'pane-error', id: `${id}-error`, role: 'alert' });
     this.#sheet = el('div', { class: 'pane-sheet' }, this.#form);
@@ -107,6 +109,7 @@ export class Pane {
         this.#picker,
         el('label', { class: 'button button-quiet', for: `${id}-file` }, say.chooseFile()),
       ),
+      this.#mismatch,
       this.#sheet,
       this.#error,
       this.#support,
@@ -204,16 +207,49 @@ export class Pane {
     this.#options.onChange();
   }
 
+  #words(): string {
+    return this.#file ? this.#file.input.blocks.map((block) => block.text).join(' ') : this.#text.value;
+  }
+
   #guessNow(): void {
     clearTimeout(this.#timer);
-    const text = this.#file ? this.#file.input.blocks.map((block) => block.text).join(' ') : this.#text.value;
+    const text = this.#words();
     this.#guess = this.#file ? this.#file.guess : likelyLanguage(text.slice(0, GUESS_FROM));
     if (this.#language && !this.#chosen) {
-      const listed = [...this.#language.options].some(({ value }) => value === this.#guess);
       const start = this.#options.side === 'original' && text.length < SHORT ? 'en' : '';
-      this.#language.value = this.#guess === undefined ? start : listed ? this.#guess : OTHER_LANGUAGE;
+      this.#language.value = this.#listedGuess() ?? start;
     }
     this.#showLanguage();
+  }
+
+  /** The guess as the list has it, or undefined when there is none. */
+  #listedGuess(): LangCode | undefined {
+    if (this.#guess === undefined) return undefined;
+    const listed = [...(this.#language?.options ?? [])].some(({ value }) => value === this.#guess);
+    return listed ? this.#guess : OTHER_LANGUAGE;
+  }
+
+  /** Points to a text that is clearly not in the language chosen for it. The choice stays until the user changes it. */
+  #showMismatch(): void {
+    const { side } = this.#options;
+    const listed = this.#listedGuess();
+    const chosen = this.#chosen ? this.#language?.value : undefined;
+    const isShort = this.#words().length < SHORT;
+    const differs = chosen && listed !== undefined && mayQuestion(chosen, this.#guess!, isShort);
+    const message = differs ? say.otherLanguage(side, this.#guess!, chosen) : undefined;
+    // A message that still holds is left alone, or it would be read out again after every change of the text.
+    if (this.#mismatch.firstElementChild?.textContent === message) return;
+    this.#mismatch.replaceChildren();
+    if (message === undefined) return;
+    const change = (): void => {
+      this.#language!.value = listed!;
+      this.#languagePicked();
+      this.focusLanguage();
+    };
+    this.#mismatch.append(
+      el('p', {}, message),
+      el('button', { type: 'button', class: 'button button-quiet', on: { click: change } }, say.changeLanguage(listed!)),
+    );
   }
 
   #showLanguage(): void {
@@ -224,6 +260,7 @@ export class Pane {
     else this.#text.lang = code;
     const explains = this.#language !== undefined && lang !== undefined && lang !== 'en';
     this.#support.textContent = explains ? say.languageSupport(supportFor(lang, this.#evidence)) : '';
+    this.#showMismatch();
   }
 
   // Text ------------------------------------------------------------------------

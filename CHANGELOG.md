@@ -6,6 +6,10 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Added
+
+- When a language was chosen by hand and the text or file is clearly in another one, the page says so beside the list of languages, as in 'The translation looks like Portuguese, but Spanish is chosen.', and offers a button to change it. A choice made by hand still stays until the user changes it. Before, a text pasted over an earlier one was compared in the language of the earlier one without a word, so the Spanish list could read the Portuguese 'no' ('in the') as a negative and hide a lost 'not'. The page does not question a choice of Czech or of a language that is not listed, since it cannot recognise them. Nor does it question the choice where a short text only lacks the letters of the language chosen, as a few words of Russian may have no 'ы' and pass for Bulgarian. The checks are unchanged at version 0.2.0.
+
 ### Changed
 
 - The headings of the pages, and the title and heading of the first page, name their subject in plain words, and the picture for shared links is drawn again.
