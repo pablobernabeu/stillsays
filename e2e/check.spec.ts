@@ -246,6 +246,20 @@ test('nothing about the texts is stored', async ({ page }) => {
   });
 });
 
+test('every field for the user’s words asks the browser not to keep them', async ({ page }) => {
+  await compare(page, LETTER);
+  await places(page).getByRole('button', { name: 'Add a note' }).click();
+  await expect(page.getByRole('textbox', { name: /note/i })).toBeFocused();
+  const fields = page.locator('textarea, input:not([type="file"])');
+  // Two texts under each tab, and the note.
+  await expect(fields).toHaveCount(5);
+  const asked = await fields.evaluateAll((all) =>
+    (all as HTMLTextAreaElement[]).map((field) => [field.getAttribute('autocomplete'), field.form?.getAttribute('autocomplete')]),
+  );
+  // In Edge, the value of the field alone is not enough. See `unsaved` in src/app/dom.ts.
+  expect(asked).toEqual(Array(5).fill(['off', 'off']));
+});
+
 test('300 sentences are compared without freezing the page', async ({ page }) => {
   const line = (n: number): Record<'en' | 'es', string> => ({
     en: `Room ${n} opens at 9.30am on ${(n % 28) + 1} May and holds ${n + 40} people with their bags.`,

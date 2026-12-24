@@ -1,7 +1,7 @@
 /** One place to look at: what differs, both passages, a question, and the user's view of it. */
 
 import type { Comparison, LangCode, Segment, Span } from '../engine/types.ts';
-import { el } from './dom.ts';
+import { el, unsaved } from './dom.ts';
 import * as say from './messages.ts';
 import { cellsBefore, languageProps, passage, type Mark, type Passage } from './passage-view.ts';
 import type { Place, Review, Verdict } from './places.ts';
@@ -146,7 +146,7 @@ function noteField(place: Place, number: number, context: CardContext): [button:
     on: { input: () => context.onReview(place.key, { ...context.review(place.key), note: text.value }) },
   });
   text.value = note;
-  const field = el('div', { class: 'note', hidden: note === '' }, el('label', { for: id }, say.noteFor(number)), text);
+  const field = el('div', { class: 'note', hidden: note === '' }, el('label', { for: id }, say.noteFor(number)), unsaved(text));
   const button = el(
     'button',
     {

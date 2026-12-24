@@ -4,7 +4,7 @@ import { guessLanguage } from '../engine/language.ts';
 import type { Evidence, LangCode, Mode } from '../engine/types.ts';
 import { readInBackground, troubleOf } from './background-client.ts';
 import type { FileRead, Source } from './background-protocol.ts';
-import { el } from './dom.ts';
+import { el, unsaved } from './dom.ts';
 import { listedLanguages, OTHER_LANGUAGE, supportFor, supportLevel, type SupportLevel } from './languages.ts';
 import * as say from './messages.ts';
 import { languageProps } from './passage-view.ts';
@@ -48,6 +48,7 @@ export class Pane {
   readonly node: HTMLElement;
   readonly #options: PaneOptions;
   readonly #text: HTMLTextAreaElement;
+  readonly #form: HTMLFormElement;
   readonly #language: HTMLSelectElement | undefined;
   readonly #support: HTMLElement;
   readonly #sheet: HTMLElement;
@@ -69,12 +70,12 @@ export class Pane {
       id: `${id}-text`,
       rows: 9,
       spellcheck: 'false',
-      autocomplete: 'off',
       'aria-label': say.paneText(mode, side),
       'aria-describedby': `${id}-error`,
       placeholder: say.panePlaceholder(mode, side),
       on: { input: () => this.#textChanged() },
     });
+    this.#form = unsaved(this.#text);
     this.#picker = el('input', {
       type: 'file',
       accept: ACCEPTED_FILES,
@@ -85,7 +86,7 @@ export class Pane {
     });
     this.#support = el('p', { class: 'pane-support', id: `${id}-support` });
     this.#error = el('p', { class: 'pane-error', id: `${id}-error`, role: 'alert' });
-    this.#sheet = el('div', { class: 'pane-sheet' }, this.#text);
+    this.#sheet = el('div', { class: 'pane-sheet' }, this.#form);
     this.#language =
       mode === 'translation'
         ? el('select', {
@@ -312,7 +313,7 @@ export class Pane {
   #showSheet(): void {
     const file = this.#file;
     if (!file) {
-      this.#sheet.replaceChildren(this.#text);
+      this.#sheet.replaceChildren(this.#form);
       return;
     }
     const { name, input } = file;
