@@ -3,7 +3,7 @@
 import type { CheckRun, EvidenceRow, LangCode, Mode } from '../engine/types.ts';
 import { el } from './dom.ts';
 import { displayOf, intactFor, judgedMain, rowsFor, tally, type TestResults, type TestRow } from './evidence-data.ts';
-import { hasModel, isTested, readsLimits } from './languages.ts';
+import { hasModel, isTested, readsLimits, readsMultipliers } from './languages.ts';
 import * as say from './messages.ts';
 
 interface LimitsInput {
@@ -83,7 +83,7 @@ function unchecked({ mode, lang, checks, evidence }: LimitsInput): string[] {
     ...checks.filter(({ ran }) => !ran).map((run) => say.notRun(run, lang, hasModel(lang))),
     ...off,
     ...(byLayout ? [say.onlyWholeParagraphs()] : []),
-    ...say.neverChecked(mode, lang, readsLimits(lang)),
+    ...say.neverChecked(mode, lang, { limits: readsLimits(lang), multipliers: readsMultipliers(lang) }),
   ];
 }
 

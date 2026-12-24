@@ -9,6 +9,7 @@ StillSays carries two version numbers. The version of the site, used in the head
 ### Changed
 
 - StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), where it needed 22.18. Node 22.13.0 to 22.22.0, 24.0.0 to 24.13.0 and Node 25 before 25.4.0 decode text in the Windows-1252 code page as Latin-1 (https://github.com/nodejs/node/issues/60888). When the unit tests or the scripts of the tests on real translations run in those releases, the readers turn a curly apostrophe or a euro sign in a plain-text file into a control character. Browsers decode such text correctly, so the site was never affected. The job of the workflow on the oldest Node uses 22.22.1.
+- 'Not checked here', `docs/EVIDENCE.md` and the faults for the next version in `docs/DESIGN.md` name changes that pass without a finding: a figure of a sentence repeated in place of another that stands there twice; an amount 100, 1,000 or a million times too small in the 17 languages without a list of multipliers; a telephone or reference number with its groups of digits in another order; how often something happens or is paid; the signs < and >; and 'half' beside 'one'. They also name times with raised minutes, as in '14³⁰', of which only the hour is read. `test/engine/next-version.test.ts` pins each of them down. The checks are unchanged at version 0.2.0.
 
 ### Fixed
 
@@ -79,7 +80,7 @@ The first public release of the site. It carries version 0.2.0 of the checks.
 
 These are the changes in the checks since their version 0.1.0, which was tested on 16 December 2026 and not released. Its figures are kept in `public/evidence.json` as the first use of the texts it read, and `docs/EVIDENCE.md` describes each change.
 
-- Fractions are read correctly, units, currencies, percentages and signs are compared with their numbers, and a likely conversion between units is a hint. Telephone numbers are compared digit by digit, values exchanged between neighbouring sentences are reported, and a number that labels a clause or a list item is not compared.
+- Fractions are read correctly, units, currencies, percentages and minus signs are compared with their numbers, and a likely conversion between units is a hint. Telephone numbers are compared digit by digit, though their groups of digits may stand in any order, values exchanged between neighbouring sentences are reported, and a number that labels a clause or a list item is not compared.
 - More ways of writing a time are read. A day and a month that changed places are reported, two different weekdays give a main finding, and limits such as 'at least' and 'at most', or 'before' and 'after', are compared.
 - A lost 'not' is excused by the next sentence only when that sentence has an unexplained negative of its own. Polite phrases and the word 'free' raise no main finding.
 - In rewrites, 'must' turned into 'should' or 'may', and 'will' turned into 'may', stay main findings.

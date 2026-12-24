@@ -155,8 +155,24 @@ describe('a finding in words', () => {
   });
 
   test('says what is never checked, and more where the word lists are short', () => {
-    assert.ok(!say.neverChecked('translation', 'es', true).some((text) => text.includes('Days of the week')));
-    assert.ok(say.neverChecked('translation', 'so', false).some((text) => /^Days of the week.* in Somali\.$/.test(text)));
+    const [all, some, none] = [{ limits: true, multipliers: true }, { limits: false, multipliers: true }, { limits: false, multipliers: false }];
+    assert.doesNotMatch(say.neverChecked('translation', 'es', all).join('\n'), /Days of the week|times too small/);
+    const somali = say.neverChecked('translation', 'so', some).join('\n');
+    assert.match(somali, /^Days of the week.* in Somali\.$/m);
+    assert.doesNotMatch(somali, /times too small/);
+    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Amounts 100, 1,000 or a million times too small in Russian, where the page cannot read words such as ‘thousand’\.$/m);
+    assert.match(say.neverChecked('translation', 'und', none).join('\n'), /too small in this language, /);
+  });
+
+  test('says under both tabs which changes to figures pass', () => {
+    for (const mode of ['translation', 'rewrite'] as const) {
+      const lines = say.neverChecked(mode, mode === 'rewrite' ? 'en' : 'es', { limits: true, multipliers: true });
+      for (const part of ['‘once a week’', 'stands twice in the sentence', 'telephone number or a reference number', '< and >', '‘half’', '‘14³⁰’']) {
+        assert.equal(lines.filter((line) => line.includes(part)).length, 1, `${mode}: ${part}`);
+      }
+      assert.equal(lines.some((line) => line.includes('changed places')), mode === 'translation');
+      for (const line of lines) assert.match(line, /^[A-Z].*\.$/);
+    }
   });
 
   test('every kind of finding gives a sentence and a question without gaps', () => {

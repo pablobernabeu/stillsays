@@ -698,17 +698,23 @@ export function hintsSwitchedOff(check: CheckId, lang: LangCode, mode: Mode): st
 export const onlyWholeParagraphs = (): string =>
   'Sentences that were left out or added. Without the translation into English, only a missing paragraph can be noticed.';
 
-/** `readsLimits` says whether the checks know such words in this language. */
-export const neverChecked = (mode: Mode, lang: LangCode, readsLimits: boolean): string[] => [
-  'Names, tone, fluency, wrong words, and who is to do what.',
-  'Conditions such as ‘only if’ and ‘provided that’.',
-  ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
-  ...(readsLimits
-    ? []
-    : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${lang === OTHER_LANGUAGE ? 'this language' : languageName(lang)}.`]),
-  'Headers and footers of Word files, pictures and scans.',
-  'Decimals written with a raised dot, as in ‘13·4’. They are read as two figures, so a finding about them may be false.',
-];
+/** `reads` says whether the checks know limits such as 'at least', and words such as 'thousand', in this language. */
+export function neverChecked(mode: Mode, lang: LangCode, reads: { limits: boolean; multipliers: boolean }): string[] {
+  const name = lang === OTHER_LANGUAGE ? 'this language' : languageName(lang);
+  return [
+    'Names, tone, fluency, wrong words, and who is to do what.',
+    'Conditions such as ‘only if’ and ‘provided that’, and how often something happens or is paid, as in ‘once a week’ and ‘per month’.',
+    ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
+    'A figure repeated in place of another that stands twice in the sentence, as in ‘4 tablets 4 times a day for 2 weeks’ for ‘2 tablets 4 times a day for 2 weeks’.',
+    'The order of the groups of digits in a telephone number or a reference number, the signs < and >, and ‘half’ in place of ‘one’ or the reverse.',
+    ...(reads.multipliers ? [] : [`Amounts 100, 1,000 or a million times too small in ${name}, where the page cannot read words such as ‘thousand’.`]),
+    ...(reads.limits
+      ? []
+      : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${name}.`]),
+    'Headers and footers of Word files, pictures and scans.',
+    'Decimals written with a raised dot, as in ‘13·4’, and times with raised minutes, as in ‘14³⁰’. They are misread, so a finding about them may be false or missing.',
+  ];
+}
 
 const mayHarm = 'Where a mistake could harm somebody, as in health information for patients, consent forms, medicines, legal notices, safety instructions and emergencies';
 export const translatorNeeded = (): string =>

@@ -35,6 +35,9 @@ const MONTHS_ONLY: readonly LangCode[] = ['pa', 'so'];
 /** Whether the checks know the days of the week and the words that make a figure a limit. */
 export const readsLimits = (lang: LangCode): boolean => lang === 'en' || (WORD_LISTS[lang] !== undefined && !MONTHS_ONLY.includes(lang));
 
+/** Whether the checks know words such as 'thousand', which make a figure larger. */
+export const readsMultipliers = (lang: LangCode): boolean => lang === 'en' || WORD_LISTS[lang] !== undefined;
+
 /** Languages with a model into English, in step with `models.lock.json` in the same way. */
 export const WITH_MODEL: readonly LangCode[] = [
   'ar', 'bg', 'bn', 'cs', 'de', 'el', 'es', 'fa', 'fr', 'gu', 'hi', 'hu', 'it',

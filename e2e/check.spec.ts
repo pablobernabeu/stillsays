@@ -45,6 +45,7 @@ test('a pair without findings gets the agreed sentence and still the limits', as
   await expect(results(page)).toContainText('something left out, the checks pointed to only about 1 in 4.');
   await expect(page.getByRole('heading', { name: 'What these checks miss' })).toBeVisible();
   await expect(results(page)).toContainText('checked by a qualified translator who did not make it');
+  await expect(results(page)).not.toContainText('times too small');
   await expect(results(page)).toContainText('Headers and footers of Word files');
   await expect(results(page)).toContainText('Decimals written with a raised dot');
 });
@@ -114,6 +115,7 @@ test('a language without tests says so, and gives hints only', async ({ page }) 
   await expect(hints(page).locator('.place')).not.toHaveCount(0);
   await expect(places(page).filter({ hasText: '01632 960 174' }).first()).toBeVisible();
   await expect(results(page).getByRole('link', { name: /test figures/ })).toHaveCount(0);
+  await expect(results(page)).toContainText('Amounts 100, 1,000 or a million times too small in German');
 });
 
 test('the examples list planted errors and say what the checks never find', async ({ page }) => {
