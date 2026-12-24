@@ -246,7 +246,7 @@ export const emptyPane = (mode: Mode, side: Side): string => `Add ${role(mode, s
 
 export function languageProblem(problem: LanguageProblem, mode: Mode): string {
   if (problem.kind === 'unknown') {
-    return `Choose the language of ${role(mode, problem.side)}. There is too little text to guess it.`;
+    return `Choose the language of ${role(mode, problem.side)}. The page cannot tell it from this text.`;
   }
   if (problem.kind === 'both-english') return 'Both versions are in English, so they belong under Rewrite.';
   return `${capital(role(mode, problem.side))} looks like ${languageName(problem.lang)}. The checks for rewrites read English only.`;

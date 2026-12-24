@@ -23,6 +23,12 @@ describe('reading a file', () => {
     assert.deepEqual([guess, input.lang, input.blocks.length], ['pl', 'pl', 1]);
   });
 
+  test('takes a short letter in Spanish for Spanish', async () => {
+    const letter = 'La reunión de padres de la clase de tercero es el jueves 4 de marzo a las 17:00 en la sala de música de la escuela.';
+    const { input, guess } = await read({ file: textFile(letter) });
+    assert.deepEqual([guess, input.lang], ['es', 'es']);
+  });
+
   test('reads an old text file again once its letters show the language', async () => {
     // 'ę', 'ś', 'ć' and others in Windows-1250, which another table would turn into other letters.
     const codes: Record<string, number> = { ę: 0xea, ó: 0xf3, ś: 0x9c, ć: 0xe6, ł: 0xb3, ż: 0xbf };

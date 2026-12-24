@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
-import { compare, guessLanguage } from '../../src/engine/index.ts';
+import { compare } from '../../src/engine/index.ts';
 import { EXAMPLES } from '../../src/app/examples.ts';
+import { likelyLanguage } from '../../src/app/guess.ts';
 import { readText } from '../../src/readers/index.ts';
 
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
@@ -27,8 +28,8 @@ describe('the examples', () => {
     });
 
     test(`${id}: the language is guessed`, () => {
-      assert.equal(guessLanguage(original.text), original.lang);
-      assert.equal(guessLanguage(other.text), other.lang);
+      assert.equal(likelyLanguage(original.text), original.lang);
+      assert.equal(likelyLanguage(other.text), other.lang);
     });
 
     test(`${id}: days of the week fit their dates`, () => {
