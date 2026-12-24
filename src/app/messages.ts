@@ -407,8 +407,10 @@ function aboutBoth(finding: Finding): string {
   }
 }
 
-const haveSameDigits = ({ originalValue = '', otherValue = '' }: Finding): boolean =>
-  originalValue.replace(/\D/g, '') === otherValue.replace(/\D/g, '');
+/** The digits of '10:45' and of '10⁴⁵'. */
+const digitsOf = (value = ''): string => value.normalize('NFKC').replace(/\D/g, '');
+
+const haveSameDigits = ({ originalValue, otherValue }: Finding): boolean => digitsOf(originalValue) === digitsOf(otherValue);
 
 /** '1,125 mg' on both sides, which is a thousand in English and little more than one in Spanish. */
 const mayBeThousands = (finding: Finding): boolean =>

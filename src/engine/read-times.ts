@@ -17,6 +17,18 @@ const FULL_STOP = /(?<=(?<!\p{L})(?:godz\.?|godzin\p{L}*|saat|ore|ora|orele|alle
  */
 const FOUR_FIGURES = /(?<![\p{L}\d.,:/£$€-])([01]\d|2[0-4])([0-5]\d)(?=\s?(?:hours|hrs|h|GMT|UTC|BST|CET)(?![\p{L}\d])|(?<=0\d{3})\s?(?:[-–—]|to|until|and)\s?(?:[01]\d|2[0-4])[0-5]\d(?![\p{L}\d]|[.,:/]\d)|\s?(?:[-–—]|to|until|and)\s?(?:0\d[0-5]\d(?![\p{L}\d]|[.,:/]\d)|(?:[01]\d|2[0-4])[0-5]\d\s?(?:hours|hrs)\b))/giu;
 const FOUR_FIGURES_END = /(?<=(?<!\d)0\d[0-5]\d\s?(?:[-–—]|to|until|and)\s?)([01]\d|2[0-4])([0-5]\d)(?![\p{L}\d]|[.,:/]\d)/giu;
+/**
+ * '14³⁰', as some printed notices write 14:30, in Polish for instance. The
+ * same form can be a power, a price or a figure with the number of a note.
+ */
+const RAISED = /(?<![\p{L}\p{N}.,:/])([01]?\d|2[0-4])([⁰¹²³⁴⁵][⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\p{N})/gu;
+const RAISED_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const HOUR_BEFORE = /(?<!\p{L})(?:godz\.?|godzin\p{L}*|годин\p{L}*|saat|ore|ora|orele|alle|dalle|kl\.?)\s$/iu;
+const HOUR_AFTER = /^\s?(?:uhr|hod|val|год)(?!\p{L})/iu;
+const HOURS_JOINED = /^\s?(?:[-–—]|\p{L}{1,4}|până la)\s?$/u;
+const PRICE_BEFORE = /\p{Sc}\s?$/u;
+const PRICE_AFTER =
+  /^\s?(?:\p{Sc}|(?:zł|złot\p{L}*|funt\p{L}*|lei|lir\p{L}*|Kč|korun\p{L}*|Ft|forint\p{L}*|euro|pfund|лв|лев\p{L}*|грн|грив\p{L}*|руб\p{L}*|фунт\p{L}*|EUR|PLN|RON|CZK|HUF)(?!\p{L}))/iu;
 /** Words after which '17h' is a time of day and not a length of time. */
 const H_LEAD = /(?:^|\s)(?:à|às|vers|dès|as|las|les|alle|pelas)\s+$/iu;
 
@@ -63,12 +75,39 @@ export function readTimes(x: Extractor): void {
     twoParts(FOUR_FIGURES, true);
     twoParts(FOUR_FIGURES_END, true);
   }
+  readRaised(x, add);
   for (const match of x.text.matchAll(LETTER_H)) {
     const end = match.index + match[0].length;
     if (!x.free(match.index, end)) continue;
     const spoken = match[2] !== undefined || H_LEAD.test(x.before(match.index));
     if (spoken) add(match.index, end, Number(match[1]), Number(match[2] ?? 0), Number(match[1]) > 12);
   }
+}
+
+/**
+ * Reads '14³⁰' beside a word for the hour, or in a range such as '8³⁰–16³⁰'.
+ * Without the word, a range needs two different hours, since '10¹⁰–10¹⁵' are
+ * powers of ten.
+ */
+function readRaised(x: Extractor, add: (start: number, end: number, hour: number, minute: number, exact: boolean) => void): void {
+  const times = Array.from(x.text.matchAll(RAISED), (match) => {
+    const [start, end] = [match.index, match.index + match[0].length];
+    return {
+      start, end, hour: Number(match[1]), minute: Number(Array.from(match[2]!, (digit) => RAISED_DIGITS.indexOf(digit)).join('')),
+      worded: HOUR_BEFORE.test(x.before(start)) || HOUR_AFTER.test(x.after(end)),
+      priced: PRICE_BEFORE.test(x.before(start)) || PRICE_AFTER.test(x.after(end)),
+    };
+  });
+  times.forEach((time, index) => {
+    const inRange = [times[index - 1], times[index + 1]].some((other) => {
+      if (!other || other.priced) return false;
+      const [first, last] = other.start < time.start ? [other, time] : [time, other];
+      const twoHours = first.hour !== last.hour && first.minute % 5 === 0 && last.minute % 5 === 0;
+      return (other.worded || twoHours) && HOURS_JOINED.test(x.text.slice(first.end, last.start));
+    });
+    const { start, end, hour, minute, worded, priced } = time;
+    if (!priced && (worded || inRange) && x.free(start, end)) add(start, end, hour, minute, hour > 12 || hour === 0);
+  });
 }
 
 // Spoken times -----------------------------------------------------------------

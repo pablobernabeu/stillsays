@@ -59,6 +59,14 @@ describe('dates and times', () => {
     ['bn', 'সাক্ষাৎ ৬ এপ্রিল ২০২৬।', ['date 2026-04-06']],
   ]);
 
+  it('reads raised minutes as a time only where the words beside them show one', () => {
+    assert.deepEqual(values('Wizyta o godz. 10¹⁵.', 'pl'), ['time 10:15']);
+    assert.deepEqual(values('Czynne 8³⁰–16⁰⁰.', 'pl'), ['time 08:30', 'time 16:00']);
+    assert.deepEqual(values('Próbka zawiera 10¹⁵ cząstek.', 'pl'), ['number 10']);
+    assert.deepEqual(values('Od 10¹⁰ do 10¹⁵ cząstek.', 'pl'), ['number 10', 'number 10']);
+    assert.deepEqual(values('Bilety: 4⁵⁰–6⁵⁰ zł.', 'pl'), ['number 4', 'number 6']);
+  });
+
   it('takes two hours and two hours o\'clock apart in French', () => {
     assert.deepEqual(values('Attendez 2 h.', 'fr', [...FIGURES]), ['number 2']);
   });

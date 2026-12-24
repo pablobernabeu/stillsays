@@ -44,6 +44,23 @@ findsIn('times of four figures', [
   ['none', 'The 2019-2020 season', 'es', 'La temporada 2019-2020'],
 ]);
 
+findsIn('times with raised minutes', [
+  ['none', 'Come at 2.30pm.', 'pl', 'Proszę przyjść o godz. 14³⁰.'],
+  ['none', 'Come at 10.15am.', 'pl', 'Proszę przyjść o godzinie 10¹⁵.'],
+  ['none', 'Come at 2.30pm.', 'de', 'Kommen Sie um 14³⁰ Uhr.'],
+  ['none', 'Open from 8.30am to 4.30pm.', 'ro', 'Deschis: 8³⁰–16³⁰.'],
+  ['none', 'Open from 8am to 4.30pm.', 'pl', 'Czynne od 8⁰⁰ do 16³⁰.'],
+  ['none', 'Come between 10.15am and 10.45am.', 'pl', 'Proszę przyjść między godz. 10¹⁵ a 10⁴⁵.'],
+  ['main', 'Come at 2pm.', 'pl', 'Proszę przyjść o godz. 14³⁰.'],
+  ['main', 'Open from 8am to 4pm.', 'ro', 'Deschis între orele 8⁰⁰ și 16³⁰.'],
+  ['none', 'It holds 10¹⁵ particles.', 'pl', 'Zawiera 10¹⁵ cząstek.'],
+  ['none', 'It holds 10¹⁰ to 10¹⁵ particles.', 'pl', 'Zawiera od 10¹⁰ do 10¹⁵ cząstek.'],
+  ['none', 'Tickets cost £4 to £6.', 'pl', 'Bilety kosztują od 4⁰⁰ do 6⁰⁰ £.'],
+  ['none', 'Tickets cost £4 to £6.', 'pl', 'Bilety kosztują od 4⁰⁰ do 6⁰⁰ funtów.'],
+  ['none', 'Tickets cost £15 to £20.', 'ru', 'Билеты стоят от 15⁰⁰ до 20⁰⁰ фунтов.'],
+  ['none', 'Reply within 14 days.', 'es', 'Responda en 14¹² días.'],
+]);
+
 findsIn('day and month', [
   ['main', "It was their first win since August's triumph, and they are eight points behind.", 'es', 'Fue su primera victoria desde el triunfo de febrero, y están a ocho puntos.'],
   ['hint', 'In October, the group began a trial in 10 countries.', 'hi', 'मार्च में, समूह ने 10 देशों में ट्रायल शुरू किया।'],

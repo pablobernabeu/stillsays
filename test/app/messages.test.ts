@@ -125,6 +125,8 @@ describe('a finding in words', () => {
     assert.equal(say.findingQuestion(freezer, names), 'Are both below zero, or both above it?');
     const evening = finding({ check: 'time', originalValue: '9am', otherValue: '9' });
     assert.match(say.findingSentence(evening, names), /one may mean the morning and the other the evening\.$/);
+    const raised = finding({ check: 'time', originalValue: '10am', otherValue: '10⁴⁵' });
+    assert.doesNotMatch(say.findingSentence(raised, names), /figures are the same/);
     const phone = finding({ originalValue: '01632 960 147', otherValue: '01632 960 174' });
     assert.doesNotMatch(say.findingSentence(phone, names), /thousands/);
   });
