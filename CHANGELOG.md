@@ -6,6 +6,10 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ## [Unreleased]
 
+### Added
+
+- When a language was chosen by hand and the text or file is clearly in another one, the page says so beside the list of languages, as in 'The translation looks like Portuguese, but Spanish is chosen.', and offers a button to change it. A choice made by hand still stays until the user changes it. Before, a text pasted over an earlier one was compared in the language of the earlier one without a word, so the Spanish list could read the Portuguese 'no' ('in the') as a negative and hide a lost 'not'. The page does not question a choice of Czech or of a language that is not listed, since it cannot recognise them. Nor does it question the choice where a short text only lacks the letters of the language chosen, as a few words of Russian may have no 'ы' and pass for Bulgarian. The checks are unchanged at version 0.2.0.
+
 ### Changed
 
 - StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), where it needed 22.18. Node 22.13.0 to 22.22.0, 24.0.0 to 24.13.0 and Node 25 before 25.4.0 decode text in the Windows-1252 code page as Latin-1 (https://github.com/nodejs/node/issues/60888). When the unit tests or the scripts of the tests on real translations run in those releases, the readers turn a curly apostrophe or a euro sign in a plain-text file into a control character. Browsers decode such text correctly, so the site was never affected. The job of the workflow on the oldest Node uses 22.22.1.

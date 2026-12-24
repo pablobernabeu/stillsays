@@ -177,6 +177,10 @@ export const paneText = (mode: Mode, side: Side): string => `Text of ${role(mode
 export const panePlaceholder = (mode: Mode, side: Side): string =>
   `Paste ${role(mode, side)} here, or drop a Word or text file.`;
 export const paneLanguage = (mode: Mode, side: Side): string => `Language of ${role(mode, side)}`;
+export const otherLanguage = (side: Side, guess: LangCode, chosen: LangCode): string =>
+  `${capital(role('translation', side))} looks like ${languageName(guess)}, but ${languageName(chosen)} is chosen.`;
+export const changeLanguage = (lang: LangCode): string =>
+  lang === OTHER_LANGUAGE ? `Choose ‘${languageName(lang)}’` : `Change to ${languageName(lang)}`;
 export const chooseFile = (): string => 'Choose a file';
 export const chooseFileFor = (mode: Mode, side: Side): string => `Choose a file for ${role(mode, side)}`;
 export const dropHere = (): string => 'Drop the file here';

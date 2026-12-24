@@ -224,6 +224,68 @@ test('a language that the user chose is not undone by a guess', async ({ page })
   await expect(language).toHaveValue('pt');
 });
 
+test.describe('a text in another language than the one chosen by hand', () => {
+  const original = 'You do not have to pay on the day. The school will send a letter to your family before the trip.';
+  // The Portuguese has lost the 'not', and its 'no' ('on the') would count as a negative in Spanish.
+  const other = 'Tem de pagar no próprio dia. A escola vai enviar uma carta para a sua família antes da visita.';
+  const message = 'The translation looks like Portuguese, but Spanish is chosen.';
+
+  test('is pointed out, and the choice stays until the button is pressed', async ({ page }) => {
+    const language = page.getByLabel('Language of the translation');
+    const mismatch = page.getByRole('alert').filter({ hasText: 'looks like' });
+    await fill(page, LETTER);
+    await language.selectOption('es');
+    await pane(page, 'translation').fill(other);
+    await expect(mismatch).toContainText(message);
+    await expect(language).toHaveValue('es');
+
+    // It is not read out again while the text is corrected.
+    const line = await page.getByText(message).elementHandle();
+    await pane(page, 'translation').press('End');
+    await pane(page, 'translation').pressSequentially(' Obrigado.');
+    await page.waitForTimeout(400);
+    expect(await line!.evaluate((node) => node.isConnected)).toBe(true);
+
+    await pane(page, 'original').fill(original);
+    await language.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Change to Portuguese' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(language).toBeFocused();
+    await expect(language).toHaveValue('pt');
+    await expect(mismatch).toHaveCount(0);
+    await page.getByRole('button', { name: COMPARE }).click();
+    await expect(places(page).first()).toContainText('The English says ‘not’, and the checks found no negative word in the Portuguese.');
+  });
+
+  test('is pointed out in a file as well', async ({ page }) => {
+    await page.getByLabel('Language of the translation').selectOption('es');
+    await page.locator('#translation-other-file').setInputFiles({ name: 'carta.txt', mimeType: 'text/plain', buffer: Buffer.from(other) });
+    await expect(page.getByText(message)).toBeVisible();
+    await page.getByRole('button', { name: 'Change to Portuguese' }).click();
+    await expect(page.getByLabel('Language of the translation')).toHaveValue('pt');
+    await expect(page.getByText(message)).toHaveCount(0);
+  });
+
+  test('is left alone where the page cannot know the language', async ({ page }) => {
+    // Short Czech sentences that share their frequent words with Polish.
+    await pane(page, 'translation').fill('Nejezte 6 hodin před vyšetřením. Vodu můžete pít do 7:30. Od ledna do března je oddělení otevřené i o víkendu.');
+    const language = page.getByLabel('Language of the translation');
+    await expect(language).toHaveValue('pl');
+    for (const chosen of ['cs', 'und']) {
+      await language.selectOption(chosen);
+      await page.waitForTimeout(400);
+      await expect(page.getByText('looks like')).toHaveCount(0);
+    }
+    // A few words of Russian without the letters that Bulgarian does not have.
+    await pane(page, 'translation').fill('Оплатите счет до 5 мая.');
+    await language.selectOption('ru');
+    await page.waitForTimeout(400);
+    await expect(page.getByText('looks like')).toHaveCount(0);
+  });
+});
+
 test('replaced texts can be brought back', async ({ page }) => {
   await fill(page, LETTER);
   await page.getByRole('button', { name: /Appointment letter/ }).click();

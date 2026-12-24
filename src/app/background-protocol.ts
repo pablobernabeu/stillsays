@@ -17,7 +17,7 @@ export interface CompareTask {
 export interface ReadTask {
   type: 'read';
   file: File;
-  /** The language that the user chose. Without one it is guessed. */
+  /** The language that the user chose. Without one the file is read in the language that is guessed. */
   lang?: LangCode | undefined;
 }
 

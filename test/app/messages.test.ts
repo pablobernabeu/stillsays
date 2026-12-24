@@ -206,6 +206,13 @@ describe('languages', () => {
     assert.equal(say.languageOption('und'), 'Another language');
   });
 
+  test('that differ from the choice are named, with a way to change it', () => {
+    assert.equal(say.otherLanguage('other', 'pt', 'es'), 'The translation looks like Portuguese, but Spanish is chosen.');
+    assert.equal(say.otherLanguage('original', 'cy', 'pl'), 'The original looks like Welsh, but Polish is chosen.');
+    assert.equal(say.changeLanguage('pt'), 'Change to Portuguese');
+    assert.equal(say.changeLanguage('und'), 'Choose ‘Another language’');
+  });
+
   test('that are not in the list are called by their role', () => {
     const unknown = say.sideNames('translation', { original: 'en', other: 'und' });
     assert.deepEqual(unknown.the, { original: 'the original', other: 'the translation' });

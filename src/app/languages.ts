@@ -48,6 +48,30 @@ export const WITH_MODEL: readonly LangCode[] = [
 const FIGURES_ONLY: readonly LangCode[] = ['ckb', 'ps', 'ti'];
 
 /**
+ * Choices for which the engine has no guess. It can take a text in Czech for
+ * Polish, or one in a language that is not listed for a neighbour of it, so
+ * the page does not question these choices.
+ */
+const NEVER_GUESSED: readonly LangCode[] = ['cs', OTHER_LANGUAGE];
+
+/**
+ * Guesses that the engine makes for want of letters, with the languages whose
+ * letters were missing. It takes Cyrillic without the 'ы' of Russian or the
+ * 'і' of Ukrainian for Bulgarian, but a short text in Russian or Ukrainian
+ * may have neither.
+ */
+const FOR_WANT_OF_LETTERS: Readonly<Record<LangCode, readonly LangCode[]>> = {
+  bg: ['ru', 'uk'],
+  ar: ['fa', 'ur', 'ps', 'ckb'],
+  fa: ['ur', 'ps', 'ckb'],
+  am: ['ti'],
+};
+
+/** Whether a guess is firm enough to question the language that the user chose. */
+export const mayQuestion = (chosen: LangCode, guess: LangCode, isShort: boolean): boolean =>
+  guess !== chosen && !NEVER_GUESSED.includes(chosen) && !(isShort && FOR_WANT_OF_LETTERS[guess]?.includes(chosen));
+
+/**
  * The models in this build, set by scripts/build.ts. A page that offered a
  * model that its site does not have would send people to try again for ever.
  */

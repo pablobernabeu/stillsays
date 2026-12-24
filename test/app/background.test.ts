@@ -38,9 +38,9 @@ describe('reading a file', () => {
     assert.equal(input.blocks[0]?.text, POLISH);
   });
 
-  test('does not guess where the user chose', async () => {
+  test('keeps to the language that the user chose, and still says what the text looks like', async () => {
     const { input, guess } = await read({ file: textFile(POLISH), lang: 'uk' });
-    assert.deepEqual([guess, input.lang], [undefined, 'uk']);
+    assert.deepEqual([guess, input.lang], ['pl', 'uk']);
   });
 
   test('refuses a small file that holds far too much text', async () => {

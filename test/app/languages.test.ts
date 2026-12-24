@@ -4,7 +4,7 @@ import { describe, test } from 'node:test';
 import { lexiconFor, lexiconLanguages } from '../../src/engine/lexicon/index.ts';
 import { guessLanguage, textDirection } from '../../src/engine/index.ts';
 import type { Evidence, LanguageStatus } from '../../src/engine/types.ts';
-import { languageProblem, listedLanguages, readsLimits, readsMultipliers, supportFor, supportLevel, WITH_MODEL, WORD_LISTS } from '../../src/app/languages.ts';
+import { languageProblem, listedLanguages, mayQuestion, readsLimits, readsMultipliers, supportFor, supportLevel, WITH_MODEL, WORD_LISTS } from '../../src/app/languages.ts';
 import { languageName } from '../../src/app/messages.ts';
 import { modelLanguages } from '../../src/translate/models.ts';
 import { fixtureEvidence } from './help.ts';
@@ -87,6 +87,29 @@ describe('one code for each language', () => {
     assert.equal(guessLanguage('ئەمە نامەیەکە بۆ ئێوە لەگەڵ هەموو زانیارییەکان. تکایە پەیوەندیمان پێوە بکەن ئەگەر پرسیارتان هەیە.'), 'ckb');
     assert.ok(published.languages.some(({ lang }) => lang === 'ckb'));
     assert.equal(textDirection('ckb'), 'rtl');
+  });
+});
+
+describe('a language chosen by hand', () => {
+  test('is questioned where the text looks like another one', () => {
+    for (const [chosen, guess] of [['es', 'pt'], ['uk', 'ru'], ['ar', 'fa'], ['bg', 'uk']] as const) assert.equal(mayQuestion(chosen, guess, true), true, chosen);
+    assert.equal(mayQuestion('pl', 'pl', false), false);
+    for (const chosen of ['cs', 'und']) assert.equal(mayQuestion(chosen, 'pl', false), false, chosen);
+  });
+
+  test('is not questioned by a short text that only lacks the letters of that language', () => {
+    for (const [chosen, text] of [
+      ['ru', 'Оплатите счет до 5 мая.'],
+      ['uk', 'Оплатити до 5 травня.'],
+      ['ps', 'د ماشومانو کتابتون بند دی.'],
+      ['ckb', 'نووسینگە دووشەممە داخراوە.'],
+      ['ti', 'ናብ ሓኪም ደውሉ።'],
+    ] as const) {
+      const guess = guessLanguage(text)!;
+      assert.notEqual(guess, chosen);
+      assert.equal(mayQuestion(chosen, guess, true), false, chosen);
+      assert.equal(mayQuestion(chosen, guess, false), true, chosen);
+    }
   });
 });
 
