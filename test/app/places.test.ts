@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import type { Finding } from '../../src/engine/types.ts';
-import { confirm, inOrder, placesOf, tallyOf, toAsk, type Place, type Review } from '../../src/app/places.ts';
+import { confirm, inOrder, leavesOut, placesOf, tallyOf, toAsk, type Place, type Review } from '../../src/app/places.ts';
 import { comparison, finding, place } from './help.ts';
 
 describe('which findings are main ones', () => {
@@ -22,6 +22,14 @@ describe('which findings are main ones', () => {
 
   test('a check that is switched off gives none', () => {
     assert.equal(placesOf(comparison([strong]), new Map(), () => 'off').length, 0);
+  });
+
+  test('what the release rule keeps out is noticed, and nothing else is', () => {
+    const hintsOff = ({ strength }: Finding) => (strength === 'weak' ? 'off' : 'main');
+    assert.equal(placesOf(comparison([weak, strong]), new Map(), hintsOff).length, 1);
+    assert.equal(leavesOut(comparison([weak, strong]), hintsOff), true);
+    assert.equal(leavesOut(comparison([strong]), hintsOff), false);
+    for (const shown of ['main', 'hint', 'untested', 'unknown'] as const) assert.equal(leavesOut(comparison([weak, strong]), () => shown), false, shown);
   });
 
   test('a check keeps its place when the test results could not be loaded', () => {
@@ -88,6 +96,6 @@ describe('what goes to the translator', () => {
 
   test('hints about a lost negative are counted apart', () => {
     const negative: Place = place({ check: 'negation' }, 'hint');
-    assert.deepEqual(tallyOf([a, b, c, negative]), { main: 2, hints: 2, negatives: 1 });
+    assert.deepEqual(tallyOf([a, b, c, negative], false), { main: 2, hints: 2, negatives: 1, leftOut: false });
   });
 });

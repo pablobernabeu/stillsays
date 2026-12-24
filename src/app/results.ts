@@ -16,6 +16,8 @@ import { tabs, type Tabs } from './tabs.ts';
 export interface Session {
   context: CardContext;
   places: Place[];
+  /** Whether the release rule kept a finding out of these places. */
+  leftOut: boolean;
   reviews: Map<string, Review>;
   /** Notes whose passage is gone, and the number of bare marks that went with theirs. */
   loose: Kept[];
@@ -174,14 +176,14 @@ export class Results {
 
   #render(session: Session): void {
     this.#session = session;
-    const { context, places, foreign } = session;
+    const { context, places, leftOut, foreign } = session;
     const { names, comparison } = context;
-    const counts = tallyOf(places);
+    const counts = tallyOf(places, leftOut);
     const { mode } = names;
     const instead = comparison.warnings.map(say.warningHeading).find((text) => text !== undefined);
     this.#heading.textContent = instead ?? say.summary(counts, mode);
     this.#heading.classList.toggle('is-sentence', instead !== undefined || places.length === 0);
-    this.#detail.textContent = instead === undefined ? say.summaryDetail(counts, mode) : '';
+    this.#detail.textContent = instead === undefined ? say.summaryDetail(counts, mode) : leftOut ? say.leftOutHere(mode) : '';
     this.#warnings.replaceChildren(...comparison.warnings.map((warning) => el('p', {}, warningSentence(warning, context))));
     const note = exampleText(session);
     this.#example.textContent = note ?? '';

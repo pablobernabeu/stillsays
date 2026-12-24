@@ -11,7 +11,7 @@ import { keep, settle, type Kept } from './marks.ts';
 import * as say from './messages.ts';
 import { Pane, type PaneContent } from './pane.ts';
 import type { CardContext } from './place-card.ts';
-import { confirm, isMarked, placesOf, tallyOf, type Review, type Shown } from './places.ts';
+import { confirm, isMarked, leavesOut, placesOf, tallyOf, type Review, type Shown } from './places.ts';
 import { questionsSheet } from './questions.ts';
 import { Results, type Session } from './results.ts';
 import { TranslationPanel } from './translation-panel.ts';
@@ -292,7 +292,7 @@ export class Tool {
       this.#settle(session);
       this.#offerTranslation(inputs, session, english !== undefined);
       const heading = this.#results.show(session);
-      announce(say.resultsReady(tallyOf(session.places), mode, heading));
+      announce(say.resultsReady(tallyOf(session.places, session.leftOut), mode, heading));
     } catch (error) {
       if (turn === this.#turn) this.#showTrouble(troubleOf(error));
     } finally {
@@ -324,6 +324,7 @@ export class Tool {
     const foreign = langs.original === 'en' ? langs.other : langs.original;
     const session: Session = {
       places: placesOf(comparison, links, this.#shownAs(foreign)),
+      leftOut: leavesOut(comparison, this.#shownAs(foreign)),
       foreign,
       reviews: new Map(),
       loose: [],
@@ -416,7 +417,7 @@ export class Tool {
     this.#settle(session);
     session.example = before.example;
     this.#results.refresh(session);
-    const news = say.translationDone(session.foreign, tallyOf(session.places), this.#options.mode);
+    const news = say.translationDone(session.foreign, tallyOf(session.places, session.leftOut), this.#options.mode);
     return hadMarks ? `${news} ${say.marksKept()}` : news;
   }
 

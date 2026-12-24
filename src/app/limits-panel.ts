@@ -72,10 +72,11 @@ function measured({ mode, lang, checks, evidence }: LimitsInput): HTMLElement[] 
 }
 
 function unchecked({ mode, lang, checks, evidence }: LimitsInput): string[] {
-  const off = checks
-    .filter(didRun)
-    .filter(({ check, basis }) => displayOf(evidence, lang, { check, basis }) === 'off')
-    .map(({ check }) => say.checkSwitchedOff(check, lang));
+  const off = checks.filter(didRun).flatMap(({ check, basis }): string[] => {
+    if (displayOf(evidence, lang, { check, basis }) === 'off') return [say.checkSwitchedOff(check, lang)];
+    const hints = displayOf(evidence, lang, { check, basis, strength: 'weak' });
+    return hints === 'off' ? [say.hintsSwitchedOff(check, lang, mode)] : [];
+  });
   const passages = checks.find(({ check }) => check === 'passage');
   const byLayout = mode === 'translation' && passages?.ran && passages.basis === 'rules';
   return [

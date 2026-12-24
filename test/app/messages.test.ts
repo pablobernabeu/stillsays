@@ -8,7 +8,7 @@ import { finding } from './help.ts';
 const names = say.sideNames('translation', { original: 'en', other: 'es' });
 const rewrite = say.sideNames('rewrite', { original: 'en', other: 'en' });
 
-const counts = (main: number, hints: number, negatives = 0): Tally => ({ main, hints, negatives });
+const counts = (main: number, hints: number, negatives = 0, leftOut = false): Tally => ({ main, hints, negatives, leftOut });
 
 describe('the summary', () => {
   test('counts in the singular and the plural', () => {
@@ -30,6 +30,24 @@ describe('the summary', () => {
     // The share comes from translations, so a rewrite is not told it.
     assert.doesNotMatch(say.summaryDetail(counts(0, 0), 'rewrite'), /1 in 4/);
     assert.match(say.summaryDetail(counts(0, 0), 'rewrite'), /words such as ‘must’/);
+  });
+
+  test('never says that nothing was found when something was left out', () => {
+    const none = counts(0, 0, 0, true);
+    assert.equal(say.summary(none, 'translation'), 'These checks found nothing certain enough to show. This does not mean that the translation is right.');
+    assert.match(say.summary(none, 'rewrite'), /^These checks found nothing certain enough to show\..* the rewrite is right\.$/);
+    for (const some of [none, counts(0, 2, 0, true), counts(3, 1, 0, true)]) {
+      for (const mode of ['translation', 'rewrite'] as const) {
+        assert.doesNotMatch(`${say.summary(some, mode)} ${say.translationDone('hi', some, mode)}`, /Nothing found/);
+        const detail = say.summaryDetail(some, mode);
+        assert.equal(detail.split(say.leftOutHere(mode)).length, 2, 'said once');
+        assert.ok(detail.endsWith(say.howMuchMissed(mode)));
+        assert.ok(!say.summaryDetail({ ...some, leftOut: false }, mode).includes('left out, because'));
+      }
+    }
+    // 'Them' has to stay beside the places that the heading counts.
+    assert.match(say.summaryDetail(counts(3, 1, 0, true), 'translation'), /^1 weaker hint follows them\. Findings of a less certain kind were left out, because in tests they were false too often in this language\. A passage/);
+    assert.match(say.leftOutHere('rewrite'), /false too often in rewrites\.$/);
   });
 
   test('repeats the caution also when there are findings', () => {
@@ -271,6 +289,15 @@ describe('the promise', () => {
     const support = { lang: 'de', now: ['number'], afterTranslation: [], tested: false } as const;
     assert.match(say.languageSupport({ ...support, now: [...support.now], afterTranslation: [] }), /have not been tested in German, so everything that they find is shown as a hint\.$/);
     assert.match(say.neverTested('de'), /Nobody knows/);
+  });
+
+  test('names the hints that are left out of a check, for any check', () => {
+    assert.equal(
+      say.hintsSwitchedOff('number', 'fa', 'translation'),
+      'Numbers that are missing or added, with no other in their place. In tests, such hints were false too often in Persian, so they are left out.',
+    );
+    assert.match(say.hintsSwitchedOff('passage', 'hi', 'translation'), /^Missing passages that the check is less sure of\. .* in Hindi, so they are left out\.$/);
+    assert.match(say.hintsSwitchedOff('obligation', 'en', 'rewrite'), /^Obligation words that the check is less sure of\. .* in English rewrites,/);
   });
 
   test('the offer of a translation says what it adds', () => {

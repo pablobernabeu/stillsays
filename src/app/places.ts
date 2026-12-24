@@ -69,6 +69,10 @@ export function placesOf(
   return inOrder(places);
 }
 
+/** Whether the release rule keeps a finding of this comparison out of the list, which the page then says. */
+export const leavesOut = ({ findings }: Comparison, shownAs: (finding: Finding) => Shown): boolean =>
+  findings.some((finding) => shownAs(finding) === 'off');
+
 /**
  * A hint about a lost or added 'not'. Such hints stay in view, because the
  * error turns a sentence into its opposite.
@@ -127,14 +131,17 @@ export interface Tally {
   hints: number;
   /** Hints about a lost or added 'not'. */
   negatives: number;
+  /** True when the release rule kept a finding out of the list. */
+  leftOut: boolean;
 }
 
-export function tallyOf(places: Place[]): Tally {
+export function tallyOf(places: Place[], leftOut: boolean): Tally {
   const main = places.filter(({ group }) => group === 'main');
   return {
     main: main.length,
     hints: places.length - main.length,
     negatives: places.filter(isDoubtfulNegative).length,
+    leftOut,
   };
 }
 
