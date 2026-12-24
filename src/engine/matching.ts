@@ -152,21 +152,27 @@ function matchSplit(items: Item[], others: Item[]): void {
 const groupsOf = (text: string): string[] => text.match(/\d+/g) ?? [];
 
 /**
- * A telephone number may be written in loose groups, or have its groups in
- * reverse order after passing through a right-to-left layout.
+ * A telephone number may be written in loose groups. `turned` says that the
+ * groups may also stand in exactly the reverse order, as a right-to-left
+ * layout can leave them. In any other order they make another number.
  */
-function matchPhones(items: Item[], others: Item[]): void {
+function matchPhones(items: Item[], others: Item[], turned: boolean): void {
   for (const item of items) {
     if (item.mention.kind !== 'phone' || item.state === 'matched') continue;
-    const wanted = groupsOf(item.mention.plain);
+    const { plain } = item.mention;
+    const makesUp = (parts: Item[]): boolean => {
+      const found = parts.flatMap(({ mention }) => groupsOf(mention.plain));
+      return samePhone(found.join(''), plain) || (turned && found.reverse().join(' ') === groupsOf(plain).join(' '));
+    };
     const loose = others.filter(({ atom, mention, state }) =>
       atom.type === 'figure' && state !== 'matched' && groupsOf(mention.plain).length > 0 &&
       (mention.kind === 'phone' || groupsOf(mention.plain).every((group) => item.mention.value.includes(group))));
-    const found = loose.flatMap(({ mention }) => groupsOf(mention.plain));
-    const reordered = [...found].sort().join(' ') === [...wanted].sort().join(' ');
-    if (!reordered && !samePhone(found.join(''), item.mention.plain)) continue;
+    // The sentence may hold another number too, so the figures that stand together are tried first.
+    const runs = loose.flatMap((_, at) => groupsOf(plain).map((_, more) => loose.slice(at, at + more + 1)));
+    const parts = [...runs, loose].find(makesUp);
+    if (!parts) continue;
     item.state = 'matched';
-    for (const other of loose) other.state = 'matched';
+    for (const other of parts) other.state = 'matched';
   }
 }
 
@@ -187,7 +193,8 @@ function matchShares(items: Item[], others: Item[]): void {
   }
 }
 
-export function matchWithin({ original, other }: Items, rewrite: boolean): void {
+/** `turned` says that a right-to-left layout may have turned round the groups of a telephone number. */
+export function matchWithin({ original, other }: Items, rewrite: boolean, turned: boolean): void {
   const meet = (a: Item, b: Item): void => {
     a.state = 'matched';
     a.partner ??= b;
@@ -214,7 +221,7 @@ export function matchWithin({ original, other }: Items, rewrite: boolean): void 
   for (const item of [...original, ...other]) item.spare = item.partner !== undefined && item.partner.partners > item.partners;
   for (const [items, others] of [[original, other], [other, original]] as const) {
     matchSplit(items, others);
-    matchPhones(items, others);
+    matchPhones(items, others, turned);
     matchShares(items, others);
   }
   for (const [items, others] of [[original, other], [other, original]] as const) {

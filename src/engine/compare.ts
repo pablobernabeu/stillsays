@@ -13,6 +13,7 @@ import { joinByAmount, joinCutOff, passageFindings, warningsFor } from './passag
 import type { PassageBasis } from './passage-findings.ts';
 import { putsMonthFirst } from './read-dates.ts';
 import { segment } from './segment.ts';
+import { textDirection } from './text.ts';
 import { denialOf, limitFindings, mergeReadings, negationFindings, obligationFindings } from './word-findings.ts';
 import type { Denial } from './word-findings.ts';
 
@@ -81,9 +82,11 @@ export function compare(original: DocumentInput, other: DocumentInput, options: 
     originalReadings: readings.original, otherReadings: readings.other,
     ...(english ? { english } : {}),
   });
+  // The page gives a language that it does not list as 'und', and such a language may run either way.
+  const turned = !rewrite && Object.values(langs).some((lang) => lang === 'und' || textDirection(lang) === 'rtl');
   const matched = (among: Pair[]): Items[] => {
     const items = among.map((pair) => both((side) => itemsOf(pair[side], readings[side])));
-    for (const pairItems of items) matchWithin(pairItems, rewrite);
+    for (const pairItems of items) matchWithin(pairItems, rewrite, turned);
     matchNeighbours(items, among, rewrite);
     return items;
   };
