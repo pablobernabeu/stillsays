@@ -89,7 +89,7 @@ test('a visit stores nothing in the browser until the visitor asks', async ({ pa
     expect(await stored(page)).toMatchObject({ caches: [] });
   }
   await page.goto('./evidence.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tests of the checks');
   await page.goto('./about.html');
   await expect(page.getByRole('button', { name: KEEP })).toBeVisible();
   await page.waitForLoadState('networkidle');
@@ -125,7 +125,7 @@ test('the copy is kept when the visitor asks, and then every page works without 
   await expect(places(page)).toHaveCount(1);
   expect(await page.evaluate(() => document.fonts.check('16px Inter') && document.fonts.check('16px Spectral'))).toBe(true);
   await page.goto('./evidence.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tests of the checks');
   await page.goto('./about.html');
   await expect(status(page)).toHaveText(KEPT);
 });
@@ -170,7 +170,7 @@ test('a copy kept again in the same tab after it was removed holds every file, a
   await compare(page, LETTER);
   await expect(places(page)).toHaveCount(1);
   await page.goto('./evidence.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tests of the checks');
 });
 
 test('a copy kept again in another tab, while a tab that the worker serves stays open, holds every file and works without a connection', async ({ page, context }) => {
@@ -208,7 +208,7 @@ test('a copy kept again after one that the browser left empty holds every file',
   expect(await copiedFiles(page)).toBe(files.filter((file) => file !== 'service-worker.js').length);
   await context.setOffline(true);
   await page.goto('./evidence.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tests of the checks');
 });
 
 /** A copy of the build at an address of its own, to which a test deploys a newer version. */
@@ -431,7 +431,7 @@ test('a page that opens where the browser stopped the worker during its copy say
   await page.reload();
   await expect(status(page)).toHaveText(KEPT);
   await page.goto('./evidence.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How it was tested');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tests of the checks');
 });
 
 test('keeping the copy stops waiting at the limit while the browser installs the worker, and leaves nothing once the install has ended', async ({ browser }) => {

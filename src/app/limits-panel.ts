@@ -1,4 +1,4 @@
-/** 'What these checks miss', which stands below every result, also when nothing was found. */
+/** 'Errors that these checks miss', which stands below every result, also when nothing was found. */
 
 import type { CheckRun, EvidenceRow, LangCode, Mode } from '../engine/types.ts';
 import { el } from './dom.ts';

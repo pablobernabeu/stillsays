@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>How StillSays was tested</title>
+    <title>Tests of StillSays</title>
     <meta name="description" content="Known errors were planted in translations and rewrites, to count how many the checks caught, how many they missed and how often they flagged text that had no planted error.">
     <link rel="canonical" href="https://pablobernabeu.github.io/stillsays/evidence.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StillSays">
-    <meta property="og:title" content="How StillSays was tested">
+    <meta property="og:title" content="Tests of StillSays">
     <meta property="og:description" content="Known errors were planted in translations and rewrites, to count how many the checks caught, how many they missed and how often they flagged text that had no planted error.">
     <meta property="og:url" content="https://pablobernabeu.github.io/stillsays/evidence.html">
     <meta property="og:image" content="https://pablobernabeu.github.io/stillsays/social.png">
@@ -48,10 +48,10 @@
       <button type="button" class="theme-switch" hidden></button>
     </header>
     <main id="content" class="reading" tabindex="-1">
-      <h1>How it was tested</h1>
+      <h1>Tests of the checks</h1>
       <p class="lead">A check that flags nothing tells you little until you know how often it misses an error. The checks were therefore tested, as a diagnostic test is, on texts with known errors.</p>
 
-      <h2 id="method">What was done</h2>
+      <h2 id="method">Method</h2>
       <ol class="steps-list">
         <li>Translations made by people were taken from three openly licensed collections, WMT24++, FLORES-200 and NTREX-128, which hold news, social media posts, speech transcripts, stories, non-fiction for children and a travel guide. A language model, Claude Sonnet 5.5, wrote letters and leaflets of the kinds that offices send, in English and in six languages. The texts were put together into documents of about 40 sentences, the length of a two-page letter.</li>
         <li>One known error at a time was planted in a document: a digit changed, a month changed, a ‘not’ removed, a sentence left out. There were up to 150 errors of most kinds in each language.</li>
@@ -61,7 +61,7 @@
       </ol>
       <p>For rewrites, 30 passages of GOV.UK guidance were put into plain English, polished, made easy to read or shortened by two language models, Claude Haiku 5.5 and Claude Sonnet 5.5, and the errors were planted in the results.</p>
 
-      <h2 id="rule">When a check is shown</h2>
+      <h2 id="rule">Rule for showing a check</h2>
       <p>The rule was fixed before the first final test. The stronger findings of a check are main findings in a language only if they come to at most one false flag in 40 sentences. Up to three, they are shown as weaker hints, and above that the check is left out. The less certain findings of every check are hints from the start, and they are left out when they alone come to more than three.</p>
       <p>In Spanish, French, Polish, Arabic, Hindi and Urdu, and in English rewrites, the texts that were read once decide. There, the rule moved the search for lost negatives by word lists to the hints in French, Polish and Hindi and left it out in Arabic. In the other languages, the second reading of FLORES-200 and NTREX-128 decides, and the page says so beside their figures.</p>
 
@@ -79,7 +79,7 @@
         <p class="figures-choice"><label for="language">Figures for</label> <select id="language"></select></p>
         <div id="by-language"></div>
         <div id="verdicts" hidden>
-          <h3 id="false-flags">What the false flags pointed to</h3>
+          <h3 id="false-flags">Verdicts on the false flags</h3>
           <p id="verdicts-judge"></p>
           <p>A real difference is one that could lead a reader to act wrongly. A harmless one is true but changes nothing that a reader must do, pay, know or expect. Choosing a language above also shows the verdicts for that language.</p>
           <div id="verdicts-table"></div>
@@ -108,14 +108,14 @@
       <p>Some serious errors that the annotators marked hold a figure in digits that is missing from the translation or differs there. A finding pointed to 3 of 3 such errors in WMT24 and to 8 of 11 in the abstracts. Of all serious errors that involve a number, a date, a negative or something left out, the checks pointed to 9 of 40 and 80 of 318, about 1 in 4 in all. Most of the rest are wrong words around a figure, turns of phrase that hold a negative word, or words left out that hold no figure, and the checks are not built to see them.</p>
       <p>An annotator reads each passage once and can miss errors, so a finding where nothing was marked is not proved false. Machine translations also hold far more errors than the human translations that StillSays is meant for. In the human reference translations, 0 of 89 findings in WMT24 and 2 of 126 in the abstracts fell on a serious error of meaning.</p>
 
-      <h2 id="limits">What the figures do not say</h2>
+      <h2 id="limits">Limits of the figures</h2>
       <ul>
         <li>The errors were planted by a program. Errors that people make can be harder or easier to find.</li>
         <li>The letters were written and translated by a language model, and no speaker has checked them. The published leaflets are closer to real use, but errors could be planted in only 29 of them. In Ukrainian, and in Spanish with the English translation, they drew more than one main finding in 40 sentences.</li>
         <li>Decimals written with a raised dot, as in ‘13·4’, are read as two figures. None of the texts on which the rules were written used them.</li>
         <li>Only six languages have texts that were read once, after the rules were fixed. In the other 21, the figures come from texts read a second time, and they may be kinder than your texts will be.</li>
         <li>The rules and word lists were written with a language model, Claude Opus 5.5, and no speaker of the languages has reviewed them.</li>
-        <li>The findings on text without a planted error, those on the published leaflets among them, were judged by the same model, which may share the blind spots of the rules. No person has checked any of its judgements yet.</li>
+        <li>The findings on text without a planted error, those on the published leaflets among them, were judged by the same model, which may share the blind spots of the rules. No person has checked any of its judgements.</li>
         <li>Names, tone, fluency and wrong words were not tested, because the checks do not look at them.</li>
         <li>A high share caught does not make a translation right. One missed ‘not’ can matter more than a hundred figures that match.</li>
       </ul>

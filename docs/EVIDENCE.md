@@ -1,4 +1,4 @@
-# How StillSays was tested
+# Tests of StillSays
 
 StillSays compares two versions of a document and points to places where a fact may have changed. This report says how often version 0.2.0 of its checks finds an error that is there, how often it points to a place where nothing is wrong, and where it does badly. A reader who relies on the tool needs to know the last of these first.
 
@@ -103,7 +103,7 @@ The page compares whole documents, so the test does the same. Sentences were put
 
 One error was planted at a time, in one place of one document. The place was chosen at random from a fixed starting number, so the same errors come up again whenever the test is run. Up to 150 errors of each kind were planted in each language and set of texts, or as many as the text allowed.
 
-| Kind | What was done |
+| Kind | Change made |
 |---|---|
 | Figures | One digit changed, two neighbouring digits swapped, ten times more or less, or another number in its place. Numbers written as words were replaced on the English side. |
 | Dates | The day, the month or the year changed on the English side |

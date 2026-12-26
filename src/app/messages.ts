@@ -538,7 +538,7 @@ export function exampleNote(planted: number, listed: number, later: number, miss
 
 // Limits --------------------------------------------------------------------------
 
-export const limitsHeading = (): string => 'What these checks miss';
+export const limitsHeading = (): string => 'Errors that these checks miss';
 
 /** Errors that are counted together beside the results, each with a name that fits 'missed about 1 in 4 …'. */
 export type ErrorGroup = Exclude<CheckId, 'passage'> | 'added-negation' | 'sentence' | 'paragraph' | 'added-passage';
@@ -653,10 +653,10 @@ export function judgedFlags({ real, harmless, false: none, unsure, unjudged }: V
   return `${who} read the ${count(judged, 'main finding', 'main findings')} on those texts without being told how they arose. It judged ${list(parts)}.${left} No person has checked these verdicts.`;
 }
 
-export const missedHeading = (): string => 'How often they miss an error';
+export const missedHeading = (): string => 'Share of errors missed';
 export const notCheckedHeading = (): string => 'Not checked here';
-export const translatorHeading = (): string => 'When to use a qualified translator';
-export const expertHeading = (): string => 'When to ask an expert';
+export const translatorHeading = (): string => 'Uses that need a qualified translator';
+export const expertHeading = (): string => 'Uses that need an expert';
 
 /** What a check that did not run would have covered, and why it did not. */
 export function notRun({ check, reason }: CheckRun, lang: LangCode, hasModel: boolean): string {

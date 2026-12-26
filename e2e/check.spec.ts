@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the tool is in view on a laptop without scrolling', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Does it still say the same thing?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare a translation with its original');
   await expect(pane(page, 'original')).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: COMPARE })).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -42,7 +42,7 @@ test('a pair without findings gets the agreed sentence and still the limits', as
   await compare(page, FAITHFUL);
   await expect(heading(page)).toHaveText('Nothing found by these checks. This does not mean that the translation is right.');
   await expect(results(page)).toContainText('something left out, the checks pointed to only about 1 in 4.');
-  await expect(page.getByRole('heading', { name: 'What these checks miss' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Errors that these checks miss' })).toBeVisible();
   await expect(results(page)).toContainText('checked by a qualified translator who did not make it');
   await expect(results(page)).toContainText('Headers and footers of Word files');
   await expect(results(page)).toContainText('Decimals written with a raised dot');

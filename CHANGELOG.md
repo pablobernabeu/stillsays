@@ -8,6 +8,9 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ### Changed
 
+- The headings of the pages, and the title and heading of the first page, name their subject in plain words, and the picture for shared links is drawn again.
+- The evidence page says that no person has checked the judgements of the language model. It used to say 'yet', but no such check is planned.
+- The About page links to UK Guidance Changes, the new name and address of the sister project.
 - StillSays needs Node 22.22.1 or later (24.13.1 or later in the 24 line, and 25.4.0 or later in the 25 line), where it needed 22.18. Node 22.13.0 to 22.22.0, 24.0.0 to 24.13.0 and Node 25 before 25.4.0 decode text in the Windows-1252 code page as Latin-1 (https://github.com/nodejs/node/issues/60888). When the unit tests or the scripts of the tests on real translations run in those releases, the readers turn a curly apostrophe or a euro sign in a plain-text file into a control character. Browsers decode such text correctly, so the site was never affected. The job of the workflow on the oldest Node uses 22.22.1.
 
 ### Fixed

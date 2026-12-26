@@ -14,7 +14,7 @@ import { startServer } from '../scripts/serve.ts';
 const root = resolve(import.meta.dirname, '..');
 const publicFile = (name: string): string => resolve(root, 'public', name);
 
-/** Only the wordmark, the strapline and the example, in the proportions that link previews use. */
+/** Only the wordmark, the heading and the example, in the proportions that link previews use. */
 const CARD = `
   nav, .theme-switch, .tool, .looks-for, .site-foot, .opening-words p, .skip { display: none !important; }
   .site-head { padding: 52px 72px 0; max-width: none; }
@@ -22,7 +22,7 @@ const CARD = `
   .wordmark svg { width: 46px; height: 46px; }
   main { padding: 0 72px; max-width: none; }
   .opening { display: block; padding: 52px 0 0; }
-  .opening h1 { font-size: 74px; white-space: nowrap; }
+  .opening h1 { font-size: 60px; white-space: nowrap; }
   .opening-example { margin-top: 46px; }
   .opening-text { font-size: 44px; }
   .opening-label { font-size: 21px; }
