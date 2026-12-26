@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the tool is in view on a laptop without scrolling', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare a translation with its original');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare a text with its translation');
   await expect(pane(page, 'original')).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: COMPARE })).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 1280, height: 720 });
