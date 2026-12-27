@@ -70,6 +70,16 @@ export function placesOf(
 }
 
 /**
+ * Whether the release rule keeps a finding of this comparison out of the
+ * list, which the page then says. A place that the user marked stays in the
+ * list whatever the rule says, so its finding is not left out.
+ */
+export function leavesOut({ findings }: Comparison, shownAs: (finding: Finding) => Shown, places: readonly Place[]): boolean {
+  const listed = new Set(places.map(({ key }) => key));
+  return findings.some((finding) => shownAs(finding) === 'off' && !listed.has(placeKey(finding)));
+}
+
+/**
  * A hint about a lost or added 'not'. Such hints stay in view, because the
  * error turns a sentence into its opposite.
  */
@@ -127,14 +137,17 @@ export interface Tally {
   hints: number;
   /** Hints about a lost or added 'not'. */
   negatives: number;
+  /** True when the release rule kept a finding out of the list. */
+  leftOut: boolean;
 }
 
-export function tallyOf(places: Place[]): Tally {
+export function tallyOf(places: Place[], leftOut: boolean): Tally {
   const main = places.filter(({ group }) => group === 'main');
   return {
     main: main.length,
     hints: places.length - main.length,
     negatives: places.filter(isDoubtfulNegative).length,
+    leftOut,
   };
 }
 

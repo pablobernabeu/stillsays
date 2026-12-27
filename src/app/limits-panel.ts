@@ -3,7 +3,7 @@
 import type { CheckRun, EvidenceRow, LangCode, Mode } from '../engine/types.ts';
 import { el } from './dom.ts';
 import { displayOf, intactFor, judgedMain, rowsFor, tally, type TestResults, type TestRow } from './evidence-data.ts';
-import { hasModel, isTested, readsLimits } from './languages.ts';
+import { hasModel, isTested, readsLimits, readsMultipliers } from './languages.ts';
 import * as say from './messages.ts';
 
 interface LimitsInput {
@@ -72,17 +72,20 @@ function measured({ mode, lang, checks, evidence }: LimitsInput): HTMLElement[] 
 }
 
 function unchecked({ mode, lang, checks, evidence }: LimitsInput): string[] {
-  const off = checks
-    .filter(didRun)
-    .filter(({ check, basis }) => displayOf(evidence, lang, { check, basis }) === 'off')
-    .map(({ check }) => say.checkSwitchedOff(check, lang));
+  const off = checks.filter(didRun).flatMap(({ check, basis }): string[] => {
+    if (displayOf(evidence, lang, { check, basis }) === 'off') return [say.checkSwitchedOff(check, lang)];
+    // What only the word list is sure of keeps the list as its basis, so it counts as the list did in the tests.
+    if (check === 'negation' && basis === 'back-translation' && displayOf(evidence, lang, { check, basis: 'rules' }) === 'off') return [say.wordListSwitchedOff(lang)];
+    const hints = displayOf(evidence, lang, { check, basis, strength: 'weak' });
+    return hints === 'off' ? [say.hintsSwitchedOff(check, lang, mode)] : [];
+  });
   const passages = checks.find(({ check }) => check === 'passage');
   const byLayout = mode === 'translation' && passages?.ran && passages.basis === 'rules';
   return [
     ...checks.filter(({ ran }) => !ran).map((run) => say.notRun(run, lang, hasModel(lang))),
     ...off,
     ...(byLayout ? [say.onlyWholeParagraphs()] : []),
-    ...say.neverChecked(mode, lang, readsLimits(lang)),
+    ...say.neverChecked(mode, lang, { limits: readsLimits(lang), multipliers: readsMultipliers(lang) }),
   ];
 }
 

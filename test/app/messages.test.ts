@@ -8,7 +8,7 @@ import { finding } from './help.ts';
 const names = say.sideNames('translation', { original: 'en', other: 'es' });
 const rewrite = say.sideNames('rewrite', { original: 'en', other: 'en' });
 
-const counts = (main: number, hints: number, negatives = 0): Tally => ({ main, hints, negatives });
+const counts = (main: number, hints: number, negatives = 0, leftOut = false): Tally => ({ main, hints, negatives, leftOut });
 
 describe('the summary', () => {
   test('counts in the singular and the plural', () => {
@@ -30,6 +30,24 @@ describe('the summary', () => {
     // The share comes from translations, so a rewrite is not told it.
     assert.doesNotMatch(say.summaryDetail(counts(0, 0), 'rewrite'), /1 in 4/);
     assert.match(say.summaryDetail(counts(0, 0), 'rewrite'), /words such as ‘must’/);
+  });
+
+  test('never says that nothing was found when something was left out', () => {
+    const none = counts(0, 0, 0, true);
+    assert.equal(say.summary(none, 'translation'), 'These checks found nothing certain enough to show. This does not mean that the translation is right.');
+    assert.match(say.summary(none, 'rewrite'), /^These checks found nothing certain enough to show\..* the rewrite is right\.$/);
+    for (const some of [none, counts(0, 2, 0, true), counts(3, 1, 0, true)]) {
+      for (const mode of ['translation', 'rewrite'] as const) {
+        assert.doesNotMatch(`${say.summary(some, mode)} ${say.translationDone('hi', some, mode)}`, /Nothing found/);
+        const detail = say.summaryDetail(some, mode);
+        assert.equal(detail.split(say.leftOutHere(mode)).length, 2, 'said once');
+        assert.ok(detail.endsWith(say.howMuchMissed(mode)));
+        assert.ok(!say.summaryDetail({ ...some, leftOut: false }, mode).includes('are not shown'));
+      }
+    }
+    // 'Them' has to stay beside the places that the heading counts.
+    assert.match(say.summaryDetail(counts(3, 1, 0, true), 'translation'), /^1 weaker hint follows them\. Some findings are not shown, because in tests findings of their kind were false too often in this language\. A passage/);
+    assert.match(say.leftOutHere('rewrite'), /false too often in rewrites\.$/);
   });
 
   test('repeats the caution also when there are findings', () => {
@@ -137,8 +155,28 @@ describe('a finding in words', () => {
   });
 
   test('says what is never checked, and more where the word lists are short', () => {
-    assert.ok(!say.neverChecked('translation', 'es', true).some((text) => text.includes('Days of the week')));
-    assert.ok(say.neverChecked('translation', 'so', false).some((text) => /^Days of the week.* in Somali\.$/.test(text)));
+    const [all, some, none] = [{ limits: true, multipliers: true }, { limits: false, multipliers: true }, { limits: false, multipliers: false }];
+    assert.doesNotMatch(say.neverChecked('translation', 'es', all).join('\n'), /Days of the week|times smaller/);
+    const somali = say.neverChecked('translation', 'so', some).join('\n');
+    assert.match(somali, /^Days of the week.* in Somali\.$/m);
+    assert.doesNotMatch(somali, /times smaller/);
+    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Words such as ‘thousand’ and ‘million’ in Russian, which the page cannot read\. .* times smaller than in the English\.$/m);
+    assert.match(say.neverChecked('translation', 'und', none).join('\n'), /‘million’ in this language, /);
+  });
+
+  test('says under both tabs which changes to figures pass', () => {
+    for (const mode of ['translation', 'rewrite'] as const) {
+      const lines = say.neverChecked(mode, mode === 'rewrite' ? 'en' : 'es', { limits: true, multipliers: true });
+      for (const part of ['‘once a week’', '‘twice’', 'One of two equal figures', 'telephone number or a reference number', '< and >', '‘half’', '‘14³⁰’']) {
+        assert.equal(lines.filter((line) => line.includes(part)).length, 1, `${mode}: ${part}`);
+      }
+      assert.equal(lines.some((line) => line.includes('changed places')), mode === 'translation');
+      // In English, a comma can only mark thousands.
+      assert.equal(lines.some((line) => line.includes('‘5.000’')), mode === 'translation');
+      // Between two English texts, 'half' in place of 'two' is reported.
+      assert.equal(lines.some((line) => line.includes('‘one’ and ‘two’ in words')), mode === 'translation');
+      for (const line of lines) assert.match(line, /^[A-Z].*\.$/);
+    }
   });
 
   test('every kind of finding gives a sentence and a question without gaps', () => {
@@ -172,10 +210,22 @@ describe('languages', () => {
     assert.equal(say.languageOption('und'), 'Another language');
   });
 
+  test('that differ from the choice are named, with a way to change it', () => {
+    assert.equal(say.otherLanguage('other', 'pt', 'es'), 'The translation looks like Portuguese, but Spanish is chosen.');
+    assert.equal(say.otherLanguage('original', 'cy', 'pl'), 'The original looks like Welsh, but Polish is chosen.');
+    assert.equal(say.changeLanguage('pt'), 'Change to Portuguese');
+    assert.equal(say.changeLanguage('und'), 'Choose ‘Another language’');
+  });
+
   test('that are not in the list are called by their role', () => {
     const unknown = say.sideNames('translation', { original: 'en', other: 'und' });
     assert.deepEqual(unknown.the, { original: 'the original', other: 'the translation' });
     assert.equal(unknown.heading.other, 'Translation');
+  });
+
+  test('that cannot be guessed are asked for, and nothing is said of the length of the text', () => {
+    const asked = say.languageProblem({ kind: 'unknown', side: 'other' }, 'translation');
+    assert.equal(asked, 'Choose the language of the translation. The page cannot tell it from this text.');
   });
 });
 
@@ -271,6 +321,19 @@ describe('the promise', () => {
     const support = { lang: 'de', now: ['number'], afterTranslation: [], tested: false } as const;
     assert.match(say.languageSupport({ ...support, now: [...support.now], afterTranslation: [] }), /have not been tested in German, so everything that they find is shown as a hint\.$/);
     assert.match(say.neverTested('de'), /Nobody knows/);
+  });
+
+  test('names the hints that are left out of a check, for any check', () => {
+    assert.equal(
+      say.hintsSwitchedOff('number', 'fa', 'translation'),
+      'Numbers that the check is less sure of, such as those missing or added with no other in their place, and amounts that may have been put into other units. In tests, such hints were false too often in Persian, so they are left out.',
+    );
+    assert.match(say.hintsSwitchedOff('passage', 'hi', 'translation'), /^Added or missing passages that the check is less sure of\. .* in Hindi, so they are left out\.$/);
+    assert.equal(
+      say.wordListSwitchedOff('ar'),
+      'Negatives that only the word list is sure of, and not the English version. In tests, they were false too often in Arabic, so they are left out.',
+    );
+    assert.match(say.hintsSwitchedOff('obligation', 'en', 'rewrite'), /^Obligation words that the check is less sure of\. .* in English rewrites,/);
   });
 
   test('the offer of a translation says what it adds', () => {

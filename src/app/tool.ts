@@ -11,7 +11,7 @@ import { keep, settle, type Kept } from './marks.ts';
 import * as say from './messages.ts';
 import { Pane, type PaneContent } from './pane.ts';
 import type { CardContext } from './place-card.ts';
-import { confirm, isMarked, placesOf, tallyOf, type Review, type Shown } from './places.ts';
+import { confirm, isMarked, leavesOut, placesOf, tallyOf, type Review, type Shown } from './places.ts';
 import { questionsSheet } from './questions.ts';
 import { Results, type Session } from './results.ts';
 import { TranslationPanel } from './translation-panel.ts';
@@ -212,10 +212,12 @@ export class Tool {
     return this.#kept.filter(({ review }) => isMarked(review));
   }
 
-  /** Moves everything that is kept to a new comparison. */
+  /** Moves everything that is kept to a new comparison, whose list of places is then complete. */
   #settle(session: Session): void {
-    const { places, reviews, loose, dropped } = settle(this.#kept, session.places, session.context.comparison);
-    Object.assign(session, { places, reviews, loose, dropped });
+    const { comparison } = session.context;
+    const { places, reviews, loose, dropped } = settle(this.#kept, session.places, comparison);
+    const leftOut = leavesOut(comparison, this.#shownAs(session.foreign), places);
+    Object.assign(session, { places, reviews, loose, dropped, leftOut });
   }
 
   // Comparing ---------------------------------------------------------------------
@@ -292,7 +294,7 @@ export class Tool {
       this.#settle(session);
       this.#offerTranslation(inputs, session, english !== undefined);
       const heading = this.#results.show(session);
-      announce(say.resultsReady(tallyOf(session.places), mode, heading));
+      announce(say.resultsReady(tallyOf(session.places, session.leftOut), mode, heading));
     } catch (error) {
       if (turn === this.#turn) this.#showTrouble(troubleOf(error));
     } finally {
@@ -328,6 +330,7 @@ export class Tool {
       reviews: new Map(),
       loose: [],
       dropped: 0,
+      leftOut: false,
       example: this.#showsExample() ? this.#example : undefined,
       context: {
         comparison,
@@ -416,7 +419,7 @@ export class Tool {
     this.#settle(session);
     session.example = before.example;
     this.#results.refresh(session);
-    const news = say.translationDone(session.foreign, tallyOf(session.places), this.#options.mode);
+    const news = say.translationDone(session.foreign, tallyOf(session.places, session.leftOut), this.#options.mode);
     return hadMarks ? `${news} ${say.marksKept()}` : news;
   }
 
@@ -429,6 +432,7 @@ export class Tool {
         session &&
         questionsSheet({
           places: session.places,
+          leftOut: session.leftOut,
           reviews: session.reviews,
           context: session.context,
           files: { original: this.#panes.original.fileName, other: this.#panes.other.fileName },

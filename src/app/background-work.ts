@@ -1,9 +1,10 @@
 /** What the worker does, apart from the messages, so that tests can call it directly. */
 
-import { compare, guessLanguage, segment } from '../engine/index.ts';
+import { compare, segment } from '../engine/index.ts';
 import type { DocumentInput, LangCode } from '../engine/types.ts';
 import { ReadError, readFile, readText } from '../readers/index.ts';
 import type { Compared, CompareTask, FileRead, ReadTask, Source, Trouble } from './background-protocol.ts';
+import { likelyLanguage } from './guess.ts';
 import { agreeingFacts } from './threads.ts';
 
 /** Old text files are decoded with this until their letters show the language. */
@@ -41,9 +42,8 @@ function refuseTooMuch({ blocks }: DocumentInput): void {
 export async function read({ file, lang }: Omit<ReadTask, 'type'>): Promise<FileRead> {
   const input = await readFile(file, lang ?? FIRST_GUESS);
   refuseTooMuch(input);
-  if (lang !== undefined) return { input, guess: undefined };
-  const guess = guessLanguage(input.blocks.map(({ text }) => text).join('\n'));
-  if (guess === undefined || guess === FIRST_GUESS) return { input, guess };
+  const guess = likelyLanguage(input.blocks.map(({ text }) => text).join('\n'));
+  if (lang !== undefined || guess === undefined || guess === FIRST_GUESS) return { input, guess };
   // Only old text files are read differently in another language.
   const isWord = /\.docx$/i.test(file.name);
   return { input: isWord ? { ...input, lang: guess } : await readFile(file, guess), guess };

@@ -16,6 +16,8 @@ import { tabs, type Tabs } from './tabs.ts';
 export interface Session {
   context: CardContext;
   places: Place[];
+  /** Whether the release rule kept a finding out of these places. */
+  leftOut: boolean;
   reviews: Map<string, Review>;
   /** Notes whose passage is gone, and the number of bare marks that went with theirs. */
   loose: Kept[];
@@ -167,21 +169,28 @@ export class Results {
   refresh(session: Session): void {
     const memory = this.#focused();
     const wasOpen = [...this.#hints].map(([name, { open }]) => ({ name, open }));
+    const wasEmpty = this.#session?.places.length === 0;
     this.#render(session);
+    const isEmpty = session.places.length === 0;
+    // Without places, the bar with the two views is hidden, so the page chooses the one that has something to show.
+    if (isEmpty || wasEmpty) {
+      this.#views.select(`${session.context.names.mode}-${isEmpty ? 'document' : 'list'}`);
+      this.showProgress();
+    }
     for (const { name, open } of wasOpen) this.#hints.get(name)?.toggleAttribute('open', open);
     if (memory) this.#giveBack(memory);
   }
 
   #render(session: Session): void {
     this.#session = session;
-    const { context, places, foreign } = session;
+    const { context, places, leftOut, foreign } = session;
     const { names, comparison } = context;
-    const counts = tallyOf(places);
+    const counts = tallyOf(places, leftOut);
     const { mode } = names;
     const instead = comparison.warnings.map(say.warningHeading).find((text) => text !== undefined);
     this.#heading.textContent = instead ?? say.summary(counts, mode);
     this.#heading.classList.toggle('is-sentence', instead !== undefined || places.length === 0);
-    this.#detail.textContent = instead === undefined ? say.summaryDetail(counts, mode) : '';
+    this.#detail.textContent = instead === undefined ? say.summaryDetail(counts, mode) : leftOut ? say.leftOutHere(mode) : '';
     this.#warnings.replaceChildren(...comparison.warnings.map((warning) => el('p', {}, warningSentence(warning, context))));
     const note = exampleText(session);
     this.#example.textContent = note ?? '';

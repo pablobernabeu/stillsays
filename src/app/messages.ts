@@ -177,6 +177,10 @@ export const paneText = (mode: Mode, side: Side): string => `Text of ${role(mode
 export const panePlaceholder = (mode: Mode, side: Side): string =>
   `Paste ${role(mode, side)} here, or drop a Word or text file.`;
 export const paneLanguage = (mode: Mode, side: Side): string => `Language of ${role(mode, side)}`;
+export const otherLanguage = (side: Side, guess: LangCode, chosen: LangCode): string =>
+  `${capital(role('translation', side))} looks like ${languageName(guess)}, but ${languageName(chosen)} is chosen.`;
+export const changeLanguage = (lang: LangCode): string =>
+  lang === OTHER_LANGUAGE ? `Choose ‘${languageName(lang)}’` : `Change to ${languageName(lang)}`;
 export const chooseFile = (): string => 'Choose a file';
 export const chooseFileFor = (mode: Mode, side: Side): string => `Choose a file for ${role(mode, side)}`;
 export const dropHere = (): string => 'Drop the file here';
@@ -246,9 +250,9 @@ export const emptyPane = (mode: Mode, side: Side): string => `Add ${role(mode, s
 
 export function languageProblem(problem: LanguageProblem, mode: Mode): string {
   if (problem.kind === 'unknown') {
-    return `Choose the language of ${role(mode, problem.side)}. There is too little text to guess it.`;
+    return `Choose the language of ${role(mode, problem.side)}. The page cannot tell it from this text.`;
   }
-  if (problem.kind === 'both-english') return 'Both versions are in English, so they belong under Rewrite.';
+  if (problem.kind === 'both-english') return 'English is set for both versions. If that is right, they belong under Rewrite. If not, change the language of one of them.';
   return `${capital(role(mode, problem.side))} looks like ${languageName(problem.lang)}. The checks for rewrites read English only.`;
 }
 
@@ -269,6 +273,13 @@ const placesToLook = (places: number): string => count(places, 'place to look at
 
 export const nothingFound = (mode: Mode): string =>
   `Nothing found by these checks. This does not mean that the ${version(mode)} is right.`;
+/** In place of `nothingFound` where the release rule kept something out, because the checks did find it. */
+export const nothingCertain = (mode: Mode): string =>
+  `These checks found nothing certain enough to show. This does not mean that the ${version(mode)} is right.`;
+
+/** Without a count or a list, which would bring back the hints that the release rule keeps out. */
+export const leftOutHere = (mode: Mode): string =>
+  `Some findings are not shown, because in tests findings of their kind were false too often in ${mode === 'translation' ? 'this language' : 'rewrites'}.`;
 
 /**
  * How much the checks leave unseen, said wherever a short list could reassure. The share comes from
@@ -283,9 +294,10 @@ export function howMuchMissed(mode: Mode): string {
   return 'The checks look only at figures, dates, links, negatives and missing passages, so a wrong word or name goes unseen. Professional annotators had marked the errors in a set of test translations, most of them made by machine. Of the serious errors there that involved a figure, a date, a negative or something left out, the checks pointed to only about 1 in 4.';
 }
 
-export function summary({ main, hints }: Tally, mode: Mode): string {
+export function summary({ main, hints, leftOut }: Tally, mode: Mode): string {
   if (main > 0) return placesToLook(main);
-  return hints > 0 ? count(hints, 'weaker hint to look at', 'weaker hints to look at') : nothingFound(mode);
+  if (hints > 0) return count(hints, 'weaker hint to look at', 'weaker hints to look at');
+  return leftOut ? nothingCertain(mode) : nothingFound(mode);
 }
 
 const lostNot = (): string => 'a possible lost or added ‘not’';
@@ -297,15 +309,16 @@ function aboutNegatives(negatives: number, hints: number): string {
   return hints === 1 ? `, about ${lostNot()}` : `, all about ${lostNot()}`;
 }
 
-export function summaryDetail({ main, hints, negatives }: Tally, mode: Mode): string {
-  if (main === 0 && hints === 0) return howMuchMissed(mode);
+export function summaryDetail({ main, hints, negatives, leftOut }: Tally, mode: Mode): string {
+  const without = leftOut ? `${leftOutHere(mode)} ` : '';
+  if (main === 0 && hints === 0) return `${without}${howMuchMissed(mode)}`;
   if (main === 0) {
     const begin = negatives === 0 ? '' : ` Begin with the ${negatives === 1 ? 'hint' : count(negatives, 'hint', 'hints')} about ${lostNot()}.`;
-    return `This does not mean that the ${version(mode)} is right.${begin} ${howMuchMissed(mode)}`;
+    return `This does not mean that the ${version(mode)} is right.${begin} ${without}${howMuchMissed(mode)}`;
   }
   // The hints come first, so that 'them' still refers to the places counted in the heading.
   const more = hints === 0 ? '' : `${count(hints, 'weaker hint follows', 'weaker hints follow')} them${aboutNegatives(negatives, hints)}. `;
-  return `${more}A passage that is not listed may still be wrong. ${howMuchMissed(mode)}`;
+  return `${more}${without}A passage that is not listed may still be wrong. ${howMuchMissed(mode)}`;
 }
 
 export const outdated = (): string =>
@@ -677,20 +690,43 @@ export function notRun({ check, reason }: CheckRun, lang: LangCode, hasModel: bo
 export const checkSwitchedOff = (check: CheckId, lang: LangCode): string =>
   `${capital(CHECKS_OFFERED[check])}. In tests, this check raised too many false flags in ${languageName(lang)}, so its results are left out.`;
 
+/** For findings that rest on the word list, where the English version is read as well. */
+export const wordListSwitchedOff = (lang: LangCode): string =>
+  `Negatives that only the word list is sure of, and not the English version. In tests, they were false too often in ${languageName(lang)}, so they are left out.`;
+
+/** For a check that is shown without the hints that it gives. */
+export function hintsSwitchedOff(check: CheckId, lang: LangCode, mode: Mode): string {
+  const such = check === 'number' ? ', such as those missing or added with no other in their place, and amounts that may have been put into other units' : '';
+  const what = check === 'passage' ? 'added or missing passages' : CHECKS_OFFERED[check];
+  return `${capital(what)} that the check is less sure of${such}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
+}
+
 export const onlyWholeParagraphs = (): string =>
   'Sentences that were left out or added. Without the translation into English, only a missing paragraph can be noticed.';
 
-/** `readsLimits` says whether the checks know such words in this language. */
-export const neverChecked = (mode: Mode, lang: LangCode, readsLimits: boolean): string[] => [
-  'Names, tone, fluency, wrong words, and who is to do what.',
-  'Conditions such as ‘only if’ and ‘provided that’.',
-  ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
-  ...(readsLimits
-    ? []
-    : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${lang === OTHER_LANGUAGE ? 'this language' : languageName(lang)}.`]),
-  'Headers and footers of Word files, pictures and scans.',
-  'Decimals written with a raised dot, as in ‘13·4’. They are read as two figures, so a finding about them may be false.',
-];
+/** `reads` says whether the checks know limits such as 'at least', and words such as 'thousand', in this language. */
+export function neverChecked(mode: Mode, lang: LangCode, reads: { limits: boolean; multipliers: boolean }): string[] {
+  const name = lang === OTHER_LANGUAGE ? 'this language' : languageName(lang);
+  return [
+    'Names, tone, fluency, wrong words, and who is to do what.',
+    'Conditions such as ‘only if’ and ‘provided that’.',
+    'The period of a rate in most phrases, as in ‘once a week’ for ‘once a day’ or ‘per month’ for ‘per week’, and ‘once’ in place of ‘twice’ or the reverse.',
+    ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
+    'One of two equal figures, dates or times in a sentence, if it is left out, added, replaced by another that the sentence also holds, or, often, given another unit, as in ‘4 tablets 4 times a day for 2 weeks’ or ‘2 tablets 4 times a day for 2 months’ for ‘2 tablets 4 times a day for 2 weeks’.',
+    `The order of the groups of digits in a telephone number or a reference number, the signs < and >, and ${mode === 'translation' ? '‘half’, ‘one’ and ‘two’ in words, which can pass for one another' : '‘half’ in place of ‘one’ or the reverse'}.`,
+    ...(mode === 'translation'
+      ? [`A figure such as ‘5.000’ or ‘5,000’ in ${name} beside ‘5’ in the English, because the point or the comma may mark thousands or decimals.`]
+      : []),
+    ...(reads.multipliers
+      ? []
+      : [`Words such as ‘thousand’ and ‘million’ in ${name}, which the page cannot read. An amount with the wrong word can pass, and so can one that is 100, 1,000 or a million times smaller than in the English.`]),
+    ...(reads.limits
+      ? []
+      : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${name}.`]),
+    'Headers and footers of Word files, pictures and scans.',
+    'Decimals written with a raised dot, as in ‘13·4’, and times with raised minutes, as in ‘14³⁰’. They are misread, so a finding about them may be false or missing.',
+  ];
+}
 
 const mayHarm = 'Where a mistake could harm somebody, as in health information for patients, consent forms, medicines, legal notices, safety instructions and emergencies';
 export const translatorNeeded = (): string =>

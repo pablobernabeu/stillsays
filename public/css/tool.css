@@ -146,6 +146,9 @@ textarea:lang(bn) {
 .opening-text {
   font-size: clamp(1rem, 0.42rem + 2vw, 1.875rem);
   line-height: 1.5;
+}
+/* Each sentence fits on one line until a reader sets a larger spacing. It then breaks between the marked words. */
+.opening-example .fact {
   white-space: nowrap;
 }
 .opening-example .fact-joined {
@@ -296,6 +299,16 @@ textarea:lang(bn) {
 }
 .pane-error:not(:empty) {
   margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--amber);
+  font-weight: 500;
+}
+.pane-mismatch:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.6rem;
   padding-left: 0.75rem;
   border-left: 4px solid var(--amber);
   font-weight: 500;

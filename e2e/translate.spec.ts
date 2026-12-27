@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { COMPARE, compare, expect, hasModel, heading, hints, LETTER, noModel, places, POLISH, results, test, THREE, type Texts } from './site.ts';
+import { COMPARE, compare, expect, FIXTURE, hasModel, heading, hints, LETTER, noModel, places, POLISH, results, test, THREE, type Texts } from './site.ts';
 
 const START = 'Also translate it back into English on this computer';
 
@@ -74,6 +75,52 @@ test.describe('with the Spanish model', () => {
     await expect(page.getByText('The translation was cancelled. Your results are as they were.').first()).toBeVisible();
     await expect(page.getByRole('button', { name: START })).toBeFocused();
     await expect(places(page)).toHaveCount(1);
+  });
+
+  /** Stands in for the worker with an English version made for the test. */
+  const translatesAs = async (page: Page, text: string): Promise<void> => {
+    const body = `onmessage = ({ data }) => postMessage({ id: data.id, ok: true, text: ${JSON.stringify(text)}, memoryBytes: 0 });`;
+    await page.context().route('**/translate-worker.js', (route) => route.fulfill({ contentType: 'text/javascript', body }));
+  };
+
+  test('the document stays in view when the English explains the last hint', async ({ page }) => {
+    await translatesAs(page, 'The gate is not open on Sunday.');
+    await page.goto('./');
+    await page.getByLabel('Language of the translation').selectOption('es');
+    await compare(page, { original: 'The gate is not open on Sunday.', other: 'La puerta está cerrada el domingo.' });
+    await expect(heading(page)).toHaveText('1 weaker hint to look at');
+    await translate(page, 'Spanish');
+    await expect(heading(page)).toHaveText('Nothing found by these checks. This does not mean that the translation is right.');
+    await expect(results(page).getByText('La puerta está cerrada el domingo.')).toBeVisible();
+  });
+
+  test('the list comes into view when the English brings the first place', async ({ page }) => {
+    await translatesAs(page, 'The visit takes about 45 minutes.');
+    await page.goto('./');
+    await page.getByLabel('Language of the translation').selectOption('es');
+    await compare(page, { original: 'The visit takes about 45 minutes. We can arrange an interpreter for you.', other: 'La visita dura unos 45 minutos.' });
+    await expect(places(page)).toHaveCount(0);
+    await translate(page, 'Spanish');
+    await expect(heading(page)).toHaveText('1 place to look at');
+    await expect(places(page).first()).toBeVisible();
+    await expect(places(page).first()).toContainText('We can arrange an interpreter for you.');
+  });
+
+  test('what only a word list finds is named when the tests rule the list out', async ({ page }) => {
+    const evidence = JSON.parse(readFileSync(FIXTURE, 'utf8'));
+    evidence.languages.find(({ lang }: { lang: string }) => lang === 'es').display.negation.rules = 'off';
+    await page.context().route('**/evidence.json', (route) => route.fulfill({ json: evidence }));
+    const lost = { original: 'You do not have to pay for the visit.', other: 'Usted tiene que pagar por la visita.' };
+    await translatesAs(page, lost.original);
+    await page.goto('./');
+    await page.getByLabel('Language of the translation').selectOption('es');
+    await compare(page, lost);
+    const certain = 'These checks found nothing certain enough to show. This does not mean that the translation is right.';
+    await expect(heading(page)).toHaveText(certain);
+    await expect(results(page).locator('.limits')).toContainText('this check raised too many false flags in Spanish');
+    await translate(page, 'Spanish');
+    await expect(heading(page)).toHaveText(certain);
+    await expect(results(page).locator('.limits')).toContainText('Negatives that only the word list is sure of, and not the English version.');
   });
 
   const faults: [reason: string, code: string, message: string][] = [
