@@ -12,6 +12,7 @@ StillSays carries two version numbers. The version of the site, used in the head
 
 ### Changed
 
+- The first page says that StillSays is for checking a translation and not for making one, because two fields with lists of languages can look like a translator.
 - The headings of the pages, and the title and heading of the first page, name their subject in plain words, and the picture for shared links is drawn again.
 - The evidence page says that no person has checked the judgements of the language model. It used to say 'yet', but no such check is planned.
 - The About page links to UK Guidance Changes, the new name and address of the sister project.
