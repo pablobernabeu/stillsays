@@ -69,9 +69,15 @@ export function placesOf(
   return inOrder(places);
 }
 
-/** Whether the release rule keeps a finding of this comparison out of the list, which the page then says. */
-export const leavesOut = ({ findings }: Comparison, shownAs: (finding: Finding) => Shown): boolean =>
-  findings.some((finding) => shownAs(finding) === 'off');
+/**
+ * Whether the release rule keeps a finding of this comparison out of the
+ * list, which the page then says. A place that the user marked stays in the
+ * list whatever the rule says, so its finding is not left out.
+ */
+export function leavesOut({ findings }: Comparison, shownAs: (finding: Finding) => Shown, places: readonly Place[]): boolean {
+  const listed = new Set(places.map(({ key }) => key));
+  return findings.some((finding) => shownAs(finding) === 'off' && !listed.has(placeKey(finding)));
+}
 
 /**
  * A hint about a lost or added 'not'. Such hints stay in view, because the

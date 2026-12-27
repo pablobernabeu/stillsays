@@ -42,11 +42,11 @@ describe('the summary', () => {
         const detail = say.summaryDetail(some, mode);
         assert.equal(detail.split(say.leftOutHere(mode)).length, 2, 'said once');
         assert.ok(detail.endsWith(say.howMuchMissed(mode)));
-        assert.ok(!say.summaryDetail({ ...some, leftOut: false }, mode).includes('left out, because'));
+        assert.ok(!say.summaryDetail({ ...some, leftOut: false }, mode).includes('are not shown'));
       }
     }
     // 'Them' has to stay beside the places that the heading counts.
-    assert.match(say.summaryDetail(counts(3, 1, 0, true), 'translation'), /^1 weaker hint follows them\. Findings of a less certain kind were left out, because in tests they were false too often in this language\. A passage/);
+    assert.match(say.summaryDetail(counts(3, 1, 0, true), 'translation'), /^1 weaker hint follows them\. Some findings are not shown, because in tests findings of their kind were false too often in this language\. A passage/);
     assert.match(say.leftOutHere('rewrite'), /false too often in rewrites\.$/);
   });
 
@@ -160,17 +160,19 @@ describe('a finding in words', () => {
     const somali = say.neverChecked('translation', 'so', some).join('\n');
     assert.match(somali, /^Days of the week.* in Somali\.$/m);
     assert.doesNotMatch(somali, /times too small/);
-    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Amounts 100, 1,000 or a million times too small in Russian, where the page cannot read words such as ‘thousand’\.$/m);
-    assert.match(say.neverChecked('translation', 'und', none).join('\n'), /too small in this language, /);
+    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Words such as ‘thousand’ and ‘million’ in Russian, which the page cannot read\. .* times too small\.$/m);
+    assert.match(say.neverChecked('translation', 'und', none).join('\n'), /‘million’ in this language, /);
   });
 
   test('says under both tabs which changes to figures pass', () => {
     for (const mode of ['translation', 'rewrite'] as const) {
       const lines = say.neverChecked(mode, mode === 'rewrite' ? 'en' : 'es', { limits: true, multipliers: true });
-      for (const part of ['‘once a week’', 'stands twice in the sentence', 'telephone number or a reference number', '< and >', '‘half’', '‘14³⁰’']) {
+      for (const part of ['‘once a week’', '‘twice’', 'One of two equal figures', 'telephone number or a reference number', '< and >', '‘half’', '‘14³⁰’']) {
         assert.equal(lines.filter((line) => line.includes(part)).length, 1, `${mode}: ${part}`);
       }
       assert.equal(lines.some((line) => line.includes('changed places')), mode === 'translation');
+      // Between two English texts, 'half' in place of 'two' is reported.
+      assert.equal(lines.some((line) => line.includes('‘one’ and ‘two’ in words')), mode === 'translation');
       for (const line of lines) assert.match(line, /^[A-Z].*\.$/);
     }
   });
@@ -322,9 +324,13 @@ describe('the promise', () => {
   test('names the hints that are left out of a check, for any check', () => {
     assert.equal(
       say.hintsSwitchedOff('number', 'fa', 'translation'),
-      'Numbers that are missing or added, with no other in their place. In tests, such hints were false too often in Persian, so they are left out.',
+      'Numbers that the check is less sure of, such as those missing or added with no other in their place, and amounts that may have been put into other units. In tests, such hints were false too often in Persian, so they are left out.',
     );
     assert.match(say.hintsSwitchedOff('passage', 'hi', 'translation'), /^Missing passages that the check is less sure of\. .* in Hindi, so they are left out\.$/);
+    assert.equal(
+      say.wordListSwitchedOff('ar'),
+      'Negatives that only the word list finds, and not the English version. In tests, they were false too often in Arabic, so they are left out.',
+    );
     assert.match(say.hintsSwitchedOff('obligation', 'en', 'rewrite'), /^Obligation words that the check is less sure of\. .* in English rewrites,/);
   });
 

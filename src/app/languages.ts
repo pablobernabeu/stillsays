@@ -1,6 +1,7 @@
 /** Which languages the page lists, and what it can check in each of them. */
 
 import type { CheckId, Evidence, Finding, LangCode, Mode } from '../engine/types.ts';
+import { likelyLanguage } from './guess.ts';
 
 /** Stands for a language that is not in the list. Figures and links need no word list. */
 export const OTHER_LANGUAGE = 'und';
@@ -55,21 +56,40 @@ const FIGURES_ONLY: readonly LangCode[] = ['ckb', 'ps', 'ti'];
 const NEVER_GUESSED: readonly LangCode[] = ['cs', OTHER_LANGUAGE];
 
 /**
- * Guesses that the engine makes for want of letters, with the languages whose
- * letters were missing. It takes Cyrillic without the 'ы' of Russian or the
- * 'і' of Ukrainian for Bulgarian, but a short text in Russian or Ukrainian
- * may have neither.
+ * Guesses that say little about a short text, with the languages that such a
+ * text may be in instead. The engine takes Cyrillic without the 'ы' of Russian
+ * or the 'і' of Ukrainian for Bulgarian, but a short text in Russian or
+ * Ukrainian may have neither. It also counts a few letters for one language
+ * that others share: the 'ê' of Portuguese and the 'ù' of Italian for French,
+ * the 'ą' of Lithuanian for Polish and the 'ş' of Turkish for Romanian.
  */
-const FOR_WANT_OF_LETTERS: Readonly<Record<LangCode, readonly LangCode[]>> = {
+const UNSURE_WHEN_SHORT: Readonly<Record<LangCode, readonly LangCode[]>> = {
   bg: ['ru', 'uk'],
   ar: ['fa', 'ur', 'ps', 'ckb'],
   fa: ['ur', 'ps', 'ckb'],
   am: ['ti'],
+  fr: ['it', 'pt'],
+  pl: ['lt'],
+  ro: ['tr'],
 };
 
-/** Whether a guess is firm enough to question the language that the user chose. */
-export const mayQuestion = (chosen: LangCode, guess: LangCode, isShort: boolean): boolean =>
-  guess !== chosen && !NEVER_GUESSED.includes(chosen) && !(isShort && FOR_WANT_OF_LETTERS[guess]?.includes(chosen));
+/** In letters, because a long timetable or price list may hold few words. About 300 characters of prose have as many. */
+const SHORT = 220;
+
+const LETTER = /\p{L}/gu;
+const LATIN = /\p{Script=Latin}+/gu;
+
+const contradicts = (chosen: LangCode, guess: LangCode, text: string): boolean =>
+  guess !== chosen && !(UNSURE_WHEN_SHORT[guess]?.includes(chosen) && (text.match(LETTER)?.length ?? 0) < SHORT);
+
+/** Whether the guess at a text is firm enough to question the language that the user chose for it. */
+export function mayQuestion(chosen: LangCode, guess: LangCode, text: string): boolean {
+  if (NEVER_GUESSED.includes(chosen) || !contradicts(chosen, guess, text)) return false;
+  // A letter in Chinese that keeps the English names of clinics can have more Latin letters than others.
+  const rest = text.replace(LATIN, ' ');
+  const guessOfRest = likelyLanguage(rest);
+  return guessOfRest === undefined || contradicts(chosen, guessOfRest, rest);
+}
 
 /**
  * The models in this build, set by scripts/build.ts. A page that offered a

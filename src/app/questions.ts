@@ -8,6 +8,8 @@ import { toAsk, type Numbered, type Place, type Review } from './places.ts';
 
 interface QuestionsInput {
   places: Place[];
+  /** Whether the release rule kept a finding out of these places. */
+  leftOut: boolean;
   reviews: ReadonlyMap<string, Review>;
   context: CardContext;
   files: Record<say.Side, string | undefined>;
@@ -51,7 +53,12 @@ function questionsAsText(input: Omit<QuestionsInput, 'onBack'>): string {
   const texts = (entries: Numbered[]): string[] => entries.map((entry) => questionAsText(entry, input));
   return [
     say.questionsTitle(names.mode),
-    `${say.questionsFrom(names, input.files, input.date)}\n${say.questionsLimits(names.mode)}\n${say.questionsWhenToAsk(names.mode)}`,
+    [
+      say.questionsFrom(names, input.files, input.date),
+      say.questionsLimits(names.mode),
+      ...(input.leftOut ? [say.leftOutHere(names.mode)] : []),
+      say.questionsWhenToAsk(names.mode),
+    ].join('\n'),
     ...texts(asked),
     ...(lessCertain.length > 0 ? [`${say.lessCertain()}\n${say.lessCertainExplained()}`, ...texts(lessCertain)] : []),
     ...(asked.length + lessCertain.length === 0 ? [say.questionsNone(names.mode)] : []),
@@ -103,7 +110,7 @@ export function questionsSheet(input: QuestionsInput): HTMLElement {
   const { names } = input.context;
   const { asked, lessCertain, fine } = toAsk(input.places, input.reviews);
   const any = asked.length + lessCertain.length > 0;
-  const leftOut = say.questionsLeftOut(fine);
+  const markedFine = say.questionsLeftOut(fine);
   const status = el('p', { class: 'questions-status', role: 'status' });
   const copy = async (): Promise<void> => {
     try {
@@ -132,6 +139,7 @@ export function questionsSheet(input: QuestionsInput): HTMLElement {
       'div',
       { class: 'questions-limits' },
       el('p', {}, say.questionsLimits(names.mode)),
+      input.leftOut && el('p', {}, say.leftOutHere(names.mode)),
       el('p', {}, say.questionsWhenToAsk(names.mode)),
     ),
     !any && el('p', {}, say.questionsNone(names.mode)),
@@ -139,6 +147,6 @@ export function questionsSheet(input: QuestionsInput): HTMLElement {
     lessCertain.length > 0 && el('h2', {}, say.lessCertain()),
     lessCertain.length > 0 && el('p', { class: 'questions-less-certain' }, say.lessCertainExplained()),
     lessCertain.length > 0 && listOf(lessCertain),
-    leftOut !== '' && el('p', { class: 'questions-left-out' }, leftOut),
+    markedFine !== '' && el('p', { class: 'questions-left-out' }, markedFine),
   );
 }

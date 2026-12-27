@@ -22,6 +22,8 @@ export interface PaneContent {
   text: string;
   file?: OpenFile | undefined;
   lang?: LangCode | undefined;
+  /** The guess at this text that the user set aside by choosing `lang`. */
+  overruled?: LangCode | undefined;
 }
 
 interface OpenFile extends FileRead {
@@ -38,7 +40,7 @@ const GUESS_AFTER = 250;
 /** Enough to tell a language. Text without spaces, such as a list of codes, takes long to read. */
 const GUESS_FROM = 5000;
 
-/** A longer text shows its language, so only a shorter one is taken for English, or for the language chosen, without a sign. */
+/** A longer text in English shows its language, so only a shorter one is taken for English without a sign. */
 const SHORT = 300;
 
 /** More paragraphs than this would make the page slow, and nobody reads them in a small frame. */
@@ -59,6 +61,8 @@ export class Pane {
   #guess: LangCode | undefined;
   /** True once the user picked a language, which a guess must not undo. */
   #chosen = false;
+  /** What the page took the text for when the user picked a language. That choice was made for this text, so it is not questioned. */
+  #overruled: LangCode | undefined;
   #evidence: Evidence | undefined;
   #timer: ReturnType<typeof setTimeout> | undefined;
   #reading = 0;
@@ -85,7 +89,7 @@ export class Pane {
       'aria-label': say.chooseFileFor(mode, side),
       on: { change: () => this.#picked() },
     });
-    this.#mismatch = el('div', { class: 'pane-mismatch', role: 'alert' });
+    this.#mismatch = el('div', { class: 'pane-mismatch', role: 'status' });
     this.#support = el('p', { class: 'pane-support', id: `${id}-support` });
     this.#error = el('p', { class: 'pane-error', id: `${id}-error`, role: 'alert' });
     this.#sheet = el('div', { class: 'pane-sheet' }, this.#form);
@@ -143,7 +147,7 @@ export class Pane {
   }
 
   content(): PaneContent {
-    return { text: this.#text.value, file: this.#file, lang: this.#chosen ? this.lang : undefined };
+    return { text: this.#text.value, file: this.#file, lang: this.#chosen ? this.lang : undefined, overruled: this.#overruled };
   }
 
   set(content: PaneContent): void {
@@ -151,6 +155,7 @@ export class Pane {
     this.#text.value = content.text;
     this.#file = content.file;
     this.#chosen = content.lang !== undefined;
+    this.#overruled = content.overruled;
     if (this.#language && content.lang !== undefined) this.#language.value = content.lang;
     this.#showError('');
     this.#showSheet();
@@ -201,6 +206,7 @@ export class Pane {
 
   #languagePicked(): void {
     this.#chosen = this.#language?.value !== '';
+    this.#overruled = this.#guessAgain();
     this.#showError('');
     this.#showLanguage();
     void this.#decodeAgain();
@@ -211,10 +217,19 @@ export class Pane {
     return this.#file ? this.#file.input.blocks.map((block) => block.text).join(' ') : this.#text.value;
   }
 
-  #guessNow(): void {
+  /** Also ends the wait for a guess after typing. */
+  #guessAgain(): LangCode | undefined {
     clearTimeout(this.#timer);
+    this.#timer = undefined;
+    this.#guess = this.#file ? this.#file.guess : likelyLanguage(this.#text.value.slice(0, GUESS_FROM));
+    return this.#guess;
+  }
+
+  #guessNow(): void {
+    this.#guessAgain();
     const text = this.#words();
-    this.#guess = this.#file ? this.#file.guess : likelyLanguage(text.slice(0, GUESS_FROM));
+    // The next text is a new one.
+    if (text.trim() === '') this.#overruled = undefined;
     if (this.#language && !this.#chosen) {
       const start = this.#options.side === 'original' && text.length < SHORT ? 'en' : '';
       this.#language.value = this.#listedGuess() ?? start;
@@ -229,14 +244,14 @@ export class Pane {
     return listed ? this.#guess : OTHER_LANGUAGE;
   }
 
-  /** Points to a text that is clearly not in the language chosen for it. The choice stays until the user changes it. */
+  /** Points to a text that came after the choice and is clearly not in that language. The choice stays until the user changes it. */
   #showMismatch(): void {
     const { side } = this.#options;
+    const guess = this.#guess;
     const listed = this.#listedGuess();
     const chosen = this.#chosen ? this.#language?.value : undefined;
-    const isShort = this.#words().length < SHORT;
-    const differs = chosen && listed !== undefined && mayQuestion(chosen, this.#guess!, isShort);
-    const message = differs ? say.otherLanguage(side, this.#guess!, chosen) : undefined;
+    const isNews = chosen && guess !== undefined && guess !== this.#overruled;
+    const message = isNews && mayQuestion(chosen, guess, this.#words().slice(0, GUESS_FROM)) ? say.otherLanguage(side, guess, chosen) : undefined;
     // A message that still holds is left alone, or it would be read out again after every change of the text.
     if (this.#mismatch.firstElementChild?.textContent === message) return;
     this.#mismatch.replaceChildren();
@@ -278,7 +293,6 @@ export class Pane {
   /** Makes a guess that is still waiting, so that 'Compare' finds the language set. */
   settle(): void {
     if (this.#timer !== undefined) this.#guessNow();
-    this.#timer = undefined;
   }
 
   // Files -------------------------------------------------------------------------
@@ -324,6 +338,7 @@ export class Pane {
       if (!isLatest()) return;
       this.#file = { ...read, name: source.name, source };
       this.#text.value = '';
+      this.#overruled = undefined;
       this.#showSheet();
       this.#guessNow();
       this.#options.announce(say.fileRead(source.name, read.input.blocks.length));
@@ -342,7 +357,9 @@ export class Pane {
     if (!file || lang === undefined || lang === file.input.lang) return;
     const read = await readInBackground(file.source, lang).catch(() => undefined);
     if (!read || this.#file !== file) return;
-    this.#file = { ...file, input: read.input };
+    this.#file = { ...file, ...read };
+    // The first guess came from the wrong letters. The user has seen the text and chosen, so the new one asks nothing.
+    this.#overruled = this.#guessAgain();
     this.#showSheet();
   }
 

@@ -170,6 +170,8 @@ export class Results {
     const memory = this.#focused();
     const wasOpen = [...this.#hints].map(([name, { open }]) => ({ name, open }));
     this.#render(session);
+    // Without places there is no list to look at, nor a bar to leave it by.
+    if (session.places.length === 0) this.#views.select(`${session.context.names.mode}-document`);
     for (const { name, open } of wasOpen) this.#hints.get(name)?.toggleAttribute('open', open);
     if (memory) this.#giveBack(memory);
   }

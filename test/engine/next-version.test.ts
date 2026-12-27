@@ -15,6 +15,12 @@ const found = (english: string, lang: string, other: string): string[] =>
   brief((lang === 'en' ? rewrite(english, other) : pairOf(english, lang, other)).findings);
 
 describe('faults of version 0.2.0, kept for the next version of the checks', () => {
+  // Neither the letters of Persian typed on an Arabic keyboard nor accents written one by one are known to it.
+  it('takes Persian typed with the Arabic yeh for Arabic, and Vietnamese with separate accents for Filipino', () => {
+    assert.equal(guessLanguage('لطفاً پيش از ساعت يازده با كلينيك تماس بگيريد.'), 'ar');
+    assert.equal(guessLanguage('Vui lòng đến phòng khám lúc chín giờ sáng thứ năm. Quý vị không được ăn trong sáu giờ trước khi khám. Hãy mang theo danh sách thuốc.'.normalize('NFD')), 'tl');
+  });
+
   // Its list of frequent words has 'de' and 'la' under Romanian and not under Spanish. The page makes up for it in src/app/guess.ts.
   it('takes a short letter in Spanish for Romanian', () => {
     assert.equal(guessLanguage('La reunión de padres de la clase de tercero es el jueves 4 de marzo a las 17:00 en la sala de música de la escuela.'), 'ro');
@@ -39,6 +45,10 @@ describe('faults of version 0.2.0, kept for the next version of the checks', () 
     assert.deepEqual(found(dose, 'es', 'Tome 4 comprimidos 4 veces al día durante 2 semanas.'), []);
     assert.deepEqual(found(dose, 'en', 'Take 4 tablets 4 times a day for 2 weeks.'), []);
     assert.deepEqual(found('Come on 3 March, 10 March and 3 April.', 'fr', 'Venez le 3 mars, le 10 mars et le 10 avril.'), []);
+    // So does one of two equal figures that was left out or added.
+    assert.deepEqual(found(dose, 'es', 'Tome los comprimidos 4 veces al día durante 2 semanas.'), []);
+    assert.deepEqual(found(dose, 'en', 'Take the tablets 4 times a day for 2 weeks.'), []);
+    assert.deepEqual(found('Take 2 tablets 4 times a day.', 'es', 'Tome 2 comprimidos 4 veces al día durante 2 días.'), []);
     // The old figure is reported once nothing else in the sentence answers for it.
     assert.deepEqual(found('Take 2 tablets 4 times a day for 3 weeks.', 'es', 'Tome 4 comprimidos 4 veces al día durante 3 semanas.'), ['strong number changed 2 > 4']);
   });
@@ -49,7 +59,11 @@ describe('faults of version 0.2.0, kept for the next version of the checks', () 
     assert.deepEqual(found('The fine is £1,000.', 'ru', 'Штраф составляет 10 фунтов.'), []);
     assert.deepEqual(found('The fine is £5,000.', 'zh', '罚款为 5 英镑。'), []);
     assert.deepEqual(found('The grant is £5 million.', 'de', 'Der Zuschuss beträgt 5 Pfund.'), []);
-    // Ten times is no such multiplier, and Spanish has a list of them.
+    // A wrong word passes as well, also where it makes the amount too large.
+    assert.deepEqual(found('The grant is £5 million.', 'de', 'Der Zuschuss beträgt 5 Milliarden Pfund.'), []);
+    assert.deepEqual(found('The fee is £5.', 'de', 'Die Gebühr beträgt 5 Millionen Pfund.'), []);
+    // A figure that is too large, ten times too small or in Spanish, which has a list of multipliers, is reported.
+    assert.deepEqual(found('The fee is £5.', 'de', 'Die Gebühr beträgt 500 Pfund.'), ['strong number changed £5 > 500']);
     assert.deepEqual(found('The fine is £1,000.', 'ru', 'Штраф составляет 100 фунтов.'), ['strong number changed £1,000 > 100']);
     assert.deepEqual(found('The fine is £1,000.', 'es', 'La multa es de 10 libras.'), ['strong number changed £1,000 > 10 libras']);
   });
@@ -71,6 +85,9 @@ describe('faults of version 0.2.0, kept for the next version of the checks', () 
     assert.deepEqual(found('Take 10 mg once a week.', 'es', 'Tome 10 mg una vez al día.'), []);
     assert.deepEqual(found('Take 10 mg once a week.', 'en', 'Take 10 mg once a day.'), []);
     assert.deepEqual(found('The rent is £120 per week.', 'es', 'El alquiler es de 120 £ al mes.'), []);
+    assert.deepEqual(found('Take it once a day.', 'es', 'Tómelo dos veces al día.'), []);
+    assert.deepEqual(found('Take it twice a day.', 'en', 'Take it once a day.'), []);
+    assert.deepEqual(found('Take it every 6 hours.', 'es', 'Tómelo cada 8 horas.'), ['strong number changed 6 > 8']);
     assert.deepEqual(found('Take it for 2 weeks.', 'es', 'Tómelo durante 2 días.'), ['strong number changed 2 weeks > 2 días (unit-differs)']);
   });
 
@@ -93,6 +110,12 @@ describe('faults of version 0.2.0, kept for the next version of the checks', () 
     assert.deepEqual(found('Take half a tablet at bedtime.', 'en', 'Take one tablet at bedtime.'), []);
     assert.deepEqual(found('Take one tablet at bedtime.', 'en', 'Take half a tablet at bedtime.'), []);
     assert.deepEqual(found('Take half a tablet at bedtime.', 'en', 'Take two tablets at bedtime.'), ['strong number changed half > two']);
+    // Outside English, no word for 'half' is known.
+    assert.deepEqual(found('Take two tablets at bedtime.', 'es', 'Tome medio comprimido al acostarse.'), []);
+    // 'One' and 'two' are compared where the words of a language for them are known.
+    assert.deepEqual(found('Take one tablet at bedtime.', 'es', 'Tome dos comprimidos al acostarse.'), ['weak number changed one > dos']);
+    assert.deepEqual(found('Take one tablet at bedtime.', 'de', 'Nehmen Sie zwei Tabletten vor dem Schlafen.'), []);
+    assert.deepEqual(found('Take half a tablet at bedtime.', 'hi', 'सोते समय दो गोलियाँ लें।'), []);
   });
 
   it.todo("compares 'half' with 'one'");

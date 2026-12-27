@@ -74,6 +74,8 @@ function measured({ mode, lang, checks, evidence }: LimitsInput): HTMLElement[] 
 function unchecked({ mode, lang, checks, evidence }: LimitsInput): string[] {
   const off = checks.filter(didRun).flatMap(({ check, basis }): string[] => {
     if (displayOf(evidence, lang, { check, basis }) === 'off') return [say.checkSwitchedOff(check, lang)];
+    // The English version leaves in doubt what only the word list found, which then counts as the list did in the tests.
+    if (check === 'negation' && basis === 'back-translation' && displayOf(evidence, lang, { check, basis: 'rules' }) === 'off') return [say.wordListSwitchedOff(lang)];
     const hints = displayOf(evidence, lang, { check, basis, strength: 'weak' });
     return hints === 'off' ? [say.hintsSwitchedOff(check, lang, mode)] : [];
   });

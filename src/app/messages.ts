@@ -252,7 +252,7 @@ export function languageProblem(problem: LanguageProblem, mode: Mode): string {
   if (problem.kind === 'unknown') {
     return `Choose the language of ${role(mode, problem.side)}. The page cannot tell it from this text.`;
   }
-  if (problem.kind === 'both-english') return 'Both versions are in English, so they belong under Rewrite.';
+  if (problem.kind === 'both-english') return 'English is set for both versions. If that is right, they belong under Rewrite. If not, change the language of one of them.';
   return `${capital(role(mode, problem.side))} looks like ${languageName(problem.lang)}. The checks for rewrites read English only.`;
 }
 
@@ -279,7 +279,7 @@ export const nothingCertain = (mode: Mode): string =>
 
 /** Without a count or a list, which would bring back the hints that the release rule keeps out. */
 export const leftOutHere = (mode: Mode): string =>
-  `Findings of a less certain kind were left out, because in tests they were false too often in ${mode === 'translation' ? 'this language' : 'rewrites'}.`;
+  `Some findings are not shown, because in tests findings of their kind were false too often in ${mode === 'translation' ? 'this language' : 'rewrites'}.`;
 
 /**
  * How much the checks leave unseen, said wherever a short list could reassure. The share comes from
@@ -690,13 +690,14 @@ export function notRun({ check, reason }: CheckRun, lang: LangCode, hasModel: bo
 export const checkSwitchedOff = (check: CheckId, lang: LangCode): string =>
   `${capital(CHECKS_OFFERED[check])}. In tests, this check raised too many false flags in ${languageName(lang)}, so its results are left out.`;
 
-/** Checks that set one fact against another, and are less sure of one that stands alone. */
-const FACT_FOR_FACT: readonly CheckId[] = ['number', 'date', 'time', 'link'];
+/** For findings that the word list alone gives, where the English version is read as well. */
+export const wordListSwitchedOff = (lang: LangCode): string =>
+  `Negatives that only the word list finds, and not the English version. In tests, they were false too often in ${languageName(lang)}, so they are left out.`;
 
 /** For a check that is shown without the hints that it gives. */
 export function hintsSwitchedOff(check: CheckId, lang: LangCode, mode: Mode): string {
-  const which = FACT_FOR_FACT.includes(check) ? 'that are missing or added, with no other in their place' : 'that the check is less sure of';
-  return `${capital(CHECKS_OFFERED[check])} ${which}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
+  const such = check === 'number' ? ', such as those missing or added with no other in their place, and amounts that may have been put into other units' : '';
+  return `${capital(CHECKS_OFFERED[check])} that the check is less sure of${such}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
 }
 
 export const onlyWholeParagraphs = (): string =>
@@ -707,11 +708,14 @@ export function neverChecked(mode: Mode, lang: LangCode, reads: { limits: boolea
   const name = lang === OTHER_LANGUAGE ? 'this language' : languageName(lang);
   return [
     'Names, tone, fluency, wrong words, and who is to do what.',
-    'Conditions such as ‘only if’ and ‘provided that’, and how often something happens or is paid, as in ‘once a week’ and ‘per month’.',
+    'Conditions such as ‘only if’ and ‘provided that’.',
+    'The period of a rate, as in ‘once a week’ for ‘once a day’ or ‘per month’ for ‘per week’, and ‘once’ in place of ‘twice’ or the reverse.',
     ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
-    'A figure repeated in place of another that stands twice in the sentence, as in ‘4 tablets 4 times a day for 2 weeks’ for ‘2 tablets 4 times a day for 2 weeks’.',
-    'The order of the groups of digits in a telephone number or a reference number, the signs < and >, and ‘half’ in place of ‘one’ or the reverse.',
-    ...(reads.multipliers ? [] : [`Amounts 100, 1,000 or a million times too small in ${name}, where the page cannot read words such as ‘thousand’.`]),
+    'One of two equal figures, dates or times in a sentence, if it is left out, added, or replaced by another that the sentence also holds, as in ‘4 tablets 4 times a day for 2 weeks’ for ‘2 tablets 4 times a day for 2 weeks’.',
+    `The order of the groups of digits in a telephone number or a reference number, the signs < and >, and ${mode === 'translation' ? '‘half’, ‘one’ and ‘two’ in words, which can pass for one another' : '‘half’ in place of ‘one’ or the reverse'}.`,
+    ...(reads.multipliers
+      ? []
+      : [`Words such as ‘thousand’ and ‘million’ in ${name}, which the page cannot read. An amount with the wrong word can pass, and so can one that is 100, 1,000 or a million times too small.`]),
     ...(reads.limits
       ? []
       : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${name}.`]),

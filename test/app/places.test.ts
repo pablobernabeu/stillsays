@@ -27,9 +27,14 @@ describe('which findings are main ones', () => {
   test('what the release rule keeps out is noticed, and nothing else is', () => {
     const hintsOff = ({ strength }: Finding) => (strength === 'weak' ? 'off' : 'main');
     assert.equal(placesOf(comparison([weak, strong]), new Map(), hintsOff).length, 1);
-    assert.equal(leavesOut(comparison([weak, strong]), hintsOff), true);
-    assert.equal(leavesOut(comparison([strong]), hintsOff), false);
-    for (const shown of ['main', 'hint', 'untested', 'unknown'] as const) assert.equal(leavesOut(comparison([weak, strong]), () => shown), false, shown);
+    assert.equal(leavesOut(comparison([weak, strong]), hintsOff, []), true);
+    assert.equal(leavesOut(comparison([strong]), hintsOff, []), false);
+    for (const shown of ['main', 'hint', 'untested', 'unknown'] as const) assert.equal(leavesOut(comparison([weak, strong]), () => shown, []), false, shown);
+  });
+
+  test('a finding that stays in the list because of a mark is not left out', () => {
+    const marked = placesOf(comparison([weak]), new Map(), () => 'hint');
+    assert.equal(leavesOut(comparison([weak]), () => 'off', marked), false);
   });
 
   test('a check keeps its place when the test results could not be loaded', () => {

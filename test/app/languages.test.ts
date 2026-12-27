@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { lexiconFor, lexiconLanguages } from '../../src/engine/lexicon/index.ts';
 import { guessLanguage, textDirection } from '../../src/engine/index.ts';
+import { likelyLanguage } from '../../src/app/guess.ts';
 import type { Evidence, LanguageStatus } from '../../src/engine/types.ts';
 import { languageProblem, listedLanguages, mayQuestion, readsLimits, readsMultipliers, supportFor, supportLevel, WITH_MODEL, WORD_LISTS } from '../../src/app/languages.ts';
 import { languageName } from '../../src/app/messages.ts';
@@ -92,24 +93,46 @@ describe('one code for each language', () => {
 
 describe('a language chosen by hand', () => {
   test('is questioned where the text looks like another one', () => {
-    for (const [chosen, guess] of [['es', 'pt'], ['uk', 'ru'], ['ar', 'fa'], ['bg', 'uk']] as const) assert.equal(mayQuestion(chosen, guess, true), true, chosen);
-    assert.equal(mayQuestion('pl', 'pl', false), false);
-    for (const chosen of ['cs', 'und']) assert.equal(mayQuestion(chosen, 'pl', false), false, chosen);
+    for (const [chosen, text] of [
+      ['es', 'Tem de pagar no próprio dia. A escola vai enviar uma carta para a sua família antes da visita.'],
+      ['uk', 'Вы должны прийти в четверг.'],
+      ['ar', 'لطفاً پیش از پنجشنبه با کلینیک تماس بگیرید.'],
+      ['zh', 'Please bring this letter with you to the clinic, and call us if you are not able to come.'],
+    ] as const) {
+      const guess = likelyLanguage(text)!;
+      assert.notEqual(guess, chosen);
+      assert.equal(mayQuestion(chosen, guess, text), true, `${guess} under ${chosen}`);
+    }
+    assert.equal(mayQuestion('pl', 'pl', 'Prosimy o telefon.'), false);
+    for (const chosen of ['cs', 'und']) assert.equal(mayQuestion(chosen, 'pl', 'Prosimy o telefon.'.repeat(30)), false, chosen);
   });
 
-  test('is not questioned by a short text that only lacks the letters of that language', () => {
+  test('is not questioned where most letters belong to English names in a text of another script', () => {
+    const text = '请携带预约信。地点：Department of Cardiology, The Riverside Hospital for Women and Children, 25 Mill Lane.';
+    assert.equal(likelyLanguage(text), 'en');
+    assert.equal(mayQuestion('zh', 'en', text), false);
+    assert.equal(mayQuestion('es', 'en', text), true);
+  });
+
+  test('is not questioned by a short text whose signs another language shares', () => {
     for (const [chosen, text] of [
       ['ru', 'Оплатите счет до 5 мая.'],
       ['uk', 'Оплатити до 5 травня.'],
       ['ps', 'د ماشومانو کتابتون بند دی.'],
       ['ckb', 'نووسینگە دووشەممە داخراوە.'],
       ['ti', 'ናብ ሓኪም ደውሉ።'],
+      ['lt', 'Gerkite po vieną tabletę per dieną.'],
+      ['pt', 'Você precisa tomar três comprimidos por mês. O bebê já tem um ano.'],
     ] as const) {
-      const guess = guessLanguage(text)!;
+      const guess = likelyLanguage(text)!;
       assert.notEqual(guess, chosen);
-      assert.equal(mayQuestion(chosen, guess, true), false, chosen);
-      assert.equal(mayQuestion(chosen, guess, false), true, chosen);
+      assert.equal(mayQuestion(chosen, guess, text), false, chosen);
+      assert.equal(mayQuestion(chosen, guess, text.repeat(30)), true, chosen);
     }
+    // A timetable is long, and still holds few letters.
+    const timetable = 'Понедельник 9:00-13:00, 14:00-17:00, тел. 0114 496 0321, доб. 11. '.repeat(6);
+    assert.equal(likelyLanguage(timetable), 'bg');
+    assert.equal(mayQuestion('ru', 'bg', timetable), false);
   });
 });
 

@@ -212,10 +212,12 @@ export class Tool {
     return this.#kept.filter(({ review }) => isMarked(review));
   }
 
-  /** Moves everything that is kept to a new comparison. */
+  /** Moves everything that is kept to a new comparison, whose list of places is then complete. */
   #settle(session: Session): void {
-    const { places, reviews, loose, dropped } = settle(this.#kept, session.places, session.context.comparison);
-    Object.assign(session, { places, reviews, loose, dropped });
+    const { comparison } = session.context;
+    const { places, reviews, loose, dropped } = settle(this.#kept, session.places, comparison);
+    const leftOut = leavesOut(comparison, this.#shownAs(session.foreign), places);
+    Object.assign(session, { places, reviews, loose, dropped, leftOut });
   }
 
   // Comparing ---------------------------------------------------------------------
@@ -324,11 +326,11 @@ export class Tool {
     const foreign = langs.original === 'en' ? langs.other : langs.original;
     const session: Session = {
       places: placesOf(comparison, links, this.#shownAs(foreign)),
-      leftOut: leavesOut(comparison, this.#shownAs(foreign)),
       foreign,
       reviews: new Map(),
       loose: [],
       dropped: 0,
+      leftOut: false,
       example: this.#showsExample() ? this.#example : undefined,
       context: {
         comparison,
@@ -430,6 +432,7 @@ export class Tool {
         session &&
         questionsSheet({
           places: session.places,
+          leftOut: session.leftOut,
           reviews: session.reviews,
           context: session.context,
           files: { original: this.#panes.original.fileName, other: this.#panes.other.fileName },
