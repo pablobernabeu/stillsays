@@ -42,9 +42,9 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 
 /**
  * Puts a field for the user's own words into a form that asks the browser not
- * to keep them. Microsoft Edge 159 wrote notes, and texts of fewer than 1,024
- * characters, to the user's profile in plain text once the page was closed,
- * even where the field said `autocomplete="off"`. It kept nothing from a field
+ * to save them. Microsoft Edge 159 wrote notes and texts of fewer than 1,024
+ * characters to the user's profile in plain text once the page was closed,
+ * even where the field said `autocomplete="off"`. It saved nothing from a field
  * that stood in a form with `autocomplete="off"` from the start, before the
  * field was put into the page. A form added around the field later did not
  * help. No standard promises any of this, so it needs testing again with new

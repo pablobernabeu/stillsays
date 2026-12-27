@@ -155,7 +155,7 @@ export function startCheckPage(): void {
     event.preventDefault();
     focusOn(need('main'));
   });
-  // The page stores nothing, so texts, marks and notes would be gone with the page. The browser asks first.
+  // The page does not store texts, marks or notes, so they would be gone with it. The browser asks first.
   addEventListener('beforeunload', (event) => {
     if ([...tools.values()].some(({ holdsWork }) => holdsWork)) event.preventDefault();
   });

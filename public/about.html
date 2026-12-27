@@ -66,7 +66,7 @@
       <p>In a <a href="evidence.html#chatbot">small test</a>, a general chatbot pointed to more than StillSays did, including wrong words, which StillSays cannot see. The chatbot receives the text, and StillSays does not send it anywhere. StillSays is for texts that may not be sent to such a service, for offices where one is not allowed, and for a check that gives the same answer every time, with published error rates. If your text is not confidential, using both is better than using either.</p>
 
       <h2 id="privacy">Privacy, and a way to test it</h2>
-      <p>Your documents stay on your computer. The site has no server that could receive them, no account, no cookies and no visitor statistics, and it stores nothing in your browser until you ask. If you choose the light or dark theme, or switch between Translation and Rewrite, the browser remembers the choice until you close the window or tab. If you ask for a translation into English, the model for that language is kept so that it need not be downloaded again. A copy of the site itself is kept only if you ask for one, as described under <a href="#offline">Without a connection</a>.</p>
+      <p>Your documents stay on your computer. The site has no server that could receive them, no account, no cookies and no visitor statistics, and it stores nothing in your browser until you ask. If you choose the light or dark theme, or switch between Translation and Rewrite, the browser remembers the choice until you close the window or tab. If you ask for a translation into English, the model for that language is kept so that it need not be downloaded again. A copy of the site itself is kept only if you ask for one, as described under <a href="#offline">Without a connection</a>. Your browser may save what you type for its own purposes, as described under <a href="#browser">Text saved by the browser</a>.</p>
       <p>You need not take that on trust.</p>
       <ol class="steps-list">
         <li>Open the first page and wait a few seconds.</li>
@@ -74,8 +74,19 @@
         <li>Compare two documents. Everything works as before, and with the connection off nothing can leave the computer.</li>
       </ol>
       <p>For a technical check, the page carries a security policy that allows connections to its own site only, and the network panel of the browser shows every request.</p>
-      <p>The browser itself is another matter. It may keep what you type or paste into a page, in files of its own on your computer. Microsoft Edge did so with short texts and notes on this site. The site now asks it not to, and in a test on 24 December 2026 Edge kept nothing, but a later version may, and no other browser has been tested. On a shared computer, use a private window, which avoids this in Edge.</p>
       <p>The site is hosted by GitHub Pages. As with any website, GitHub sees the internet address of a computer that opens a page. It does not see what you type there.</p>
+
+      <h2 id="browser">Text saved by the browser</h2>
+      <p>A browser may save what you type or paste into a page, in files of its own on your computer. Microsoft Edge did this with notes and with texts of up to about 1,000 characters, such as a short letter. The site now asks Edge not to save them, and Edge saved nothing in tests on 27 December 2026. A later version of Edge may behave differently, and other browsers have not been tested.</p>
+      <p>On a computer that other people use, open this site in a private window. In Edge, open the menu with the three dots and choose ‘New InPrivate window’. Close the window when you have finished.</p>
+      <p>If you used this site in Edge on or before 27 December 2026, notes and texts from those visits may still be saved. If you are signed in to Edge and sync is on, Microsoft says that it also stores saved form entries on its servers. To delete them:</p>
+      <ol class="steps-list">
+        <li>In Edge, open the menu with the three dots and choose ‘Settings’, then ‘Privacy, search, and services’, then ‘Clear browsing data’.</li>
+        <li>Next to ‘Clear browsing data now’, press ‘Choose what to clear’. Under ‘Time range’, choose ‘All time’.</li>
+        <li>Tick ‘Browsing history’ and ‘Autofill form data’, and untick everything that you want to keep. Then press ‘Clear now’.</li>
+        <li>Close Edge, open it again and close it once more. In the tests, the last notes were gone only after this step.</li>
+      </ol>
+      <p>These steps also delete your browsing history and everything else that Edge has saved for filling in forms, including payment cards. If sync is on, they are deleted on your other devices too.</p>
 
       <h2 id="offline">Without a connection</h2>
       <p>If you ask, the site keeps a copy of its own files in your browser, so that its pages open and work without a connection. The copy holds nothing of yours, and you can remove it here at any time. With the copy, the translation into English also works without a connection once the model for the language has been downloaded.</p>
