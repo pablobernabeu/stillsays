@@ -78,6 +78,8 @@ const SHORT = 220;
 
 const LETTER = /\p{L}/gu;
 const LATIN = /\p{Script=Latin}+/gu;
+/** Names of two words or more, such as 'Department of Cardiology'. */
+const NAMES = /(?<![\p{L}’'-])\p{Lu}[\p{L}’'-]*(?:\s+(?:of|the|for|and|\p{Lu}[\p{L}’'-]*))+/gu;
 
 const contradicts = (chosen: LangCode, guess: LangCode, text: string): boolean =>
   guess !== chosen && !(UNSURE_WHEN_SHORT[guess]?.includes(chosen) && (text.match(LETTER)?.length ?? 0) < SHORT);
@@ -85,10 +87,17 @@ const contradicts = (chosen: LangCode, guess: LangCode, text: string): boolean =
 /** Whether the guess at a text is firm enough to question the language that the user chose for it. */
 export function mayQuestion(chosen: LangCode, guess: LangCode, text: string): boolean {
   if (NEVER_GUESSED.includes(chosen) || !contradicts(chosen, guess, text)) return false;
-  // A letter in Chinese that keeps the English names of clinics can have more Latin letters than others.
-  const rest = text.replace(LATIN, ' ');
-  const guessOfRest = likelyLanguage(rest);
-  return guessOfRest === undefined || contradicts(chosen, guessOfRest, rest);
+  // One word of Pashto or a Ukrainian name can decide the guess at a whole letter in Arabic or Russian, but not at both halves of it.
+  const middle = text.indexOf(' ', text.length / 2);
+  if (middle > 0 && [text.slice(0, middle), text.slice(middle)].some((half) => likelyLanguage(half) === chosen)) return false;
+  // Translated letters keep the English names of clinics, and one in Chinese can then have more Latin letters than others.
+  const agreesWithout = (names: RegExp, ifUnsure: boolean): boolean => {
+    const rest = text.replace(names, ' ');
+    const again = likelyLanguage(rest);
+    // A text all in capitals is not a name, and nothing is left of it here.
+    return again === undefined ? ifUnsure && /\p{L}/u.test(rest) : !contradicts(chosen, again, rest);
+  };
+  return !agreesWithout(LATIN, false) && !(guess === 'en' && agreesWithout(NAMES, true));
 }
 
 /**

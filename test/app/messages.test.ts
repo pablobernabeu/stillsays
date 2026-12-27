@@ -156,11 +156,11 @@ describe('a finding in words', () => {
 
   test('says what is never checked, and more where the word lists are short', () => {
     const [all, some, none] = [{ limits: true, multipliers: true }, { limits: false, multipliers: true }, { limits: false, multipliers: false }];
-    assert.doesNotMatch(say.neverChecked('translation', 'es', all).join('\n'), /Days of the week|times too small/);
+    assert.doesNotMatch(say.neverChecked('translation', 'es', all).join('\n'), /Days of the week|times smaller/);
     const somali = say.neverChecked('translation', 'so', some).join('\n');
     assert.match(somali, /^Days of the week.* in Somali\.$/m);
-    assert.doesNotMatch(somali, /times too small/);
-    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Words such as ‘thousand’ and ‘million’ in Russian, which the page cannot read\. .* times too small\.$/m);
+    assert.doesNotMatch(somali, /times smaller/);
+    assert.match(say.neverChecked('translation', 'ru', none).join('\n'), /^Words such as ‘thousand’ and ‘million’ in Russian, which the page cannot read\. .* times smaller than in the English\.$/m);
     assert.match(say.neverChecked('translation', 'und', none).join('\n'), /‘million’ in this language, /);
   });
 
@@ -171,6 +171,8 @@ describe('a finding in words', () => {
         assert.equal(lines.filter((line) => line.includes(part)).length, 1, `${mode}: ${part}`);
       }
       assert.equal(lines.some((line) => line.includes('changed places')), mode === 'translation');
+      // In English, a comma can only mark thousands.
+      assert.equal(lines.some((line) => line.includes('‘5.000’')), mode === 'translation');
       // Between two English texts, 'half' in place of 'two' is reported.
       assert.equal(lines.some((line) => line.includes('‘one’ and ‘two’ in words')), mode === 'translation');
       for (const line of lines) assert.match(line, /^[A-Z].*\.$/);
@@ -326,10 +328,10 @@ describe('the promise', () => {
       say.hintsSwitchedOff('number', 'fa', 'translation'),
       'Numbers that the check is less sure of, such as those missing or added with no other in their place, and amounts that may have been put into other units. In tests, such hints were false too often in Persian, so they are left out.',
     );
-    assert.match(say.hintsSwitchedOff('passage', 'hi', 'translation'), /^Missing passages that the check is less sure of\. .* in Hindi, so they are left out\.$/);
+    assert.match(say.hintsSwitchedOff('passage', 'hi', 'translation'), /^Added or missing passages that the check is less sure of\. .* in Hindi, so they are left out\.$/);
     assert.equal(
       say.wordListSwitchedOff('ar'),
-      'Negatives that only the word list finds, and not the English version. In tests, they were false too often in Arabic, so they are left out.',
+      'Negatives that only the word list is sure of, and not the English version. In tests, they were false too often in Arabic, so they are left out.',
     );
     assert.match(say.hintsSwitchedOff('obligation', 'en', 'rewrite'), /^Obligation words that the check is less sure of\. .* in English rewrites,/);
   });

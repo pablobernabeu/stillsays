@@ -94,6 +94,18 @@ test.describe('with the Spanish model', () => {
     await expect(results(page).getByText('La puerta está cerrada el domingo.')).toBeVisible();
   });
 
+  test('the list comes into view when the English brings the first place', async ({ page }) => {
+    await translatesAs(page, 'The visit takes about 45 minutes.');
+    await page.goto('./');
+    await page.getByLabel('Language of the translation').selectOption('es');
+    await compare(page, { original: 'The visit takes about 45 minutes. We can arrange an interpreter for you.', other: 'La visita dura unos 45 minutos.' });
+    await expect(places(page)).toHaveCount(0);
+    await translate(page, 'Spanish');
+    await expect(heading(page)).toHaveText('1 place to look at');
+    await expect(places(page).first()).toBeVisible();
+    await expect(places(page).first()).toContainText('We can arrange an interpreter for you.');
+  });
+
   test('what only a word list finds is named when the tests rule the list out', async ({ page }) => {
     const evidence = JSON.parse(readFileSync(FIXTURE, 'utf8'));
     evidence.languages.find(({ lang }: { lang: string }) => lang === 'es').display.negation.rules = 'off';
@@ -108,7 +120,7 @@ test.describe('with the Spanish model', () => {
     await expect(results(page).locator('.limits')).toContainText('this check raised too many false flags in Spanish');
     await translate(page, 'Spanish');
     await expect(heading(page)).toHaveText(certain);
-    await expect(results(page).locator('.limits')).toContainText('Negatives that only the word list finds, and not the English version.');
+    await expect(results(page).locator('.limits')).toContainText('Negatives that only the word list is sure of, and not the English version.');
   });
 
   const faults: [reason: string, code: string, message: string][] = [

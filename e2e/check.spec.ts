@@ -45,7 +45,8 @@ test('a pair without findings gets the agreed sentence and still the limits', as
   await expect(results(page)).toContainText('something left out, the checks pointed to only about 1 in 4.');
   await expect(page.getByRole('heading', { name: 'Errors that these checks miss' })).toBeVisible();
   await expect(results(page)).toContainText('checked by a qualified translator who did not make it');
-  await expect(results(page)).not.toContainText('times too small');
+  await expect(results(page)).not.toContainText('times smaller than in the English');
+  await expect(results(page)).toContainText('A figure such as ‘5.000’ or ‘5,000’ in Spanish beside ‘5’ in the English');
   await expect(results(page)).toContainText('Headers and footers of Word files');
   await expect(results(page)).toContainText('Decimals written with a raised dot');
 });
@@ -74,6 +75,10 @@ test('hints that the tests rule out in a language are left out, and the results 
   await expect(heading(page)).toHaveText('1 place to look at');
   await results(page).getByRole('button', { name: 'Questions for your translator' }).click();
   await expect(page.locator('.questions-limits')).toContainText(leftOut);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copy as text' }).click();
+  await expect(page.getByText('The questions were copied.')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(leftOut);
   await page.getByRole('button', { name: 'Back to the results' }).click();
 
   // Where nothing was left out, only the list of what is not checked names the hints.
@@ -309,15 +314,21 @@ test.describe('a text in another language than the one chosen by hand', () => {
     await expect(language).toHaveValue('es');
     await page.waitForTimeout(400);
     await expect(page.getByText('looks like')).toHaveCount(0);
-    // The next text is a new one.
+    // The same text after a small change, and then two new ones, the first in the language that was guessed before.
+    await pane(page, 'translation').fill(`${other} Obrigado.`);
+    await page.waitForTimeout(400);
+    await expect(page.getByText('looks like')).toHaveCount(0);
+    await pane(page, 'translation').fill('O dentista atende às segundas-feiras. Leve o cartão de saúde e não coma nada antes.');
+    await expect(page.getByText(message)).toBeVisible();
     await pane(page, 'translation').fill(POLISH.other);
     await expect(page.getByText('The translation looks like Polish, but Spanish is chosen.')).toBeVisible();
   });
 
+  // In Windows-1253, a Greek letter stands 0x2D0 below its place in Unicode. Without a language, the file reads as Cyrillic.
+  const greek = 'Το ραντεβο σας ειναι στις 14 Απριλιου στις 9.30. Μην φατε τιποτα για 6 ωρες πριν απο την εξεταση και φερτε αυτη την επιστολη.';
+  const bytes = Buffer.from([...greek].map((letter) => (letter > '\u0370' ? letter.charCodeAt(0) - 0x2d0 : letter.charCodeAt(0))));
+
   test('is not pointed out in an old file that was read again in the language chosen', async ({ page }) => {
-    // In Windows-1253, a Greek letter stands 0x2D0 below its place in Unicode. Without a language, the file reads as Cyrillic.
-    const greek = 'Το ραντεβο σας ειναι στις 14 Απριλιου στις 9.30. Μην φατε τιποτα για 6 ωρες πριν απο την εξεταση και φερτε αυτη την επιστολη.';
-    const bytes = Buffer.from([...greek].map((letter) => (letter > '\u0370' ? letter.charCodeAt(0) - 0x2d0 : letter.charCodeAt(0))));
     await page.locator('#translation-other-file').setInputFiles({ name: 'epistoli.txt', mimeType: 'text/plain', buffer: bytes });
     const text = page.getByRole('region', { name: 'Text of epistoli.txt' });
     await expect(text).toBeVisible();
@@ -326,6 +337,38 @@ test.describe('a text in another language than the one chosen by hand', () => {
     await expect(text).toContainText('Το ραντεβο σας ειναι στις 14 Απριλιου');
     await page.waitForTimeout(400);
     await expect(page.getByText('looks like')).toHaveCount(0);
+  });
+
+  test('decides about the letters of an old file, even when it is chosen before the file is read', async ({ page }) => {
+    const text = page.getByRole('region', { name: 'Text of epistoli.txt' });
+    const list = await page.getByLabel('Language of the translation').elementHandle();
+    // Both events come in one go, before the worker can answer.
+    await page.locator('#translation-other-file').evaluate(
+      (input: HTMLInputElement, [select, codes]) => {
+        const files = new DataTransfer();
+        files.items.add(new File([new Uint8Array(codes)], 'epistoli.txt', { type: 'text/plain' }));
+        input.files = files.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        (select as HTMLSelectElement).value = 'el';
+        select!.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+      [list, [...bytes]] as const,
+    );
+    await expect(text).toContainText('Το ραντεβο σας ειναι στις 14 Απριλιου');
+    await expect(page.getByText('looks like')).toHaveCount(0);
+  });
+
+  test('decides about the letters of an old file by the last of two quick choices', async ({ page }) => {
+    await page.locator('#translation-other-file').setInputFiles({ name: 'epistoli.txt', mimeType: 'text/plain', buffer: bytes });
+    const text = page.getByRole('region', { name: 'Text of epistoli.txt' });
+    await expect(text).toBeVisible();
+    await page.getByLabel('Language of the translation').evaluate((select: HTMLSelectElement) => {
+      for (const lang of ['de', 'el']) {
+        select.value = lang;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    await expect(text).toContainText('Το ραντεβο σας ειναι στις 14 Απριλιου');
   });
 });
 

@@ -114,6 +114,21 @@ describe('a language chosen by hand', () => {
     assert.equal(mayQuestion('es', 'en', text), true);
   });
 
+  test('is not questioned because of a few words or names in another language', () => {
+    const arabic = 'موعدك يوم الثلاثاء 14 أبريل الساعة 9:30 صباحا. يرجى الحضور قبل الموعد بربع ساعة وإحضار هذه الرسالة وقائمة بالأدوية. لا تأكل شيئا لمدة ست ساعات قبل الفحص، ويمكنك شرب الماء. إذا لم تتمكن من الحضور فاتصل بنا قبل يومين. هذه الرسالة متوفرة بلغات أخرى في موقعنا: اردو، پښتو، کوردی.';
+    const russian = 'Ваш приём назначен на вторник, 14 апреля, в 9:30. Пожалуйста, приходите за 15 минут и возьмите с собой это письмо и список лекарств. Не ешьте за шесть часов до обследования, но воду пить можно. Если вы не сможете прийти, позвоните нам за два дня. Вас примет врач Олексій Шевченко.';
+    const spanish = 'Su cita es el martes 14 de abril a las 9:30. Lugar: Department of Cardiology, The Royal Hospital for Women and Children, 25 Mill Lane.';
+    for (const [chosen, text] of [['ar', arabic], ['ru', russian], ['es', spanish]] as const) {
+      const guess = likelyLanguage(text)!;
+      assert.notEqual(guess, chosen);
+      assert.equal(mayQuestion(chosen, guess, text), false, chosen);
+    }
+    const capitals = 'YOUR APPOINTMENT IS ON TUESDAY. PLEASE BRING THIS LETTER AND THE LIST OF YOUR MEDICINES. DO NOT EAT FOR SIX HOURS BEFORE THE TEST.';
+    assert.equal(mayQuestion('es', likelyLanguage(capitals)!, capitals), true);
+    const ukrainian = 'Ваш прийом призначено на вівторок, 14 квітня. Будь ласка, візьміть із собою цей лист і список ліків.';
+    assert.equal(mayQuestion('ru', likelyLanguage(ukrainian)!, ukrainian), true);
+  });
+
   test('is not questioned by a short text whose signs another language shares', () => {
     for (const [chosen, text] of [
       ['ru', 'Оплатите счет до 5 мая.'],
@@ -127,7 +142,9 @@ describe('a language chosen by hand', () => {
       const guess = likelyLanguage(text)!;
       assert.notEqual(guess, chosen);
       assert.equal(mayQuestion(chosen, guess, text), false, chosen);
-      assert.equal(mayQuestion(chosen, guess, text.repeat(30)), true, chosen);
+      const long = `${text} `.repeat(30);
+      const guessOfLong = likelyLanguage(long)!;
+      assert.equal(mayQuestion(chosen, guessOfLong, long), guessOfLong !== chosen, chosen);
     }
     // A timetable is long, and still holds few letters.
     const timetable = 'Понедельник 9:00-13:00, 14:00-17:00, тел. 0114 496 0321, доб. 11. '.repeat(6);

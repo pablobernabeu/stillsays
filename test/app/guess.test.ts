@@ -38,6 +38,23 @@ describe('the guess at the language', () => {
     assert.equal(likelyLanguage('توجد العيادة بجانب مقهى پاپا وپيتزا پيزانو في المدينة القديمة، والزيارة مجانية لكل عائلة في المنطقة.'), 'ar');
   });
 
+  test('does not take Spanish notices with several ‘no’ for Portuguese', () => {
+    assert.equal(likelyLanguage('No coma nada durante las 6 horas anteriores. Si no puede venir, llame a la clínica. No se permite aparcar en la entrada.'), undefined);
+    assert.equal(likelyLanguage('Si no puede acudir, avísenos al menos 48 horas antes de la cita. Si no se presenta sin avisarnos, es posible que no podamos ofrecerle otra cita.'), 'es');
+    assert.equal(likelyLanguage('Não coma nada no dia do exame. Se não puder vir, ligue para a clínica.'), 'pt');
+    assert.equal(likelyLanguage('Por favor, espere no carro. Os documentos devem ser entregues no hospital.'), 'pt');
+    // Too few signs are left without the 'no', and Spanish would be wrong.
+    assert.notEqual(likelyLanguage('A clínica fica no centro. Traga os exames. A visita demora 45 minutos.'), 'es');
+    assert.equal(likelyLanguage('A clínica fica no terceiro andar, ao lado da farmácia. O estacionamento é gratuito.'), 'pt');
+  });
+
+  test('takes everyday words of Hindi for Hindi, and leaves Marathi and Nepali alone', () => {
+    assert.equal(likelyLanguage('आपकी मुलाकात मंगलवार 14 अप्रैल को सुबह 9:30 बजे है। शनिवार को दफ़्तर बंद होते हैं।'), 'hi');
+    assert.equal(likelyLanguage('यह दवा हर छ घंटे में लें।'), 'hi');
+    assert.equal(likelyLanguage('तुमची भेट मंगळवारी आहे. कृपया वेळेवर या आणि हे पत्र आणा. हे पत्र हिंदी में उपलब्ध है.'), 'mr');
+    assert.equal(likelyLanguage('तपाईंको भेट मंगलबार छ। कृपया यो पत्र ल्याउनुहोस्।'), 'ne');
+  });
+
   test('reads letters whose accents were written one by one', () => {
     const vietnamese = 'Vui lòng đến phòng khám lúc chín giờ sáng thứ năm. Quý vị không được ăn trong sáu giờ trước khi khám. Hãy mang theo danh sách thuốc.';
     assert.equal(likelyLanguage(vietnamese.normalize('NFD')), 'vi');

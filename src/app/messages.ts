@@ -690,14 +690,15 @@ export function notRun({ check, reason }: CheckRun, lang: LangCode, hasModel: bo
 export const checkSwitchedOff = (check: CheckId, lang: LangCode): string =>
   `${capital(CHECKS_OFFERED[check])}. In tests, this check raised too many false flags in ${languageName(lang)}, so its results are left out.`;
 
-/** For findings that the word list alone gives, where the English version is read as well. */
+/** For findings that rest on the word list, where the English version is read as well. */
 export const wordListSwitchedOff = (lang: LangCode): string =>
-  `Negatives that only the word list finds, and not the English version. In tests, they were false too often in ${languageName(lang)}, so they are left out.`;
+  `Negatives that only the word list is sure of, and not the English version. In tests, they were false too often in ${languageName(lang)}, so they are left out.`;
 
 /** For a check that is shown without the hints that it gives. */
 export function hintsSwitchedOff(check: CheckId, lang: LangCode, mode: Mode): string {
   const such = check === 'number' ? ', such as those missing or added with no other in their place, and amounts that may have been put into other units' : '';
-  return `${capital(CHECKS_OFFERED[check])} that the check is less sure of${such}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
+  const what = check === 'passage' ? 'added or missing passages' : CHECKS_OFFERED[check];
+  return `${capital(what)} that the check is less sure of${such}. In tests, such hints were false too often in ${testedIn(lang, mode)}, so they are left out.`;
 }
 
 export const onlyWholeParagraphs = (): string =>
@@ -709,13 +710,16 @@ export function neverChecked(mode: Mode, lang: LangCode, reads: { limits: boolea
   return [
     'Names, tone, fluency, wrong words, and who is to do what.',
     'Conditions such as ‘only if’ and ‘provided that’.',
-    'The period of a rate, as in ‘once a week’ for ‘once a day’ or ‘per month’ for ‘per week’, and ‘once’ in place of ‘twice’ or the reverse.',
+    'The period of a rate in most phrases, as in ‘once a week’ for ‘once a day’ or ‘per month’ for ‘per week’, and ‘once’ in place of ‘twice’ or the reverse.',
     ...(mode === 'translation' ? ['Two figures that changed places within one sentence.'] : []),
-    'One of two equal figures, dates or times in a sentence, if it is left out, added, or replaced by another that the sentence also holds, as in ‘4 tablets 4 times a day for 2 weeks’ for ‘2 tablets 4 times a day for 2 weeks’.',
+    'One of two equal figures, dates or times in a sentence, if it is left out, added, replaced by another that the sentence also holds, or, often, given another unit, as in ‘4 tablets 4 times a day for 2 weeks’ or ‘2 tablets 4 times a day for 2 months’ for ‘2 tablets 4 times a day for 2 weeks’.',
     `The order of the groups of digits in a telephone number or a reference number, the signs < and >, and ${mode === 'translation' ? '‘half’, ‘one’ and ‘two’ in words, which can pass for one another' : '‘half’ in place of ‘one’ or the reverse'}.`,
+    ...(mode === 'translation'
+      ? [`A figure such as ‘5.000’ or ‘5,000’ in ${name} beside ‘5’ in the English, because the point or the comma may mark thousands or decimals.`]
+      : []),
     ...(reads.multipliers
       ? []
-      : [`Words such as ‘thousand’ and ‘million’ in ${name}, which the page cannot read. An amount with the wrong word can pass, and so can one that is 100, 1,000 or a million times too small.`]),
+      : [`Words such as ‘thousand’ and ‘million’ in ${name}, which the page cannot read. An amount with the wrong word can pass, and so can one that is 100, 1,000 or a million times smaller than in the English.`]),
     ...(reads.limits
       ? []
       : [`Days of the week, units in words, and limits such as ‘at least’ and ‘before’, because the page has no word list for them in ${name}.`]),
